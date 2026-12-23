@@ -33,6 +33,7 @@ The public text corpus accepts descriptive metadata and abstracts under [arXivâ€
 python3 scripts/fetch_papers.py --metadata-only
 python3 scripts/build_references.py
 python3 scripts/fetch_papers.py --verify-only
+python3 -m unittest discover -s tests -p test_corpus.py
 git diff --check
 ```
 
