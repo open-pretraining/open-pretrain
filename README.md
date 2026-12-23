@@ -87,6 +87,10 @@ See the [personal LLM guide](guides/personal-llm-and-pretraining-guide.md) and [
 uv run python -m src.personalize --demo
 ```
 
+## Contribute
+
+We welcome contributions to the guides, research catalog, and abstract corpus. See the [contribution guide](CONTRIBUTING.md) for metadata, attribution, and a very short poetry assignment.
+
 ## License
 
 [NoClaude Reciprocal Open Pretraining License (NROPL v1.0)](LICENSE). Section 2 sets out the reciprocal parity condition.

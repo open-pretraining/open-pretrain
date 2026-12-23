@@ -422,6 +422,8 @@ def main() -> int:
     parser.add_argument("--category", default="08-frontier-recipes", choices=list(CATEGORIES.keys()))
     parser.add_argument("--label", default="", help="Short label when using --add.")
     parser.add_argument("--why", default="Added manually.", help="Note when using --add.")
+    parser.add_argument("--metadata-only", action="store_true", help="Update the catalog without downloading papers.")
+    parser.add_argument("--refresh-id", help="Refresh cached metadata for one curated arXiv ID.")
     args = parser.parse_args()
 
     paper_specs = list(CURATED_PAPERS)
@@ -440,6 +442,12 @@ def main() -> int:
             pass
 
     ids = [p[0] for p in paper_specs]
+    if len(ids) != len(set(ids)):
+        parser.error("Duplicate arXiv ID in the catalog")
+    if args.refresh_id and args.refresh_id not in ids:
+        parser.error("--refresh-id must be a curated arXiv ID")
+    if args.refresh_id:
+        cache.pop(args.refresh_id, None)
     new_count = sum(1 for aid in ids if aid not in cache)
     print(f"Checking metadata for {len(ids)} papers ({new_count} new to fetch from arXiv API)...")
     meta_map = query_arxiv_metadata(ids, cache=cache)
@@ -456,6 +464,19 @@ def main() -> int:
             else:
                 print(f"[OK] {aid} | {m['published']} | {label:34s} | {m['title']}")
         return 0 if not missing else 1
+
+    if missing:
+        print("Leaving the existing manifest untouched.", file=sys.stderr)
+        return 1
+    if args.metadata_only:
+        rows = []
+        for aid, category, label, why in paper_specs:
+            row = dict(meta_map[aid])
+            row.update(category=category, short_label=label, why_it_matters=why)
+            rows.append(row)
+        MANIFEST_PATH.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        write_catalog(rows)
+        return 0
 
     manifest: list[dict] = []
     ok_pdf = 0
