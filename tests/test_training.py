@@ -145,6 +145,114 @@ class ResumeTests(unittest.TestCase):
         for name, weight in expected["model"].items():
             torch.testing.assert_close(actual["model"][name], weight, rtol=0, atol=0)
 
+    def test_resume_dataset_switch_requires_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = root / "config.json"
+            cfg.write_text(
+                json.dumps(
+                    {
+                        "model": {
+                            "vocab_size": 64,
+                            "n_layer": 1,
+                            "n_head": 2,
+                            "n_kv_head": 1,
+                            "d_model": 16,
+                            "d_ff": 32,
+                            "max_seq_len": 8,
+                            "mtp_depth": 0,
+                        },
+                        "training": {
+                            "steps": 4,
+                            "warmup_steps": 1,
+                            "batch_size": 2,
+                            "grad_accum": 1,
+                            "seq_len": 8,
+                        },
+                    }
+                )
+            )
+            stage1, stage2 = root / "stage1.bin", root / "stage2.bin"
+            np.arange(64, dtype=np.uint16).tofile(stage1)
+            np.arange(63, -1, -1, dtype=np.uint16).tofile(stage2)
+            save_dir = root / "ckpt"
+
+            def run(options):
+                output = io.StringIO()
+                with (
+                    patch.object(train, "detect_device_and_peak_tflops", return_value=(CPU, 1, "CPU")),
+                    contextlib.redirect_stdout(output),
+                    contextlib.redirect_stderr(output),
+                ):
+                    train.main(options)
+                return output.getvalue()
+
+            run(
+                [
+                    "--config",
+                    str(cfg),
+                    "--data",
+                    str(stage1),
+                    "--optimizer",
+                    "muon",
+                    "--schedule",
+                    "wsd",
+                    "--steps",
+                    "4",
+                    "--stop-at",
+                    "2",
+                    "--save-dir",
+                    str(save_dir),
+                ]
+            )
+            ckpt_path = save_dir / "checkpoint.pt"
+            self.assertEqual(torch.load(ckpt_path, weights_only=True)["step"], 2)
+
+            stage2_base = [
+                "--config",
+                str(cfg),
+                "--data",
+                str(stage2),
+                "--optimizer",
+                "muon",
+                "--schedule",
+                "wsd",
+                "--steps",
+                "4",
+                "--resume",
+                str(ckpt_path),
+            ]
+            with self.assertRaises(SystemExit):
+                run(stage2_base)
+
+            out = run(stage2_base + ["--allow-data-change"])
+            self.assertIn("--allow-data-change", out)
+            final = torch.load(ckpt_path, weights_only=True)
+            self.assertEqual(final["step"], 4)
+            self.assertEqual(final["settings"]["data"], str(stage2.resolve()))
+
+
+class DragonEstimatorTests(unittest.TestCase):
+    def test_dragon_vram_estimator_distinguishes_fp32_and_bf16(self):
+        from scripts import dragon_train
+
+        cfg = dragon_train.DragonConfig(**dragon_train.PRESETS["dragon-8gb"]["model"])
+        with torch.device("meta"):
+            model = dragon_train.Dragon(cfg)
+        fp32 = dragon_train.estimate_vram_gb(model, 4, 1024, "muon", precision="fp32")
+        bf16 = dragon_train.estimate_vram_gb(model, 4, 1024, "muon", precision="bf16")
+        self.assertEqual(fp32["precision"], "fp32")
+        self.assertEqual(bf16["precision"], "bf16")
+        self.assertEqual(fp32["fp32_master_gb"], 0.0)
+        self.assertGreater(bf16["fp32_master_gb"], 0.0)
+        # FP32 weights+grads = 8N == BF16 weights+grads+master = 2N+2N+4N, while FP32 activations are 2x BF16
+        self.assertAlmostEqual(
+            fp32["weights_gb"] + fp32["grads_gb"],
+            bf16["weights_gb"] + bf16["grads_gb"] + bf16["fp32_master_gb"],
+            places=3,
+        )
+        self.assertAlmostEqual(fp32["activations_gb"], 2.0 * bf16["activations_gb"], places=3)
+
 
 if __name__ == "__main__":
     unittest.main()

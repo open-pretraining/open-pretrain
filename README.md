@@ -8,7 +8,7 @@ Estimate what it takes to train a language model, trace the assumptions to resea
 
 ## Open research
 
-Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their math, code, weights, and ablations in public. Research credit belongs to the original authors linked throughout this catalog. Maintained by [Ardent](https://tryardent.com).
+Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their methods, math, and empirical results in public—with many also releasing code, weights, datasets, or ablations. Research credit belongs to the original authors linked throughout this catalog. Maintained by [Ardent](https://tryardent.com).
 
 Read [the manifesto for open weights and public research](https://openpretrain.ai/manifesto/) and the [changelog](CHANGELOG.md).
 
@@ -82,7 +82,7 @@ uv run --extra train python -m src.train \
 
 ### Recover an interrupted run
 
-Repeat the training command with `--resume checkpoints/nano-muon/checkpoint.pt`. Keep the same training options and data file. The checkpoint stores the model, optimizer buffers, completed step, schedule settings and sampling state. The runner treats `--steps` as the total target. Changing it recalculates the remaining learning rates.
+Repeat the training command with `--resume checkpoints/nano-muon/checkpoint.pt`. Keep the same training options and data file. For multi-stage WSD annealing, pass `--stop-at <step>` on Stage 1 (keeping `--steps` at the full schedule horizon) and add `--allow-data-change` when resuming Stage 2 on a cooldown shard. The checkpoint stores the model, optimizer buffers, completed step, schedule settings and sampling state. The runner treats `--steps` as the total target. Changing it recalculates the remaining learning rates.
 
 With real data, the trainer saves every 500 steps by default and at completion. Each save atomically replaces `checkpoint.pt`. Use a separate directory per experiment. Without `--save-dir`, real runs create a fresh directory under `checkpoints/`. Synthetic runs save only when requested.
 

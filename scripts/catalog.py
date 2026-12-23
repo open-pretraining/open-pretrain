@@ -72,7 +72,8 @@ def write_catalog(manifest: list[dict]) -> None:
         "",
         (
             "Every scaling law, optimizer, attention kernel, and post-training method in this catalog traces back to "
-            "researchers who published their math, code, weights, and ablations in public. Research credit belongs to the original authors."
+            "researchers who published their methods, math, and empirical results in public—with many also releasing code, weights, datasets, or ablations. "
+            "Research credit belongs to the original authors."
         ),
         "",
         "[Open Pretraining](https://openpretrain.ai/) · [By the Numbers](https://openpretrain.ai/by-the-numbers/) · [Manifesto](https://openpretrain.ai/manifesto/) · [Revision log](CHANGELOG.md) · Maintained by [Ardent](https://tryardent.com)",

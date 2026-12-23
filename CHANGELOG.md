@@ -4,6 +4,7 @@
 
 ## 2026-12-22
 
+- Verification corrections: added `--stop-at` and `--allow-data-change` to [src/train.py](src/train.py) (with unit tests) so Stage-2 WSD cooldown shards can switch `--data` cleanly on `--resume`; aligned `estimate_vram_gb()` in [scripts/dragon_train.py](scripts/dragon_train.py) to the active FP32 loop (plus optional CUDA `--bf16` and BF16 reference printout) and sampled MPS memory inside forward/backward steps; qualified SOAP's shape-dependent Kronecker preconditioner memory in the companion optimizer guides; and narrowed the README catalog claim so it does not imply every cited paper released public weights, code, and ablations.
 - Expanded [catalog/papers.csv](catalog/papers.csv) from 159 to 214 live-verified primary arXiv papers across all 9 topics, adding current 2024–2026 frontier recipes, optimizers, attention kernels, test-time scaling, and compute-multiplier landmarks (including Epoch AI `2403.05812`, Olmo 2/3, Gemma 3, Qwen3, DeepSeek-R1/V3.2, Muon/MuonClip/Scion, FlashAttention-3, NSA, Engram, and mHC).
 - Added [scripts/dragon_train.py](scripts/dragon_train.py): a standalone, tested PyTorch trainer for the 8 GB VRAM capstone guide (*How to Pretrain Your Dragon*) with a built-in byte-level BPE tokenizer, RMSNorm/RoPE/GQA/QK-Norm/SwiGLU architecture, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and bits-per-byte (`val_bpb`) evaluation.
 - Removed personal and brand credits from generated bibliographies, `CATALOG.md`, and `README.md` so attribution stays strictly on the primary researchers.

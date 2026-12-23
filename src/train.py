@@ -171,6 +171,12 @@ def main(argv=None) -> int:
     parser.add_argument("--optimizer", choices=["muon", "adamw"], default="muon")
     parser.add_argument("--schedule", choices=["wsd", "cosine"], default="wsd")
     parser.add_argument("--steps", type=int, default=None, help="Override total training steps.")
+    parser.add_argument(
+        "--stop-at",
+        type=int,
+        default=None,
+        help="Stop and checkpoint after this completed step while keeping --steps as the LR schedule horizon.",
+    )
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--grad-accum", type=int, default=None)
     parser.add_argument("--seq-len", type=int, default=None)
@@ -183,8 +189,13 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--save-every", type=int, default=500, help="Checkpoint interval in steps.")
     parser.add_argument("--resume", type=Path, help="Resume from checkpoint.pt with the same settings.")
+    parser.add_argument(
+        "--allow-data-change",
+        action="store_true",
+        help="Allow switching --data when using --resume (e.g., Stage-2 WSD cooldown shards).",
+    )
     args = parser.parse_args(argv)
-    for name in ("steps", "batch_size", "grad_accum", "seq_len", "save_every", "eval_every", "eval_batches"):
+    for name in ("steps", "stop_at", "batch_size", "grad_accum", "seq_len", "save_every", "eval_every", "eval_batches"):
         value = getattr(args, name)
         if value is not None and value < 1:
             parser.error(f"--{name.replace('_', '-')} must be positive")
@@ -231,6 +242,9 @@ def main(argv=None) -> int:
 
     if not 0 < seq_len <= cfg.max_seq_len or min(steps, batch_size, grad_accum) < 1:
         parser.error("Invalid training dimensions or sequence length")
+    if args.stop_at is not None and args.stop_at > steps:
+        parser.error("--stop-at cannot exceed --steps")
+    end_step = args.stop_at or steps
     try:
         dtype = token_dtype(cfg.vocab_size, args.data_dtype)
     except ValueError as exc:
@@ -275,13 +289,25 @@ def main(argv=None) -> int:
     save_dir = args.save_dir
     if args.resume:
         checkpoint = torch.load(args.resume, map_location="cpu", weights_only=True)
-        if checkpoint.get("settings") != settings or checkpoint.get("model_cfg") != vars(cfg):
-            parser.error("Incompatible checkpoint. Repeat the original config, data and training options.")
+        ckpt_settings = checkpoint.get("settings")
+        if args.allow_data_change and isinstance(ckpt_settings, dict):
+            same_settings = {k: v for k, v in ckpt_settings.items() if k != "data"} == {
+                k: v for k, v in settings.items() if k != "data"
+            }
+        else:
+            same_settings = ckpt_settings == settings
+        if not same_settings or checkpoint.get("model_cfg") != vars(cfg):
+            parser.error(
+                "Incompatible checkpoint. Repeat the original config, data and training options "
+                "(or pass --allow-data-change to switch --data on resume)."
+            )
         start_step = checkpoint["step"]
-        if steps <= start_step:
-            parser.error(f"--steps must exceed the {start_step} completed steps")
+        if end_step <= start_step:
+            parser.error(f"Target stop step ({end_step}) must exceed the {start_step} completed steps")
         if checkpoint["steps"] != steps:
             print("Total steps changed. Remaining learning rates use the new schedule horizon.")
+        if args.allow_data_change and isinstance(ckpt_settings, dict) and ckpt_settings.get("data") != settings["data"]:
+            print(f"Dataset changed on resume (--allow-data-change); continuing from step {start_step}.")
         model.load_state_dict(checkpoint["model"])
         opt.load_state_dict(checkpoint["optimizer"])
         loader.rng.bit_generator.state = checkpoint["rng"]
@@ -323,7 +349,7 @@ def main(argv=None) -> int:
     use_bf16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
 
     t0 = time.perf_counter()
-    for step in range(start_step, steps):
+    for step in range(start_step, end_step):
         step_start = time.perf_counter()
         mult = lr_multiplier(step, steps, schedule=args.schedule, warmup_steps=warmup_steps)
         opt.set_lr_multiplier(mult)
@@ -353,7 +379,7 @@ def main(argv=None) -> int:
         mfu = 100.0 * achieved_tflops / max(1e-6, peak_tflops)
         usd_per_1b_tok = (1e9 / max(1.0, tok_s)) / 3600.0 * args.gpu_hour_usd
 
-        if step == start_step or (step + 1) % max(1, steps // 10) == 0 or step == steps - 1:
+        if step == start_step or (step + 1) % max(1, steps // 10) == 0 or step == end_step - 1:
             mem_str = ""
             if device.type == "cuda":
                 mem_gb = torch.cuda.max_memory_allocated() / 1e9
@@ -365,14 +391,14 @@ def main(argv=None) -> int:
             )
 
         completed = step + 1
-        if save_dir and (completed % args.save_every == 0 or completed == steps):
+        if save_dir and (completed % args.save_every == 0 or completed == end_step):
             save_checkpoint(save_dir / "checkpoint.pt", model, opt, loader, completed, settings, steps)
-        if val_loader and (completed % args.eval_every == 0 or completed == steps):
+        if val_loader and (completed % args.eval_every == 0 or completed == end_step):
             val_ce = validation_loss(model, val_loader, device, args.eval_batches, use_bf16)
             print(f"step {completed} | val_ce {val_ce:.6f}")
 
     elapsed = time.perf_counter() - t0
-    ran = steps - start_step
+    ran = end_step - start_step
     print(f"Finished {ran} steps ({ran * tokens_per_step:,} tokens) in {elapsed:.2f}s.")
 
     return 0

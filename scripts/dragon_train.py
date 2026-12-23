@@ -406,24 +406,39 @@ def wsd_lr_mult(step: int, total: int, warmup: int, decay_frac: float = 0.20, mi
 # 4. Exact 8 GB VRAM Analytical Estimator, Presets, Eval & CLI
 # ---------------------------------------------------------------------------
 
-def estimate_vram_gb(model: Dragon, batch_size: int, seq_len: int, opt_kind: str) -> dict[str, float]:
-    """Analytical BF16 mixed-precision + FP32 master VRAM budget vs 8.00 GB GPU ceiling."""
+def estimate_vram_gb(
+    model: Dragon, batch_size: int, seq_len: int, opt_kind: str, precision: str = "fp32"
+) -> dict[str, float | str]:
+    """Analytical VRAM budget vs 8.00 GB GPU ceiling for the active precision ('fp32' or 'bf16')."""
+    if precision not in ("fp32", "bf16"):
+        raise ValueError(f"Unsupported precision: {precision!r}")
     c, pc, gb = model.cfg, model.param_counts(), 1e9
     n_tot, n_muon, n_adam = pc["total"], pc["muon_2d"], pc["adam_1d_and_emb"]
-    weights, grads, master = 2 * n_tot / gb, 2 * n_tot / gb, 4 * n_tot / gb
+    if precision == "bf16":
+        weights, grads, master, act_bytes = 2 * n_tot / gb, 2 * n_tot / gb, 4 * n_tot / gb, 2
+    else:
+        weights, grads, master, act_bytes = 4 * n_tot / gb, 4 * n_tot / gb, 0.0, 4
     opt = (4 * n_muon + 8 * n_adam) / gb if opt_kind == "muon" else (8 * n_tot) / gb
-    layer_act = batch_size * seq_len * (10 * c.d_model + 3 * c.d_ff) * 2 / gb
-    act = (c.n_layer * batch_size * seq_len * c.d_model * 2) / gb + layer_act if c.grad_checkpoint else c.n_layer * layer_act
+    layer_act = batch_size * seq_len * (10 * c.d_model + 3 * c.d_ff) * act_bytes / gb
+    act = (c.n_layer * batch_size * seq_len * c.d_model * act_bytes) / gb + layer_act if c.grad_checkpoint else c.n_layer * layer_act
     logits = 2 * (c.ce_chunk_size if c.ce_chunk_size > 0 else batch_size * seq_len) * c.vocab_size * 4 / gb
-    overhead = 0.80  # CUDA kernels + caching allocator fragmentation
+    overhead = 0.80  # CUDA/MPS kernels + caching allocator fragmentation
     total = weights + grads + master + opt + act + logits + overhead
     return {
-        "weights_bf16_gb": round(weights, 4), "grads_bf16_gb": round(grads, 4),
+        "precision": precision,
+        "weights_gb": round(weights, 4), "grads_gb": round(grads, 4),
         "fp32_master_gb": round(master, 4), "optimizer_states_gb": round(opt, 4),
         "activations_gb": round(act, 4), "logits_ce_gb": round(logits, 4),
         "runtime_overhead_gb": overhead, "total_est_gb": round(total, 4),
         "ceiling_gb": 8.0, "headroom_gb": round(8.0 - total, 4),
     }
+
+
+def _sample_mps_mb() -> tuple[float, float]:
+    """Sample current and driver MPS allocated memory in MB (PyTorch MPS lacks a hardware watermark)."""
+    cur = torch.mps.current_allocated_memory() / 1e6 if hasattr(torch.mps, "current_allocated_memory") else 0.0
+    drv = torch.mps.driver_allocated_memory() / 1e6 if hasattr(torch.mps, "driver_allocated_memory") else 0.0
+    return cur, drv
 
 
 def measure_peak_memory(device: torch.device) -> dict[str, float]:
@@ -480,6 +495,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-dir", type=Path, default=Path("dragon_out"))
     ap.add_argument("--prompt", type=str, default="We introduce ")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--bf16", action="store_true", help="Enable CUDA BF16 autocast (default loop runs FP32).")
     ap.add_argument("--metrics-out", type=Path, default=None)
     args = ap.parse_args(argv)
 
@@ -491,21 +507,27 @@ def main(argv: list[str] | None = None) -> int:
     assert sl <= cfg.max_seq_len
 
     device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+    use_bf16 = args.bf16 and device.type == "cuda" and torch.cuda.is_bf16_supported()
+    active_precision = "bf16" if use_bf16 else "fp32"
     torch.manual_seed(args.seed)
     model = Dragon(cfg).to(device)
-    pc, vram = model.param_counts(), estimate_vram_gb(model, bs, sl, args.optimizer)
+    pc = model.param_counts()
+    vram = estimate_vram_gb(model, bs, sl, args.optimizer, precision=active_precision)
+    vram_bf16 = vram if active_precision == "bf16" else estimate_vram_gb(model, bs, sl, args.optimizer, precision="bf16")
 
     print("=" * 74)
-    print(f"DRAGON PRETRAIN | preset={args.preset} | opt={args.optimizer.upper()} | device={device}")
+    print(f"DRAGON PRETRAIN | preset={args.preset} | opt={args.optimizer.upper()} | device={device} | precision={active_precision.upper()}")
     print(f"Params: {pc['total']:,} ({pc['total']/1e6:.2f}M) | Muon 2D: {pc['muon_2d']:,} | AdamW: {pc['adam_1d_and_emb']:,}")
     print(f"Arch:   L={cfg.n_layer} d={cfg.d_model} d_ff={cfg.d_ff} GQA={cfg.n_q}/{cfg.n_kv} V={cfg.vocab_size} S={sl} ckpt={cfg.grad_checkpoint} chunkCE={cfg.ce_chunk_size}")
-    print(f"8GB VRAM Budget (BF16+FP32 master, B={bs}x{ga}={bs*ga*sl:,} tok/step):")
-    print(f"  weights={vram['weights_bf16_gb']:.2f}G grads={vram['grads_bf16_gb']:.2f}G master={vram['fp32_master_gb']:.2f}G opt={vram['optimizer_states_gb']:.2f}G act={vram['activations_gb']:.2f}G logits={vram['logits_ce_gb']:.2f}G overhead={vram['runtime_overhead_gb']:.2f}G => TOTAL={vram['total_est_gb']:.2f}G/8.00G ({vram['headroom_gb']:+.2f}G)")
+    print(f"8GB VRAM Budget ({active_precision.upper()} active loop, B={bs}x{ga}={bs*ga*sl:,} tok/step):")
+    print(f"  weights={vram['weights_gb']:.2f}G grads={vram['grads_gb']:.2f}G master={vram['fp32_master_gb']:.2f}G opt={vram['optimizer_states_gb']:.2f}G act={vram['activations_gb']:.2f}G logits={vram['logits_ce_gb']:.2f}G overhead={vram['runtime_overhead_gb']:.2f}G => TOTAL={vram['total_est_gb']:.2f}G/8.00G ({vram['headroom_gb']:+.2f}G)")
+    if active_precision != "bf16":
+        print(f"  (Ref BF16+FP32 master on CUDA --bf16: act={vram_bf16['activations_gb']:.2f}G => TOTAL={vram_bf16['total_est_gb']:.2f}G/8.00G ({vram_bf16['headroom_gb']:+.2f}G))")
     print("=" * 74)
     if args.dry_run:
         if args.metrics_out:
             args.metrics_out.parent.mkdir(parents=True, exist_ok=True)
-            args.metrics_out.write_text(json.dumps({"preset": args.preset, "optimizer": args.optimizer, "params": pc, "vram_budget": vram}, indent=2))
+            args.metrics_out.write_text(json.dumps({"preset": args.preset, "optimizer": args.optimizer, "precision": active_precision, "params": pc, "vram_budget": vram, "vram_budget_bf16_ref": vram_bf16}, indent=2))
         return 0
 
     tok, train_ids, val_ids, shard_stats = prepare_shards(args.corpus, args.out_dir, cfg.vocab_size, args.seed)
@@ -517,8 +539,16 @@ def main(argv: list[str] | None = None) -> int:
     val_ce0, val_bpb0 = evaluate_val(model, val_ids, byte_lens, sl, device)
     print(f"step    0/{steps} | val_ce {val_ce0:.4f} | val_bpb {val_bpb0:.4f}")
 
-    eval_every, t0, train_losses, peak_mps_mb = max(1, steps // 5), time.perf_counter(), [], 0.0
+    eval_every, t0, train_losses = max(1, steps // 5), time.perf_counter(), []
+    peak_mps_mb, peak_mps_driver_mb = 0.0, 0.0
     val_history = [{"step": 0, "val_ce": round(val_ce0, 4), "val_bpb": round(val_bpb0, 4)}]
+
+    def _record_mps_peak() -> None:
+        nonlocal peak_mps_mb, peak_mps_driver_mb
+        if device.type == "mps":
+            cur_mb, drv_mb = _sample_mps_mb()
+            peak_mps_mb = max(peak_mps_mb, cur_mb)
+            peak_mps_driver_mb = max(peak_mps_driver_mb, drv_mb)
 
     for step in range(steps):
         mult = wsd_lr_mult(step, steps, warmup)
@@ -528,15 +558,17 @@ def main(argv: list[str] | None = None) -> int:
         for _ in range(ga):
             starts = rng.integers(0, len(train_ids) - sl, size=bs)
             buf = torch.as_tensor(np.stack([train_ids[s : s + sl + 1] for s in starts]).astype(np.int64, copy=False), device=device)
-            _, loss = model(buf[:, :-1].contiguous(), buf[:, 1:].contiguous())
+            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=use_bf16):
+                _, loss = model(buf[:, :-1].contiguous(), buf[:, 1:].contiguous())
+            _record_mps_peak()
             (loss / ga).backward()
+            _record_mps_peak()
             loss_val += loss.item() / ga
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         if device.type == "mps":
             torch.mps.synchronize()
-            if hasattr(torch.mps, "current_allocated_memory"):
-                peak_mps_mb = max(peak_mps_mb, torch.mps.current_allocated_memory() / 1e6)
+            _record_mps_peak()
         elif device.type == "cuda":
             torch.cuda.synchronize()
         train_losses.append(loss_val)
@@ -557,6 +589,8 @@ def main(argv: list[str] | None = None) -> int:
     mem = measure_peak_memory(device)
     if device.type == "mps":
         mem["mps_peak_mb"] = round(peak_mps_mb, 2)
+        mem["mps_driver_peak_mb"] = round(peak_mps_driver_mb, 2)
+        mem["mps_peak_note"] = "max sampled across forward, backward, and optimizer step (MPS has no hardware watermark)"
     print("-" * 74)
     print(f"Done in {elapsed:.2f}s | ckpt: {ckpt_path.name} ({ckpt_path.stat().st_size/1e6:.1f} MB) | mem: {mem}")
     print(f"Sample ({args.prompt!r}):\n{sample}")
@@ -564,9 +598,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.metrics_out:
         report = {
-            "preset": args.preset, "optimizer": args.optimizer, "device": str(device), "steps": steps,
+            "preset": args.preset, "optimizer": args.optimizer, "device": str(device), "precision": active_precision, "steps": steps,
             "seq_len": sl, "batch_size": bs, "grad_accum": ga, "tokens_per_step": bs * ga * sl,
-            "elapsed_sec": round(elapsed, 2), "params": pc, "vram_budget": vram, "shards": shard_stats,
+            "elapsed_sec": round(elapsed, 2), "params": pc, "vram_budget": vram, "vram_budget_bf16_ref": vram_bf16, "shards": shard_stats,
             "train_ce_start": round(train_losses[0], 4), "train_ce_end": round(train_losses[-1], 4),
             "val_ce_start": round(val_ce0, 4), "val_ce_end": val_history[-1]["val_ce"],
             "val_bpb_start": round(val_bpb0, 4), "val_bpb_end": val_history[-1]["val_bpb"],

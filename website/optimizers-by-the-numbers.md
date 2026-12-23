@@ -21,7 +21,7 @@ Why does an optimizer matter so much at scale? Because in standard BF16 mixed-pr
 |---|---|---|---:|---:|---|
 | **AdamW** | `1711.05101` | FP32 master + $m$ + $v$ | **16 bytes** | 1.0× (baseline) | Llama 3 405B, DeepSeek-V3 |
 | **Lion** | `2302.06675` | FP32 master + $m$ (sign update) | **12 bytes** | ~1.0–1.15× | Lower memory, sensitive to LR/batch |
-| **SOAP** | `2409.11321`, `2607.20548` | Adam in Shampoo's eigenbasis ($L, R, m, v$) | **16–18 bytes** | **~1.4×–1.7×** | NVIDIA 2026 multi-B / trillion-token runs |
+| **SOAP** | `2409.11321`, `2607.20548` | Adam ($m, v$) + shape-dependent Kronecker preconditioners & eigenbases ($L, Q_L, R, Q_R$) | **16+ bytes** *(shape-dependent)* | **~1.4×–1.7×** | NVIDIA 2026 multi-B / trillion-token runs |
 | **Muon (+ AdamW on 1D/emb)** | `2502.16982`, `2505.02222` | FP32 master + $m$ (no $v$!) | **~12 bytes** | **~1.5×–2.0×** | Moonlight (3B/16B, 5.7T); **Kimi K2 (1T/32B, 15.5T)** |
 | **DMuon / DMuon-2** | `2606.27153`, `2611.07084` | Distributed sharded Muon | **~12 bytes** | **~1.5×–2.0×** | **6.85×–163× faster optimizer step**, near-AdamW latency |
 | **Scion / G-Scion** | `2502.07529`, `2610.17285` | Layer-wise norm-constrained LMO | **~12 bytes** | **~1.5×–2.0×** | Zero-shot hyperparameter transfer like μP |
