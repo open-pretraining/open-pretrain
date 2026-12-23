@@ -33,10 +33,10 @@ Explore [the six-part interactive series](https://openpretrain.ai/by-the-numbers
 
 ```bash
 # Quick hatchling smoke test (~4.8M params) on the bundled CC0 abstract corpus
-python3 scripts/dragon_train.py --preset hatchling --corpus corpus/abstracts.txt --steps 200 --optimizer muon --eval-every 50 --out /tmp/dragon-hatchling
+python3 scripts/dragon_train.py --preset hatchling --corpus corpus/abstracts.txt --steps 200 --optimizer muon --out-dir /tmp/dragon-hatchling
 
-# Full 85.7M-parameter 8 GB VRAM configuration (requires CUDA or Apple Silicon MPS; use --steps 10 for a quick memory check)
-python3 scripts/dragon_train.py --preset dragon-8gb --corpus corpus/abstracts.txt --steps 2 --optimizer muon --out /tmp/dragon-8gb
+# Full 85.7M-parameter 8 GB VRAM configuration (requires CUDA or Apple Silicon MPS; use --steps 2 for a quick memory check)
+python3 scripts/dragon_train.py --preset dragon-8gb --corpus corpus/abstracts.txt --steps 2 --optimizer muon --out-dir /tmp/dragon-8gb
 ```
 
 The budget calculator estimates training FLOPs as `6 × active parameters × tokens`. Its multipliers are hypothetical and start at 1×. Combining them assumes independent gains. Only a controlled experiment can establish the resulting validation loss.

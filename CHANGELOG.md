@@ -4,7 +4,7 @@
 
 ## 2026-12-22
 
-- Expanded [catalog/papers.csv](catalog/papers.csv) from 159 to 214 live-verified primary arXiv papers across all 14 topics, adding current 2024–2026 frontier recipes, optimizers, attention kernels, test-time scaling, and compute-multiplier landmarks (including Epoch AI `2403.05812`, Olmo 2/3, Gemma 3, Qwen3, DeepSeek-R1/V3.2, Muon/MuonClip/Scion, FlashAttention-3, NSA, Engram, and mHC).
+- Expanded [catalog/papers.csv](catalog/papers.csv) from 159 to 214 live-verified primary arXiv papers across all 9 topics, adding current 2024–2026 frontier recipes, optimizers, attention kernels, test-time scaling, and compute-multiplier landmarks (including Epoch AI `2403.05812`, Olmo 2/3, Gemma 3, Qwen3, DeepSeek-R1/V3.2, Muon/MuonClip/Scion, FlashAttention-3, NSA, Engram, and mHC).
 - Added [scripts/dragon_train.py](scripts/dragon_train.py): a standalone, tested PyTorch trainer for the 8 GB VRAM capstone guide (*How to Pretrain Your Dragon*) with a built-in byte-level BPE tokenizer, RMSNorm/RoPE/GQA/QK-Norm/SwiGLU architecture, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and bits-per-byte (`val_bpb`) evaluation.
 - Removed personal and brand credits from generated bibliographies, `CATALOG.md`, and `README.md` so attribution stays strictly on the primary researchers.
 - Moved the initial 159 selections into [papers.csv](catalog/papers.csv). The metadata command regenerates the catalog, credited bibliographies and abstract exports together. Local archive statistics no longer change the published manifest. Full-text search finds files by arXiv ID.
