@@ -24,7 +24,7 @@
   <div class="container">
     <header class="hero">
       <div>
-        <div class="eyebrow">By the Numbers · Part 4 of 5 · Verified Against 20+ Attention &amp; Kernel Papers</div>
+        <div class="eyebrow">By the Numbers · Part 4 of 5</div>
         <h1>Attention &amp; Kernels by the Numbers: GQA, MLA, NSA &amp; FlashAttention 1–4</h1>
         <p class="subtitle">
           How architectural KV-cache compression (GQA, DeepSeek MLA, 5:1 sliding window) and IO-aware GPU
@@ -58,7 +58,7 @@
 
     <h2><span class="num">01</span> Interactive KV-Cache &amp; Long-Context Memory Calculator</h2>
     <p class="section-desc">
-      See why classic MHA blows up at 128K context—and how GQA, FP8 KV cache, and DeepSeek MLA rescue serving memory.
+      See why classic MHA blows up at 128K context—and how GQA, FP8 KV cache, and DeepSeek MLA reduce serving memory. GPU counts assume 70 GiB available for cache per 80 GB GPU. The hybrid estimate uses a 5:1 average across layers and a 1,024-token local window.
     </p>
 
     <div class="calc-layout">
@@ -120,7 +120,7 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>System / Paper</th><th>Target</th><th>Verified Throughput / Gain</th><th>Why It Matters</th></tr>
+          <tr><th>System / Paper</th><th>Target</th><th>Reported Throughput / Gain</th><th>Why It Matters</th></tr>
         </thead>
         <tbody>
           <tr><td><strong>FlashAttention-1</strong> <a href="https://arxiv.org/abs/2205.14135"><code>2205.14135</code></a></td><td>A100</td><td class="mono">~130 TF/s · O(S) VRAM</td><td>Tiled SRAM online softmax eliminating O(S²) HBM materialization.</td></tr>
@@ -140,20 +140,22 @@
     </div>
 
 <!-- Generated bibliography -->
+<p><em>Attention is expensive. The cache has kept the receipts.</em></p>
+<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/attention-and-kernels/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (8)</summary>
 <ol>
-<li><a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
-<li><a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
-<li><a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (arXiv 2405.04434)</a></li>
-<li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
-<li><a href="https://arxiv.org/abs/2410.10989">Liger Kernel: Efficient Triton Kernels for LLM Training (arXiv 2410.10989)</a></li>
-<li><a href="https://arxiv.org/abs/2410.20399">ThunderKittens: Simple, Fast, and Adorable AI Kernels (arXiv 2410.20399)</a></li>
-<li><a href="https://arxiv.org/abs/2502.11089">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (arXiv 2502.11089)</a></li>
-<li><a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
+<li>Tri Dao et al. (2022). <a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
+<li>Tri Dao (2023). <a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
+<li>DeepSeek-AI et al. (2024). <a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (arXiv 2405.04434)</a></li>
+<li>Jay Shah et al. (2024). <a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
+<li>Pin-Lun Hsu et al. (2024). <a href="https://arxiv.org/abs/2410.10989">Liger Kernel: Efficient Triton Kernels for LLM Training (arXiv 2410.10989)</a></li>
+<li>Benjamin F. Spector et al. (2024). <a href="https://arxiv.org/abs/2410.20399">ThunderKittens: Simple, Fast, and Adorable AI Kernels (arXiv 2410.20399)</a></li>
+<li>Jingyang Yuan et al. (2025). <a href="https://arxiv.org/abs/2502.11089">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (arXiv 2502.11089)</a></li>
+<li>Ted Zadouri et al. (2026). <a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
 </ol>
 </details>
 <!-- Generated bibliography -->
-    <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.</p>
+    <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
     <footer>
       <div>Open-Pretrain · 159-Paper Offline Archive</div>
       <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
@@ -172,8 +174,8 @@
 
     function fmtGb(bytes) {
       const gb = bytes / (1024 ** 3);
-      if (gb >= 1024) return (gb / 1024).toFixed(2) + " TB";
-      return gb.toFixed(2) + " GB";
+      if (gb >= 1024) return (gb / 1024).toFixed(2) + " TiB";
+      return gb.toFixed(2) + " GiB";
     }
 
     function update() {

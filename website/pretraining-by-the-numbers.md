@@ -293,58 +293,60 @@ print("8B x 1T (FP8):", pretraining_budget(8.0, 8.0, 1.0, peak_tflops=1979.0, mf
 ---
 
 <!-- Generated bibliography -->
+<p><em>Our fallback for pretraining questions is long division.</em></p>
+<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/pretraining/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (49)</summary>
 <ol>
-<li><a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
-<li><a href="https://arxiv.org/abs/1909.08053">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (arXiv 1909.08053)</a></li>
-<li><a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (arXiv 1910.02054)</a></li>
-<li><a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models (arXiv 2001.08361)</a></li>
-<li><a href="https://arxiv.org/abs/2104.04473">Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM (arXiv 2104.04473)</a></li>
-<li><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models (arXiv 2106.09685)</a></li>
-<li><a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
-<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models (arXiv 2203.15556)</a></li>
-<li><a href="https://arxiv.org/abs/2205.05198">Reducing Activation Recomputation in Large Transformer Models (arXiv 2205.05198)</a></li>
-<li><a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
-<li><a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)</a></li>
-<li><a href="https://arxiv.org/abs/2305.16264">Scaling Data-Constrained Language Models (arXiv 2305.16264)</a></li>
-<li><a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
-<li><a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context (arXiv 2310.01889)</a></li>
-<li><a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models (arXiv 2310.18313)</a></li>
-<li><a href="https://arxiv.org/abs/2401.00448">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (arXiv 2401.00448)</a></li>
-<li><a href="https://arxiv.org/abs/2402.00159">Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research (arXiv 2402.00159)</a></li>
-<li><a href="https://arxiv.org/abs/2402.07871">Scaling Laws for Fine-Grained Mixture of Experts (arXiv 2402.07871)</a></li>
-<li><a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
-<li><a href="https://arxiv.org/abs/2404.16019">The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models (arXiv 2404.16019)</a></li>
-<li><a href="https://arxiv.org/abs/2406.11794">DataComp-LM: In search of the next generation of training sets for language models (arXiv 2406.11794)</a></li>
-<li><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (arXiv 2406.17557)</a></li>
-<li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
-<li><a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
-<li><a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models (arXiv 2407.21783)</a></li>
-<li><a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
-<li><a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
-<li><a href="https://arxiv.org/abs/2410.06511">TorchTitan: One-stop PyTorch native solution for production ready LLM pre-training (arXiv 2410.06511)</a></li>
-<li><a href="https://arxiv.org/abs/2411.04330">Scaling Laws for Precision (arXiv 2411.04330)</a></li>
-<li><a href="https://arxiv.org/abs/2412.02595">Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595)</a></li>
-<li><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
-<li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
-<li><a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious (arXiv 2501.00656)</a></li>
-<li><a href="https://arxiv.org/abs/2502.02737">SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model (arXiv 2502.02737)</a></li>
-<li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
-<li><a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
-<li><a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
-<li><a href="https://arxiv.org/abs/2505.02222">Practical Efficiency of Muon for Pretraining (arXiv 2505.02222)</a></li>
-<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report (arXiv 2505.09388)</a></li>
-<li><a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
-<li><a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
-<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
-<li><a href="https://arxiv.org/abs/2512.13961">Olmo 3 (arXiv 2512.13961)</a></li>
-<li><a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
-<li><a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
-<li><a href="https://arxiv.org/abs/2605.01640">Prescriptive Scaling Laws for Data Constrained Training (arXiv 2605.01640)</a></li>
-<li><a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
-<li><a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
-<li><a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
+<li>Ilya Loshchilov, Frank Hutter (2017). <a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
+<li>Mohammad Shoeybi et al. (2019). <a href="https://arxiv.org/abs/1909.08053">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (arXiv 1909.08053)</a></li>
+<li>Samyam Rajbhandari et al. (2019). <a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (arXiv 1910.02054)</a></li>
+<li>Jared Kaplan et al. (2020). <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models (arXiv 2001.08361)</a></li>
+<li>Deepak Narayanan et al. (2021). <a href="https://arxiv.org/abs/2104.04473">Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM (arXiv 2104.04473)</a></li>
+<li>Edward J. Hu et al. (2021). <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models (arXiv 2106.09685)</a></li>
+<li>Greg Yang et al. (2022). <a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
+<li>Jordan Hoffmann et al. (2022). <a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models (arXiv 2203.15556)</a></li>
+<li>Vijay Korthikanti et al. (2022). <a href="https://arxiv.org/abs/2205.05198">Reducing Activation Recomputation in Large Transformer Models (arXiv 2205.05198)</a></li>
+<li>Tri Dao et al. (2022). <a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
+<li>Tim Dettmers et al. (2023). <a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)</a></li>
+<li>Niklas Muennighoff et al. (2023). <a href="https://arxiv.org/abs/2305.16264">Scaling Data-Constrained Language Models (arXiv 2305.16264)</a></li>
+<li>Tri Dao (2023). <a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
+<li>Hao Liu, Matei Zaharia, Pieter Abbeel (2023). <a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context (arXiv 2310.01889)</a></li>
+<li>Houwen Peng et al. (2023). <a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models (arXiv 2310.18313)</a></li>
+<li>Nikhil Sardana et al. (2023). <a href="https://arxiv.org/abs/2401.00448">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (arXiv 2401.00448)</a></li>
+<li>Luca Soldaini et al. (2024). <a href="https://arxiv.org/abs/2402.00159">Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research (arXiv 2402.00159)</a></li>
+<li>Jakub Krajewski et al. (2024). <a href="https://arxiv.org/abs/2402.07871">Scaling Laws for Fine-Grained Mixture of Experts (arXiv 2402.07871)</a></li>
+<li>Shengding Hu et al. (2024). <a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
+<li>Hannah Rose Kirk et al. (2024). <a href="https://arxiv.org/abs/2404.16019">The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models (arXiv 2404.16019)</a></li>
+<li>Jeffrey Li et al. (2024). <a href="https://arxiv.org/abs/2406.11794">DataComp-LM: In search of the next generation of training sets for language models (arXiv 2406.11794)</a></li>
+<li>Guilherme Penedo et al. (2024). <a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (arXiv 2406.17557)</a></li>
+<li>Jay Shah et al. (2024). <a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
+<li>Chaofan Tao et al. (2024). <a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
+<li>Aaron Grattafiori et al. (2024). <a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models (arXiv 2407.21783)</a></li>
+<li>Nikhil Vyas et al. (2024). <a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
+<li>Thomas P. Zollo et al. (2024). <a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
+<li>Wanchao Liang et al. (2024). <a href="https://arxiv.org/abs/2410.06511">TorchTitan: One-stop PyTorch native solution for production ready LLM pre-training (arXiv 2410.06511)</a></li>
+<li>Tanishq Kumar et al. (2024). <a href="https://arxiv.org/abs/2411.04330">Scaling Laws for Precision (arXiv 2411.04330)</a></li>
+<li>Dan Su et al. (2024). <a href="https://arxiv.org/abs/2412.02595">Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595)</a></li>
+<li>Artidoro Pagnoni et al. (2024). <a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
+<li>DeepSeek-AI et al. (2024). <a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
+<li>Team OLMo et al. (2024). <a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious (arXiv 2501.00656)</a></li>
+<li>Loubna Ben Allal et al. (2025). <a href="https://arxiv.org/abs/2502.02737">SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model (arXiv 2502.02737)</a></li>
+<li>Jingyuan Liu et al. (2025). <a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
+<li>Alisa Liu et al. (2025). <a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
+<li>Gemma Team et al. (2025). <a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
+<li>Essential AI et al. (2025). <a href="https://arxiv.org/abs/2505.02222">Practical Efficiency of Muon for Pretraining (arXiv 2505.02222)</a></li>
+<li>An Yang et al. (2025). <a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report (arXiv 2505.09388)</a></li>
+<li>Brian Chmiel et al. (2025). <a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
+<li>Sukjun Hwang, Brandon Wang, Albert Gu (2025). <a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
+<li>Kimi Team et al. (2025). <a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
+<li>Team Olmo et al. (2025). <a href="https://arxiv.org/abs/2512.13961">Olmo 3 (arXiv 2512.13961)</a></li>
+<li>Ted Zadouri et al. (2026). <a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
+<li>Jialu Wang et al. (2026). <a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
+<li>Justin Lovelace et al. (2026). <a href="https://arxiv.org/abs/2605.01640">Prescriptive Scaling Laws for Data Constrained Training (arXiv 2605.01640)</a></li>
+<li>Julie Kallini et al. (2026). <a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
+<li>Mikail Khona et al. (2026). <a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
+<li>Ruoming Jin et al. (2026). <a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
 </ol>
 </details>
 <!-- Generated bibliography -->
-We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
+We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.

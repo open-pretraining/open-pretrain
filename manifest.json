@@ -21,11 +21,7 @@
     "pdf_url": "https://arxiv.org/pdf/2406.17557.pdf",
     "category": "01-pretraining-data",
     "short_label": "FineWeb",
-    "why_it_matters": "15T-token web corpus & FineWeb-Edu; gold-standard Common Crawl filtering/dedup ablations.",
-    "pdf_path": "papers/01-pretraining-data/2406.17557_fineweb.pdf",
-    "txt_path": "papers/01-pretraining-data/2406.17557_fineweb.txt",
-    "pdf_bytes": 3137041,
-    "txt_lines": 3219
+    "why_it_matters": "15T-token web corpus & FineWeb-Edu; gold-standard Common Crawl filtering/dedup ablations."
   },
   {
     "arxiv_id": "2406.11794",
@@ -100,11 +96,7 @@
     "pdf_url": "https://arxiv.org/pdf/2406.11794.pdf",
     "category": "01-pretraining-data",
     "short_label": "DCLM",
-    "why_it_matters": "DataComp-LM benchmark & model-based filtering recipes across 240T Common Crawl tokens.",
-    "pdf_path": "papers/01-pretraining-data/2406.11794_dclm.pdf",
-    "txt_path": "papers/01-pretraining-data/2406.11794_dclm.txt",
-    "pdf_bytes": 1656647,
-    "txt_lines": 6607
+    "why_it_matters": "DataComp-LM benchmark & model-based filtering recipes across 240T Common Crawl tokens."
   },
   {
     "arxiv_id": "2402.00159",
@@ -156,11 +148,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.00159.pdf",
     "category": "01-pretraining-data",
     "short_label": "Dolma",
-    "why_it_matters": "AI2's 3T open pretraining corpus, pipeline, decontamination, and mixing methodology.",
-    "pdf_path": "papers/01-pretraining-data/2402.00159_dolma.pdf",
-    "txt_path": "papers/01-pretraining-data/2402.00159_dolma.txt",
-    "pdf_bytes": 9322875,
-    "txt_lines": 10732
+    "why_it_matters": "AI2's 3T open pretraining corpus, pipeline, decontamination, and mixing methodology."
   },
   {
     "arxiv_id": "2412.02595",
@@ -185,11 +173,7 @@
     "pdf_url": "https://arxiv.org/pdf/2412.02595.pdf",
     "category": "01-pretraining-data",
     "short_label": "Nemotron-CC",
-    "why_it_matters": "Classifier ensembling + synthetic rephrasing for high-quality long-horizon (15T+) pretraining.",
-    "pdf_path": "papers/01-pretraining-data/2412.02595_nemotron-cc.pdf",
-    "txt_path": "papers/01-pretraining-data/2412.02595_nemotron-cc.txt",
-    "pdf_bytes": 400835,
-    "txt_lines": 1949
+    "why_it_matters": "Classifier ensembling + synthetic rephrasing for high-quality long-horizon (15T+) pretraining."
   },
   {
     "arxiv_id": "2306.01116",
@@ -214,11 +198,7 @@
     "pdf_url": "https://arxiv.org/pdf/2306.01116.pdf",
     "category": "01-pretraining-data",
     "short_label": "RefinedWeb",
-    "why_it_matters": "Proved properly filtered & deduplicated web data alone outperforms curated mixtures.",
-    "pdf_path": "papers/01-pretraining-data/2306.01116_refinedweb.pdf",
-    "txt_path": "papers/01-pretraining-data/2306.01116_refinedweb.txt",
-    "pdf_bytes": 1134285,
-    "txt_lines": 3302
+    "why_it_matters": "Proved properly filtered & deduplicated web data alone outperforms curated mixtures."
   },
   {
     "arxiv_id": "2305.10429",
@@ -244,11 +224,7 @@
     "pdf_url": "https://arxiv.org/pdf/2305.10429.pdf",
     "category": "01-pretraining-data",
     "short_label": "DoReMi",
-    "why_it_matters": "Using small proxy models to optimize domain data mixture weights for larger pretraining runs.",
-    "pdf_path": "papers/01-pretraining-data/2305.10429_doremi.pdf",
-    "txt_path": "papers/01-pretraining-data/2305.10429_doremi.txt",
-    "pdf_bytes": 7166204,
-    "txt_lines": 1912
+    "why_it_matters": "Using small proxy models to optimize domain data mixture weights for larger pretraining runs."
   },
   {
     "arxiv_id": "2306.11644",
@@ -283,11 +259,7 @@
     "pdf_url": "https://arxiv.org/pdf/2306.11644.pdf",
     "category": "01-pretraining-data",
     "short_label": "Textbooks Are All You Need (Phi-1)",
-    "why_it_matters": "Synthetic textbook-quality data as a massive compute multiplier for small models.",
-    "pdf_path": "papers/01-pretraining-data/2306.11644_textbooks-are-all-you-need-phi-1.pdf",
-    "txt_path": "papers/01-pretraining-data/2306.11644_textbooks-are-all-you-need-phi-1.txt",
-    "pdf_bytes": 1439738,
-    "txt_lines": 2336
+    "why_it_matters": "Synthetic textbook-quality data as a massive compute multiplier for small models."
   },
   {
     "arxiv_id": "2403.16952",
@@ -309,11 +281,7 @@
     "pdf_url": "https://arxiv.org/pdf/2403.16952.pdf",
     "category": "01-pretraining-data",
     "short_label": "Data Mixing Laws",
-    "why_it_matters": "Quantitative scaling laws for predicting loss as a function of pretraining domain mix.",
-    "pdf_path": "papers/01-pretraining-data/2403.16952_data-mixing-laws.pdf",
-    "txt_path": "papers/01-pretraining-data/2403.16952_data-mixing-laws.txt",
-    "pdf_bytes": 4969417,
-    "txt_lines": 2738
+    "why_it_matters": "Quantitative scaling laws for predicting loss as a function of pretraining domain mix."
   },
   {
     "arxiv_id": "2107.06499",
@@ -336,11 +304,7 @@
     "pdf_url": "https://arxiv.org/pdf/2107.06499.pdf",
     "category": "01-pretraining-data",
     "short_label": "Deduplicating Training Data",
-    "why_it_matters": "Classic proof that deduplicating corpora cuts memorization and improves step efficiency.",
-    "pdf_path": "papers/01-pretraining-data/2107.06499_deduplicating-training-data.pdf",
-    "txt_path": "papers/01-pretraining-data/2107.06499_deduplicating-training-data.txt",
-    "pdf_bytes": 720473,
-    "txt_lines": 2353
+    "why_it_matters": "Classic proof that deduplicating corpora cuts memorization and improves step efficiency."
   },
   {
     "arxiv_id": "2412.08905",
@@ -383,11 +347,7 @@
     "pdf_url": "https://arxiv.org/pdf/2412.08905.pdf",
     "category": "01-pretraining-data",
     "short_label": "Phi-4 (Synthetic Data)",
-    "why_it_matters": "14B model demonstrating strategic synthetic data pipelines across pretraining and post-training.",
-    "pdf_path": "papers/01-pretraining-data/2412.08905_phi-4-synthetic-data.pdf",
-    "txt_path": "papers/01-pretraining-data/2412.08905_phi-4-synthetic-data.txt",
-    "pdf_bytes": 1016588,
-    "txt_lines": 2531
+    "why_it_matters": "14B model demonstrating strategic synthetic data pipelines across pretraining and post-training."
   },
   {
     "arxiv_id": "2509.14786",
@@ -407,11 +367,7 @@
     "pdf_url": "https://arxiv.org/pdf/2509.14786.pdf",
     "category": "01-pretraining-data",
     "short_label": "Marin Data-Efficient Pretraining",
-    "why_it_matters": "Data-efficient pretraining algorithms in fixed-data / high-compute regimes from the open Marin community.",
-    "pdf_path": "papers/01-pretraining-data/2509.14786_marin-data-efficient-pretraining.pdf",
-    "txt_path": "papers/01-pretraining-data/2509.14786_marin-data-efficient-pretraining.txt",
-    "pdf_bytes": 5909736,
-    "txt_lines": 2456
+    "why_it_matters": "Data-efficient pretraining algorithms in fixed-data / high-compute regimes from the open Marin community."
   },
   {
     "arxiv_id": "2505.05427",
@@ -439,11 +395,7 @@
     "pdf_url": "https://arxiv.org/pdf/2505.05427.pdf",
     "category": "01-pretraining-data",
     "short_label": "Ultra-FineWeb",
-    "why_it_matters": "FastText classifier filtering & verification pipeline over 1T English + 120B Chinese high-quality tokens.",
-    "pdf_path": "papers/01-pretraining-data/2505.05427_ultra-fineweb.pdf",
-    "txt_path": "papers/01-pretraining-data/2505.05427_ultra-fineweb.txt",
-    "pdf_bytes": 2116578,
-    "txt_lines": 2091
+    "why_it_matters": "FastText classifier filtering & verification pipeline over 1T English + 120B Chinese high-quality tokens."
   },
   {
     "arxiv_id": "2303.09540",
@@ -464,11 +416,7 @@
     "pdf_url": "https://arxiv.org/pdf/2303.09540.pdf",
     "category": "01-pretraining-data",
     "short_label": "SemDeDup",
-    "why_it_matters": "Embedding-based semantic deduplication cutting web dataset size in half without losing performance.",
-    "pdf_path": "papers/01-pretraining-data/2303.09540_semdedup.pdf",
-    "txt_path": "papers/01-pretraining-data/2303.09540_semdedup.txt",
-    "pdf_bytes": 18814320,
-    "txt_lines": 4345
+    "why_it_matters": "Embedding-based semantic deduplication cutting web dataset size in half without losing performance."
   },
   {
     "arxiv_id": "2305.17493",
@@ -490,11 +438,7 @@
     "pdf_url": "https://arxiv.org/pdf/2305.17493.pdf",
     "category": "01-pretraining-data",
     "short_label": "Model Collapse (Curse of Recursion)",
-    "why_it_matters": "Shows how naive recursive training on synthetic outputs collapses distribution tails.",
-    "pdf_path": "papers/01-pretraining-data/2305.17493_model-collapse-curse-of-recursion.pdf",
-    "txt_path": "papers/01-pretraining-data/2305.17493_model-collapse-curse-of-recursion.txt",
-    "pdf_bytes": 2354065,
-    "txt_lines": 1889
+    "why_it_matters": "Shows how naive recursive training on synthetic outputs collapses distribution tails."
   },
   {
     "arxiv_id": "2403.08763",
@@ -518,11 +462,7 @@
     "pdf_url": "https://arxiv.org/pdf/2403.08763.pdf",
     "category": "01-pretraining-data",
     "short_label": "Continual Pretraining Scaling",
-    "why_it_matters": "Simple, scalable LR re-warming + replay recipes for continually pretraining base LLMs.",
-    "pdf_path": "papers/01-pretraining-data/2403.08763_continual-pretraining-scaling.pdf",
-    "txt_path": "papers/01-pretraining-data/2403.08763_continual-pretraining-scaling.txt",
-    "pdf_bytes": 2342159,
-    "txt_lines": 5420
+    "why_it_matters": "Simple, scalable LR re-warming + replay recipes for continually pretraining base LLMs."
   },
   {
     "arxiv_id": "2101.00027",
@@ -550,11 +490,7 @@
     "pdf_url": "https://arxiv.org/pdf/2101.00027.pdf",
     "category": "01-pretraining-data",
     "short_label": "The Pile",
-    "why_it_matters": "EleutherAI's classic 825 GiB diverse open pretraining corpus that set the open data standard.",
-    "pdf_path": "papers/01-pretraining-data/2101.00027_the-pile.pdf",
-    "txt_path": "papers/01-pretraining-data/2101.00027_the-pile.txt",
-    "pdf_bytes": 1528989,
-    "txt_lines": 6937
+    "why_it_matters": "EleutherAI's classic 825 GiB diverse open pretraining corpus that set the open data standard."
   },
   {
     "arxiv_id": "2402.19173",
@@ -636,11 +572,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.19173.pdf",
     "category": "01-pretraining-data",
     "short_label": "StarCoder2 & The Stack v2",
-    "why_it_matters": "Code pretraining corpus & recipe spanning 600+ programming languages from Software Heritage.",
-    "pdf_path": "papers/01-pretraining-data/2402.19173_starcoder2-the-stack-v2.pdf",
-    "txt_path": "papers/01-pretraining-data/2402.19173_starcoder2-the-stack-v2.txt",
-    "pdf_bytes": 1114300,
-    "txt_lines": 5580
+    "why_it_matters": "Code pretraining corpus & recipe spanning 600+ programming languages from Software Heritage."
   },
   {
     "arxiv_id": "2402.01035",
@@ -659,11 +591,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.01035.pdf",
     "category": "02-tokenizers",
     "short_label": "Tokenizer Choices for Pretraining",
-    "why_it_matters": "Empirical guide to vocab size, regex pre-tokenization, compression, and domain adaptation.",
-    "pdf_path": "papers/02-tokenizers/2402.01035_tokenizer-choices-for-pretraining.pdf",
-    "txt_path": "papers/02-tokenizers/2402.01035_tokenizer-choices-for-pretraining.txt",
-    "pdf_bytes": 1504958,
-    "txt_lines": 3228
+    "why_it_matters": "Empirical guide to vocab size, regex pre-tokenization, compression, and domain adaptation."
   },
   {
     "arxiv_id": "2407.13623",
@@ -687,11 +615,7 @@
     "pdf_url": "https://arxiv.org/pdf/2407.13623.pdf",
     "category": "02-tokenizers",
     "short_label": "Scaling Laws with Vocabulary",
-    "why_it_matters": "Shows optimal vocabulary size scales with compute/model size; larger models deserve larger vocabs.",
-    "pdf_path": "papers/02-tokenizers/2407.13623_scaling-laws-with-vocabulary.pdf",
-    "txt_path": "papers/02-tokenizers/2407.13623_scaling-laws-with-vocabulary.txt",
-    "pdf_bytes": 3640181,
-    "txt_lines": 2111
+    "why_it_matters": "Shows optimal vocabulary size scales with compute/model size; larger models deserve larger vocabs."
   },
   {
     "arxiv_id": "2503.13423",
@@ -713,11 +637,7 @@
     "pdf_url": "https://arxiv.org/pdf/2503.13423.pdf",
     "category": "02-tokenizers",
     "short_label": "SuperBPE",
-    "why_it_matters": "Multi-word 'superword' BPE crossing whitespace boundaries: up to 33% fewer tokens & big benchmark gains.",
-    "pdf_path": "papers/02-tokenizers/2503.13423_superbpe.pdf",
-    "txt_path": "papers/02-tokenizers/2503.13423_superbpe.txt",
-    "pdf_bytes": 1775108,
-    "txt_lines": 2614
+    "why_it_matters": "Multi-word 'superword' BPE crossing whitespace boundaries: up to 33% fewer tokens & big benchmark gains."
   },
   {
     "arxiv_id": "2412.09871",
@@ -747,11 +667,7 @@
     "pdf_url": "https://arxiv.org/pdf/2412.09871.pdf",
     "category": "02-tokenizers",
     "short_label": "Byte Latent Transformer (BLT)",
-    "why_it_matters": "Tokenizer-free raw-byte model using dynamic entropy-based patching up to 8B / 4T bytes.",
-    "pdf_path": "papers/02-tokenizers/2412.09871_byte-latent-transformer-blt.pdf",
-    "txt_path": "papers/02-tokenizers/2412.09871_byte-latent-transformer-blt.txt",
-    "pdf_bytes": 2388447,
-    "txt_lines": 2589
+    "why_it_matters": "Tokenizer-free raw-byte model using dynamic entropy-based patching up to 8B / 4T bytes."
   },
   {
     "arxiv_id": "2605.08044",
@@ -775,11 +691,7 @@
     "pdf_url": "https://arxiv.org/pdf/2605.08044.pdf",
     "category": "02-tokenizers",
     "short_label": "Fast Byte Latent Transformer",
-    "why_it_matters": "Block-wise diffusion & self-speculation to solve autoregressive latency in byte-level LLMs.",
-    "pdf_path": "papers/02-tokenizers/2605.08044_fast-byte-latent-transformer.pdf",
-    "txt_path": "papers/02-tokenizers/2605.08044_fast-byte-latent-transformer.txt",
-    "pdf_bytes": 1492748,
-    "txt_lines": 5203
+    "why_it_matters": "Block-wise diffusion & self-speculation to solve autoregressive latency in byte-level LLMs."
   },
   {
     "arxiv_id": "2507.07955",
@@ -798,11 +710,7 @@
     "pdf_url": "https://arxiv.org/pdf/2507.07955.pdf",
     "category": "02-tokenizers",
     "short_label": "H-Net (Dynamic Chunking)",
-    "why_it_matters": "End-to-end learned hierarchical chunking replacing static BPE tokenizers entirely.",
-    "pdf_path": "papers/02-tokenizers/2507.07955_h-net-dynamic-chunking.pdf",
-    "txt_path": "papers/02-tokenizers/2507.07955_h-net-dynamic-chunking.txt",
-    "pdf_bytes": 1375282,
-    "txt_lines": 4116
+    "why_it_matters": "End-to-end learned hierarchical chunking replacing static BPE tokenizers entirely."
   },
   {
     "arxiv_id": "1508.07909",
@@ -821,11 +729,7 @@
     "pdf_url": "https://arxiv.org/pdf/1508.07909.pdf",
     "category": "02-tokenizers",
     "short_label": "Neural Machine Translation with BPE",
-    "why_it_matters": "The original subword BPE paper that underpins modern LLM tokenization.",
-    "pdf_path": "papers/02-tokenizers/1508.07909_neural-machine-translation-with-bpe.pdf",
-    "txt_path": "papers/02-tokenizers/1508.07909_neural-machine-translation-with-bpe.txt",
-    "pdf_bytes": 193216,
-    "txt_lines": 1054
+    "why_it_matters": "The original subword BPE paper that underpins modern LLM tokenization."
   },
   {
     "arxiv_id": "1706.03762",
@@ -849,11 +753,7 @@
     "pdf_url": "https://arxiv.org/pdf/1706.03762.pdf",
     "category": "03-architectures",
     "short_label": "Attention Is All You Need",
-    "why_it_matters": "The original Transformer architecture paper.",
-    "pdf_path": "papers/03-architectures/1706.03762_attention-is-all-you-need.pdf",
-    "txt_path": "papers/03-architectures/1706.03762_attention-is-all-you-need.txt",
-    "pdf_bytes": 2215244,
-    "txt_lines": 1327
+    "why_it_matters": "The original Transformer architecture paper."
   },
   {
     "arxiv_id": "1910.07467",
@@ -871,11 +771,7 @@
     "pdf_url": "https://arxiv.org/pdf/1910.07467.pdf",
     "category": "03-architectures",
     "short_label": "RMSNorm",
-    "why_it_matters": "Root Mean Square Layer Normalization \u2014 standard normalization in modern LLMs.",
-    "pdf_path": "papers/03-architectures/1910.07467_rmsnorm.pdf",
-    "txt_path": "papers/03-architectures/1910.07467_rmsnorm.txt",
-    "pdf_bytes": 555031,
-    "txt_lines": 1443
+    "why_it_matters": "Root Mean Square Layer Normalization \u2014 standard normalization in modern LLMs."
   },
   {
     "arxiv_id": "2002.05202",
@@ -892,11 +788,7 @@
     "pdf_url": "https://arxiv.org/pdf/2002.05202.pdf",
     "category": "03-architectures",
     "short_label": "GLU Variants (SwiGLU)",
-    "why_it_matters": "SwiGLU/GeGLU feed-forward blocks used in Llama, Qwen, DeepSeek, OLMo, and Gemma.",
-    "pdf_path": "papers/03-architectures/2002.05202_glu-variants-swiglu.pdf",
-    "txt_path": "papers/03-architectures/2002.05202_glu-variants-swiglu.txt",
-    "pdf_bytes": 109135,
-    "txt_lines": 596
+    "why_it_matters": "SwiGLU/GeGLU feed-forward blocks used in Llama, Qwen, DeepSeek, OLMo, and Gemma."
   },
   {
     "arxiv_id": "2104.09864",
@@ -918,11 +810,7 @@
     "pdf_url": "https://arxiv.org/pdf/2104.09864.pdf",
     "category": "03-architectures",
     "short_label": "RoFormer (RoPE)",
-    "why_it_matters": "Rotary Position Embeddings \u2014 the de facto positional encoding of modern LLMs.",
-    "pdf_path": "papers/03-architectures/2104.09864_roformer-rope.pdf",
-    "txt_path": "papers/03-architectures/2104.09864_roformer-rope.txt",
-    "pdf_bytes": 599289,
-    "txt_lines": 1423
+    "why_it_matters": "Rotary Position Embeddings \u2014 the de facto positional encoding of modern LLMs."
   },
   {
     "arxiv_id": "2309.00071",
@@ -942,11 +830,7 @@
     "pdf_url": "https://arxiv.org/pdf/2309.00071.pdf",
     "category": "03-architectures",
     "short_label": "YaRN",
-    "why_it_matters": "Compute-efficient RoPE context window extension to 64K-128K+ tokens.",
-    "pdf_path": "papers/03-architectures/2309.00071_yarn.pdf",
-    "txt_path": "papers/03-architectures/2309.00071_yarn.txt",
-    "pdf_bytes": 838521,
-    "txt_lines": 2037
+    "why_it_matters": "Compute-efficient RoPE context window extension to 64K-128K+ tokens."
   },
   {
     "arxiv_id": "2305.13245",
@@ -968,11 +852,7 @@
     "pdf_url": "https://arxiv.org/pdf/2305.13245.pdf",
     "category": "03-architectures",
     "short_label": "GQA (Grouped-Query Attention)",
-    "why_it_matters": "KV-cache compression trading negligible quality for large inference bandwidth savings.",
-    "pdf_path": "papers/03-architectures/2305.13245_gqa-grouped-query-attention.pdf",
-    "txt_path": "papers/03-architectures/2305.13245_gqa-grouped-query-attention.txt",
-    "pdf_bytes": 269116,
-    "txt_lines": 631
+    "why_it_matters": "KV-cache compression trading negligible quality for large inference bandwidth savings."
   },
   {
     "arxiv_id": "2302.05442",
@@ -1030,11 +910,7 @@
     "pdf_url": "https://arxiv.org/pdf/2302.05442.pdf",
     "category": "03-architectures",
     "short_label": "QK-Norm / Scaling ViT to 22B",
-    "why_it_matters": "Introduces QK-Norm to prevent attention logit growth and training divergence at scale.",
-    "pdf_path": "papers/03-architectures/2302.05442_qk-norm-scaling-vit-to-22b.pdf",
-    "txt_path": "papers/03-architectures/2302.05442_qk-norm-scaling-vit-to-22b.txt",
-    "pdf_bytes": 5193785,
-    "txt_lines": 4962
+    "why_it_matters": "Introduces QK-Norm to prevent attention logit growth and training divergence at scale."
   },
   {
     "arxiv_id": "2101.03961",
@@ -1053,11 +929,7 @@
     "pdf_url": "https://arxiv.org/pdf/2101.03961.pdf",
     "category": "03-architectures",
     "short_label": "Switch Transformers",
-    "why_it_matters": "Foundational simplified top-1 sparse Mixture-of-Experts (MoE) architecture.",
-    "pdf_path": "papers/03-architectures/2101.03961_switch-transformers.pdf",
-    "txt_path": "papers/03-architectures/2101.03961_switch-transformers.txt",
-    "pdf_bytes": 1304157,
-    "txt_lines": 2742
+    "why_it_matters": "Foundational simplified top-1 sparse Mixture-of-Experts (MoE) architecture."
   },
   {
     "arxiv_id": "2401.06066",
@@ -1090,11 +962,7 @@
     "pdf_url": "https://arxiv.org/pdf/2401.06066.pdf",
     "category": "03-architectures",
     "short_label": "DeepSeekMoE",
-    "why_it_matters": "Fine-grained expert segmentation + shared experts for superior MoE specialization.",
-    "pdf_path": "papers/03-architectures/2401.06066_deepseekmoe.pdf",
-    "txt_path": "papers/03-architectures/2401.06066_deepseekmoe.txt",
-    "pdf_bytes": 733666,
-    "txt_lines": 3428
+    "why_it_matters": "Fine-grained expert segmentation + shared experts for superior MoE specialization."
   },
   {
     "arxiv_id": "2405.04434",
@@ -1267,11 +1135,7 @@
     "pdf_url": "https://arxiv.org/pdf/2405.04434.pdf",
     "category": "03-architectures",
     "short_label": "DeepSeek-V2 (MLA)",
-    "why_it_matters": "Introduces Multi-head Latent Attention (MLA) for radical KV-cache compression.",
-    "pdf_path": "papers/03-architectures/2405.04434_deepseek-v2-mla.pdf",
-    "txt_path": "papers/03-architectures/2405.04434_deepseek-v2-mla.txt",
-    "pdf_bytes": 1586880,
-    "txt_lines": 4111
+    "why_it_matters": "Introduces Multi-head Latent Attention (MLA) for radical KV-cache compression."
   },
   {
     "arxiv_id": "2404.19737",
@@ -1292,11 +1156,7 @@
     "pdf_url": "https://arxiv.org/pdf/2404.19737.pdf",
     "category": "03-architectures",
     "short_label": "Multi-Token Prediction (MTP)",
-    "why_it_matters": "Training models to predict multiple future tokens at once \u2014 stronger representations & faster decoding.",
-    "pdf_path": "papers/03-architectures/2404.19737_multi-token-prediction-mtp.pdf",
-    "txt_path": "papers/03-architectures/2404.19737_multi-token-prediction-mtp.txt",
-    "pdf_bytes": 1725307,
-    "txt_lines": 3893
+    "why_it_matters": "Training models to predict multiple future tokens at once \u2014 stronger representations & faster decoding."
   },
   {
     "arxiv_id": "2405.21060",
@@ -1314,11 +1174,7 @@
     "pdf_url": "https://arxiv.org/pdf/2405.21060.pdf",
     "category": "03-architectures",
     "short_label": "Mamba-2 (Transformers are SSMs)",
-    "why_it_matters": "State Space Duality unifying structured SSMs and attention for sub-quadratic architectures.",
-    "pdf_path": "papers/03-architectures/2405.21060_mamba-2-transformers-are-ssms.pdf",
-    "txt_path": "papers/03-architectures/2405.21060_mamba-2-transformers-are-ssms.txt",
-    "pdf_bytes": 3209170,
-    "txt_lines": 5589
+    "why_it_matters": "State Space Duality unifying structured SSMs and attention for sub-quadratic architectures."
   },
   {
     "arxiv_id": "2512.24880",
@@ -1354,11 +1210,7 @@
     "pdf_url": "https://arxiv.org/pdf/2512.24880.pdf",
     "category": "03-architectures",
     "short_label": "mHC (DeepSeek)",
-    "why_it_matters": "Manifold-Constrained Hyper-Connections restoring identity-mapping stability in widened residual streams.",
-    "pdf_path": "papers/03-architectures/2512.24880_mhc-deepseek.pdf",
-    "txt_path": "papers/03-architectures/2512.24880_mhc-deepseek.txt",
-    "pdf_bytes": 635294,
-    "txt_lines": 2056
+    "why_it_matters": "Manifold-Constrained Hyper-Connections restoring identity-mapping stability in widened residual streams."
   },
   {
     "arxiv_id": "2502.11089",
@@ -1389,11 +1241,7 @@
     "pdf_url": "https://arxiv.org/pdf/2502.11089.pdf",
     "category": "03-architectures",
     "short_label": "Native Sparse Attention (NSA)",
-    "why_it_matters": "DeepSeek's hardware-aligned, natively trainable sparse attention for ultra-long contexts.",
-    "pdf_path": "papers/03-architectures/2502.11089_native-sparse-attention-nsa.pdf",
-    "txt_path": "papers/03-architectures/2502.11089_native-sparse-attention-nsa.txt",
-    "pdf_bytes": 1435777,
-    "txt_lines": 1797
+    "why_it_matters": "DeepSeek's hardware-aligned, natively trainable sparse attention for ultra-long contexts."
   },
   {
     "arxiv_id": "2502.13189",
@@ -1434,11 +1282,7 @@
     "pdf_url": "https://arxiv.org/pdf/2502.13189.pdf",
     "category": "03-architectures",
     "short_label": "MoBA (Mixture of Block Attention)",
-    "why_it_matters": "Moonshot AI's trainable sparse block attention routing for long-context LLMs.",
-    "pdf_path": "papers/03-architectures/2502.13189_moba-mixture-of-block-attention.pdf",
-    "txt_path": "papers/03-architectures/2502.13189_moba-mixture-of-block-attention.txt",
-    "pdf_bytes": 1573753,
-    "txt_lines": 1556
+    "why_it_matters": "Moonshot AI's trainable sparse block attention routing for long-context LLMs."
   },
   {
     "arxiv_id": "2501.00663",
@@ -1457,11 +1301,7 @@
     "pdf_url": "https://arxiv.org/pdf/2501.00663.pdf",
     "category": "03-architectures",
     "short_label": "Titans (Test-Time Memory)",
-    "why_it_matters": "Google's neural long-term memory module learning to memorize at test time alongside attention.",
-    "pdf_path": "papers/03-architectures/2501.00663_titans-test-time-memory.pdf",
-    "txt_path": "papers/03-architectures/2501.00663_titans-test-time-memory.txt",
-    "pdf_bytes": 3657065,
-    "txt_lines": 2676
+    "why_it_matters": "Google's neural long-term memory module learning to memorize at test time alongside attention."
   },
   {
     "arxiv_id": "2412.06464",
@@ -1480,11 +1320,7 @@
     "pdf_url": "https://arxiv.org/pdf/2412.06464.pdf",
     "category": "03-architectures",
     "short_label": "Gated DeltaNet",
-    "why_it_matters": "Improves Mamba-2 linear attention with the delta rule and gating for stronger recall.",
-    "pdf_path": "papers/03-architectures/2412.06464_gated-deltanet.pdf",
-    "txt_path": "papers/03-architectures/2412.06464_gated-deltanet.txt",
-    "pdf_bytes": 442953,
-    "txt_lines": 2346
+    "why_it_matters": "Improves Mamba-2 linear attention with the delta rule and gating for stronger recall."
   },
   {
     "arxiv_id": "2410.05258",
@@ -1507,11 +1343,7 @@
     "pdf_url": "https://arxiv.org/pdf/2410.05258.pdf",
     "category": "03-architectures",
     "short_label": "Differential Transformer",
-    "why_it_matters": "Cancels attention noise via paired softmax difference, improving retrieval and reducing hallucination.",
-    "pdf_path": "papers/03-architectures/2410.05258_differential-transformer.pdf",
-    "txt_path": "papers/03-architectures/2410.05258_differential-transformer.txt",
-    "pdf_bytes": 1077492,
-    "txt_lines": 2240
+    "why_it_matters": "Cancels attention noise via paired softmax difference, improving retrieval and reducing hallucination."
   },
   {
     "arxiv_id": "2503.14456",
@@ -1545,11 +1377,7 @@
     "pdf_url": "https://arxiv.org/pdf/2503.14456.pdf",
     "category": "03-architectures",
     "short_label": "RWKV-7 (Goose)",
-    "why_it_matters": "Expressive dynamic state-evolution RNN architecture competitive with Transformers at O(1) memory.",
-    "pdf_path": "papers/03-architectures/2503.14456_rwkv-7-goose.pdf",
-    "txt_path": "papers/03-architectures/2503.14456_rwkv-7-goose.txt",
-    "pdf_bytes": 3967870,
-    "txt_lines": 5583
+    "why_it_matters": "Expressive dynamic state-evolution RNN architecture competitive with Transformers at O(1) memory."
   },
   {
     "arxiv_id": "2401.04088",
@@ -1591,11 +1419,7 @@
     "pdf_url": "https://arxiv.org/pdf/2401.04088.pdf",
     "category": "03-architectures",
     "short_label": "Mixtral of Experts",
-    "why_it_matters": "Sparse 8x7B MoE proving open MoE models can beat much larger dense baselines at a fraction of inference FLOPs.",
-    "pdf_path": "papers/03-architectures/2401.04088_mixtral-of-experts.pdf",
-    "txt_path": "papers/03-architectures/2401.04088_mixtral-of-experts.txt",
-    "pdf_bytes": 2475990,
-    "txt_lines": 1086
+    "why_it_matters": "Sparse 8x7B MoE proving open MoE models can beat much larger dense baselines at a fraction of inference FLOPs."
   },
   {
     "arxiv_id": "2408.15664",
@@ -1616,11 +1440,7 @@
     "pdf_url": "https://arxiv.org/pdf/2408.15664.pdf",
     "category": "03-architectures",
     "short_label": "Auxiliary-Loss-Free MoE Balancing",
-    "why_it_matters": "DeepSeek's dynamic bias update achieving balanced MoE expert routing without quality-hurting aux losses.",
-    "pdf_path": "papers/03-architectures/2408.15664_auxiliary-loss-free-moe-balancing.pdf",
-    "txt_path": "papers/03-architectures/2408.15664_auxiliary-loss-free-moe-balancing.txt",
-    "pdf_bytes": 5179304,
-    "txt_lines": 942
+    "why_it_matters": "DeepSeek's dynamic bias update achieving balanced MoE expert routing without quality-hurting aux losses."
   },
   {
     "arxiv_id": "2409.02060",
@@ -1660,11 +1480,7 @@
     "pdf_url": "https://arxiv.org/pdf/2409.02060.pdf",
     "category": "03-architectures",
     "short_label": "OLMoE",
-    "why_it_matters": "Fully open 1B-active / 7B-total MoE analyzing routing specialization, upcycling, and training dynamics.",
-    "pdf_path": "papers/03-architectures/2409.02060_olmoe.pdf",
-    "txt_path": "papers/03-architectures/2409.02060_olmoe.txt",
-    "pdf_bytes": 6501620,
-    "txt_lines": 7172
+    "why_it_matters": "Fully open 1B-active / 7B-total MoE analyzing routing specialization, upcycling, and training dynamics."
   },
   {
     "arxiv_id": "1711.05101",
@@ -1682,11 +1498,7 @@
     "pdf_url": "https://arxiv.org/pdf/1711.05101.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "AdamW",
-    "why_it_matters": "Decoupled Weight Decay Regularization \u2014 the baseline optimizer for a decade of LLMs.",
-    "pdf_path": "papers/04-optimizers-and-precision/1711.05101_adamw.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/1711.05101_adamw.txt",
-    "pdf_bytes": 6063896,
-    "txt_lines": 839
+    "why_it_matters": "Decoupled Weight Decay Regularization \u2014 the baseline optimizer for a decade of LLMs."
   },
   {
     "arxiv_id": "2203.03466",
@@ -1712,11 +1524,7 @@
     "pdf_url": "https://arxiv.org/pdf/2203.03466.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "muP (Tensor Programs V)",
-    "why_it_matters": "Maximal Update Parameterization for zero-shot hyperparameter transfer from small to giant models.",
-    "pdf_path": "papers/04-optimizers-and-precision/2203.03466_mup-tensor-programs-v.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2203.03466_mup-tensor-programs-v.txt",
-    "pdf_bytes": 3195677,
-    "txt_lines": 5969
+    "why_it_matters": "Maximal Update Parameterization for zero-shot hyperparameter transfer from small to giant models."
   },
   {
     "arxiv_id": "2409.11321",
@@ -1740,11 +1548,7 @@
     "pdf_url": "https://arxiv.org/pdf/2409.11321.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "SOAP",
-    "why_it_matters": "Shampoo with Adam in the preconditioner's eigenbasis \u2014 major step/wall-clock speedup over AdamW.",
-    "pdf_path": "papers/04-optimizers-and-precision/2409.11321_soap.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2409.11321_soap.txt",
-    "pdf_bytes": 1300562,
-    "txt_lines": 1410
+    "why_it_matters": "Shampoo with Adam in the preconditioner's eigenbasis \u2014 major step/wall-clock speedup over AdamW."
   },
   {
     "arxiv_id": "2502.16982",
@@ -1788,11 +1592,7 @@
     "pdf_url": "https://arxiv.org/pdf/2502.16982.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Muon is Scalable",
-    "why_it_matters": "Moonshot AI proves Muon scales to 3B/16B MoE on 5.7T tokens with ~2x compute efficiency over AdamW.",
-    "pdf_path": "papers/04-optimizers-and-precision/2502.16982_muon-is-scalable.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2502.16982_muon-is-scalable.txt",
-    "pdf_bytes": 2077505,
-    "txt_lines": 2214
+    "why_it_matters": "Moonshot AI proves Muon scales to 3B/16B MoE on 5.7T tokens with ~2x compute efficiency over AdamW."
   },
   {
     "arxiv_id": "2505.02222",
@@ -1833,11 +1633,7 @@
     "pdf_url": "https://arxiv.org/pdf/2505.02222.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Practical Efficiency of Muon",
-    "why_it_matters": "Essential AI analysis of Muon's Pareto frontier, large-batch tolerance, and muP compatibility.",
-    "pdf_path": "papers/04-optimizers-and-precision/2505.02222_practical-efficiency-of-muon.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2505.02222_practical-efficiency-of-muon.txt",
-    "pdf_bytes": 1945579,
-    "txt_lines": 2953
+    "why_it_matters": "Essential AI analysis of Muon's Pareto frontier, large-batch tolerance, and muP compatibility."
   },
   {
     "arxiv_id": "2607.20548",
@@ -1867,11 +1663,7 @@
     "pdf_url": "https://arxiv.org/pdf/2607.20548.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "SOAP, Muon, and Beyond",
-    "why_it_matters": "NVIDIA's 2026 large-scale study of SOAP & Muon up to multi-billion params, trillion tokens & 100M-token batches.",
-    "pdf_path": "papers/04-optimizers-and-precision/2607.20548_soap-muon-and-beyond.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2607.20548_soap-muon-and-beyond.txt",
-    "pdf_bytes": 1206152,
-    "txt_lines": 1838
+    "why_it_matters": "NVIDIA's 2026 large-scale study of SOAP & Muon up to multi-billion params, trillion tokens & 100M-token batches."
   },
   {
     "arxiv_id": "2409.03137",
@@ -1890,11 +1682,7 @@
     "pdf_url": "https://arxiv.org/pdf/2409.03137.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "AdEMAMix",
-    "why_it_matters": "Dual-EMA momentum optimizer achieving faster convergence and higher data efficiency than AdamW.",
-    "pdf_path": "papers/04-optimizers-and-precision/2409.03137_ademamix.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2409.03137_ademamix.txt",
-    "pdf_bytes": 2901267,
-    "txt_lines": 4396
+    "why_it_matters": "Dual-EMA momentum optimizer achieving faster convergence and higher data efficiency than AdamW."
   },
   {
     "arxiv_id": "2405.15682",
@@ -1916,11 +1704,7 @@
     "pdf_url": "https://arxiv.org/pdf/2405.15682.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Schedule-Free Optimization",
-    "why_it_matters": "Removes explicit LR decay horizon via iterate averaging \u2014 strong baseline for continual runs.",
-    "pdf_path": "papers/04-optimizers-and-precision/2405.15682_schedule-free-optimization.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2405.15682_schedule-free-optimization.txt",
-    "pdf_bytes": 1593206,
-    "txt_lines": 4306
+    "why_it_matters": "Removes explicit LR decay horizon via iterate averaging \u2014 strong baseline for continual runs."
   },
   {
     "arxiv_id": "2310.18313",
@@ -1956,11 +1740,7 @@
     "pdf_url": "https://arxiv.org/pdf/2310.18313.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "FP8-LM",
-    "why_it_matters": "FP8 mixed-precision framework cutting memory and communication overhead for LLM training.",
-    "pdf_path": "papers/04-optimizers-and-precision/2310.18313_fp8-lm.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2310.18313_fp8-lm.txt",
-    "pdf_bytes": 980564,
-    "txt_lines": 2010
+    "why_it_matters": "FP8 mixed-precision framework cutting memory and communication overhead for LLM training."
   },
   {
     "arxiv_id": "2505.19115",
@@ -1980,11 +1760,7 @@
     "pdf_url": "https://arxiv.org/pdf/2505.19115.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "FP4 All the Way",
-    "why_it_matters": "Fully quantized FP4 training across weights, activations, and gradients for LLMs.",
-    "pdf_path": "papers/04-optimizers-and-precision/2505.19115_fp4-all-the-way.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2505.19115_fp4-all-the-way.txt",
-    "pdf_bytes": 902476,
-    "txt_lines": 1417
+    "why_it_matters": "Fully quantized FP4 training across weights, activations, and gradients for LLMs."
   },
   {
     "arxiv_id": "2309.14322",
@@ -2016,11 +1792,7 @@
     "pdf_url": "https://arxiv.org/pdf/2309.14322.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Small-Scale Proxies for Stability",
-    "why_it_matters": "Diagnosing and preventing loss spikes, z-loss, and attention logit blowups at scale.",
-    "pdf_path": "papers/04-optimizers-and-precision/2309.14322_small-scale-proxies-for-stability.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2309.14322_small-scale-proxies-for-stability.txt",
-    "pdf_bytes": 10685777,
-    "txt_lines": 3185
+    "why_it_matters": "Diagnosing and preventing loss spikes, z-loss, and attention logit blowups at scale."
   },
   {
     "arxiv_id": "2302.06675",
@@ -2048,11 +1820,7 @@
     "pdf_url": "https://arxiv.org/pdf/2302.06675.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Lion",
-    "why_it_matters": "Sign-momentum optimizer discovered via symbolic program search; lower memory than AdamW.",
-    "pdf_path": "papers/04-optimizers-and-precision/2302.06675_lion.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2302.06675_lion.txt",
-    "pdf_bytes": 1560733,
-    "txt_lines": 3210
+    "why_it_matters": "Sign-momentum optimizer discovered via symbolic program search; lower memory than AdamW."
   },
   {
     "arxiv_id": "2411.16085",
@@ -2072,11 +1840,7 @@
     "pdf_url": "https://arxiv.org/pdf/2411.16085.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Cautious Optimizers",
-    "why_it_matters": "One-line sign-agreement masking improving convergence across AdamW and Lion.",
-    "pdf_path": "papers/04-optimizers-and-precision/2411.16085_cautious-optimizers.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2411.16085_cautious-optimizers.txt",
-    "pdf_bytes": 6452441,
-    "txt_lines": 2109
+    "why_it_matters": "One-line sign-agreement masking improving convergence across AdamW and Lion."
   },
   {
     "arxiv_id": "2502.07529",
@@ -2098,11 +1862,7 @@
     "pdf_url": "https://arxiv.org/pdf/2502.07529.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Scion (Norm-Constrained LMOs)",
-    "why_it_matters": "Linear Minimization Oracle framework unifying spectral/norm-constrained optimizers with zero-shot transfer.",
-    "pdf_path": "papers/04-optimizers-and-precision/2502.07529_scion-norm-constrained-lmos.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2502.07529_scion-norm-constrained-lmos.txt",
-    "pdf_bytes": 1182000,
-    "txt_lines": 5495
+    "why_it_matters": "Linear Minimization Oracle framework unifying spectral/norm-constrained optimizers with zero-shot transfer."
   },
   {
     "arxiv_id": "2505.13416",
@@ -2122,11 +1882,7 @@
     "pdf_url": "https://arxiv.org/pdf/2505.13416.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Gluon (Muon & Scion Theory)",
-    "why_it_matters": "Theoretical & practical bridge explaining why layer-wise LMO optimizers like Muon/Scion beat AdamW.",
-    "pdf_path": "papers/04-optimizers-and-precision/2505.13416_gluon-muon-scion-theory.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2505.13416_gluon-muon-scion-theory.txt",
-    "pdf_bytes": 2157540,
-    "txt_lines": 6465
+    "why_it_matters": "Theoretical & practical bridge explaining why layer-wise LMO optimizers like Muon/Scion beat AdamW."
   },
   {
     "arxiv_id": "2606.27153",
@@ -2153,11 +1909,7 @@
     "pdf_url": "https://arxiv.org/pdf/2606.27153.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "DMuon",
-    "why_it_matters": "Distributed Muon runtime achieving near-AdamW per-step wall-clock latency at cluster scale.",
-    "pdf_path": "papers/04-optimizers-and-precision/2606.27153_dmuon.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2606.27153_dmuon.txt",
-    "pdf_bytes": 2218093,
-    "txt_lines": 1124
+    "why_it_matters": "Distributed Muon runtime achieving near-AdamW per-step wall-clock latency at cluster scale."
   },
   {
     "arxiv_id": "2611.07084",
@@ -2186,11 +1938,7 @@
     "pdf_url": "https://arxiv.org/pdf/2611.07084.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "DMuon-2",
-    "why_it_matters": "Topology-aware matrix ownership and communication for scaling matrix optimizers in data parallelism.",
-    "pdf_path": "papers/04-optimizers-and-precision/2611.07084_dmuon-2.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2611.07084_dmuon-2.txt",
-    "pdf_bytes": 1411943,
-    "txt_lines": 3216
+    "why_it_matters": "Topology-aware matrix ownership and communication for scaling matrix optimizers in data parallelism."
   },
   {
     "arxiv_id": "2609.35701",
@@ -2209,11 +1957,7 @@
     "pdf_url": "https://arxiv.org/pdf/2609.35701.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "MeqMuon",
-    "why_it_matters": "Matrix-Equilibrating Muon balancing row/column scales without second-moment memory states.",
-    "pdf_path": "papers/04-optimizers-and-precision/2609.35701_meqmuon.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2609.35701_meqmuon.txt",
-    "pdf_bytes": 702002,
-    "txt_lines": 1729
+    "why_it_matters": "Matrix-Equilibrating Muon balancing row/column scales without second-moment memory states."
   },
   {
     "arxiv_id": "2610.37647",
@@ -2232,11 +1976,7 @@
     "pdf_url": "https://arxiv.org/pdf/2610.37647.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "MuonGS",
-    "why_it_matters": "Gram-Schmidt projection variant of Muon with relaxed weight-norm control for long pretraining horizons.",
-    "pdf_path": "papers/04-optimizers-and-precision/2610.37647_muongs.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2610.37647_muongs.txt",
-    "pdf_bytes": 4159216,
-    "txt_lines": 2778
+    "why_it_matters": "Gram-Schmidt projection variant of Muon with relaxed weight-norm control for long pretraining horizons."
   },
   {
     "arxiv_id": "2610.17285",
@@ -2260,11 +2000,7 @@
     "pdf_url": "https://arxiv.org/pdf/2610.17285.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "G-Scion (Layer Geometry)",
-    "why_it_matters": "Measures optimal sign vs. spectral geometry per layer in mixed-optimizer LLM training.",
-    "pdf_path": "papers/04-optimizers-and-precision/2610.17285_g-scion-layer-geometry.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2610.17285_g-scion-layer-geometry.txt",
-    "pdf_bytes": 611109,
-    "txt_lines": 2917
+    "why_it_matters": "Measures optimal sign vs. spectral geometry per layer in mixed-optimizer LLM training."
   },
   {
     "arxiv_id": "2405.18392",
@@ -2286,11 +2022,7 @@
     "pdf_url": "https://arxiv.org/pdf/2405.18392.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "WSD & Infinite LR Schedules",
-    "why_it_matters": "Scaling laws and compute-optimal training beyond fixed cosine training durations.",
-    "pdf_path": "papers/04-optimizers-and-precision/2405.18392_wsd-infinite-lr-schedules.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2405.18392_wsd-infinite-lr-schedules.txt",
-    "pdf_bytes": 2084691,
-    "txt_lines": 3218
+    "why_it_matters": "Scaling laws and compute-optimal training beyond fixed cosine training durations."
   },
   {
     "arxiv_id": "2409.12517",
@@ -2310,11 +2042,7 @@
     "pdf_url": "https://arxiv.org/pdf/2409.12517.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Scaling FP8 to Trillion Tokens",
-    "why_it_matters": "Uncovers late-stage SwiGLU outlier spikes in FP8 training and fixes them with Smooth-SwiGLU + FP8 Adam.",
-    "pdf_path": "papers/04-optimizers-and-precision/2409.12517_scaling-fp8-to-trillion-tokens.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2409.12517_scaling-fp8-to-trillion-tokens.txt",
-    "pdf_bytes": 1804800,
-    "txt_lines": 1468
+    "why_it_matters": "Uncovers late-stage SwiGLU outlier spikes in FP8 training and fixes them with Smooth-SwiGLU + FP8 Adam."
   },
   {
     "arxiv_id": "2310.10537",
@@ -2363,11 +2091,7 @@
     "pdf_url": "https://arxiv.org/pdf/2310.10537.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "Microscaling (MX) Formats",
-    "why_it_matters": "OCP block-scaled MXFP8/MXFP6/MXFP4 formats powering Blackwell-generation low-precision training.",
-    "pdf_path": "papers/04-optimizers-and-precision/2310.10537_microscaling-mx-formats.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2310.10537_microscaling-mx-formats.txt",
-    "pdf_bytes": 406488,
-    "txt_lines": 1476
+    "why_it_matters": "OCP block-scaled MXFP8/MXFP6/MXFP4 formats powering Blackwell-generation low-precision training."
   },
   {
     "arxiv_id": "2402.17764",
@@ -2393,11 +2117,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.17764.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "BitNet b1.58",
-    "why_it_matters": "Native ternary {-1, 0, +1} LLM pretraining matching FP16 perplexity with radical energy & memory savings.",
-    "pdf_path": "papers/04-optimizers-and-precision/2402.17764_bitnet-b1-58.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2402.17764_bitnet-b1-58.txt",
-    "pdf_bytes": 463748,
-    "txt_lines": 828
+    "why_it_matters": "Native ternary {-1, 0, +1} LLM pretraining matching FP16 perplexity with radical energy & memory savings."
   },
   {
     "arxiv_id": "2210.17323",
@@ -2417,11 +2137,7 @@
     "pdf_url": "https://arxiv.org/pdf/2210.17323.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "GPTQ",
-    "why_it_matters": "One-shot second-order post-training quantization to 3-4 bits with minimal perplexity loss.",
-    "pdf_path": "papers/04-optimizers-and-precision/2210.17323_gptq.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2210.17323_gptq.txt",
-    "pdf_bytes": 521818,
-    "txt_lines": 2743
+    "why_it_matters": "One-shot second-order post-training quantization to 3-4 bits with minimal perplexity loss."
   },
   {
     "arxiv_id": "2306.00978",
@@ -2447,11 +2163,7 @@
     "pdf_url": "https://arxiv.org/pdf/2306.00978.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "AWQ",
-    "why_it_matters": "Activation-aware weight quantization protecting the salient ~1% of weights for fast 4-bit inference.",
-    "pdf_path": "papers/04-optimizers-and-precision/2306.00978_awq.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2306.00978_awq.txt",
-    "pdf_bytes": 19804976,
-    "txt_lines": 2493
+    "why_it_matters": "Activation-aware weight quantization protecting the salient ~1% of weights for fast 4-bit inference."
   },
   {
     "arxiv_id": "2211.10438",
@@ -2473,11 +2185,7 @@
     "pdf_url": "https://arxiv.org/pdf/2211.10438.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "SmoothQuant",
-    "why_it_matters": "Migrates activation outliers into weights to unlock lossless W8A8 INT8 inference.",
-    "pdf_path": "papers/04-optimizers-and-precision/2211.10438_smoothquant.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2211.10438_smoothquant.txt",
-    "pdf_bytes": 5378996,
-    "txt_lines": 2011
+    "why_it_matters": "Migrates activation outliers into weights to unlock lossless W8A8 INT8 inference."
   },
   {
     "arxiv_id": "2208.07339",
@@ -2497,11 +2205,7 @@
     "pdf_url": "https://arxiv.org/pdf/2208.07339.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "LLM.int8()",
-    "why_it_matters": "Vector-wise INT8 quantization with mixed-precision outlier decomposition.",
-    "pdf_path": "papers/04-optimizers-and-precision/2208.07339_llm-int8.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2208.07339_llm-int8.txt",
-    "pdf_bytes": 719021,
-    "txt_lines": 2076
+    "why_it_matters": "Vector-wise INT8 quantization with mixed-precision outlier decomposition."
   },
   {
     "arxiv_id": "2402.04396",
@@ -2522,11 +2226,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.04396.pdf",
     "category": "04-optimizers-and-precision",
     "short_label": "QuIP#",
-    "why_it_matters": "Hadamard incoherence processing + lattice vector quantization pushing 2-bit LLMs.",
-    "pdf_path": "papers/04-optimizers-and-precision/2402.04396_quip.pdf",
-    "txt_path": "papers/04-optimizers-and-precision/2402.04396_quip.txt",
-    "pdf_bytes": 1255058,
-    "txt_lines": 3015
+    "why_it_matters": "Hadamard incoherence processing + lattice vector quantization pushing 2-bit LLMs."
   },
   {
     "arxiv_id": "2001.08361",
@@ -2552,11 +2252,7 @@
     "pdf_url": "https://arxiv.org/pdf/2001.08361.pdf",
     "category": "05-scaling-laws",
     "short_label": "Kaplan Scaling Laws",
-    "why_it_matters": "Original OpenAI power-law scaling laws for neural language models.",
-    "pdf_path": "papers/05-scaling-laws/2001.08361_kaplan-scaling-laws.pdf",
-    "txt_path": "papers/05-scaling-laws/2001.08361_kaplan-scaling-laws.txt",
-    "pdf_bytes": 2493004,
-    "txt_lines": 3133
+    "why_it_matters": "Original OpenAI power-law scaling laws for neural language models."
   },
   {
     "arxiv_id": "2203.15556",
@@ -2594,11 +2290,7 @@
     "pdf_url": "https://arxiv.org/pdf/2203.15556.pdf",
     "category": "05-scaling-laws",
     "short_label": "Chinchilla Scaling Laws",
-    "why_it_matters": "Compute-optimal pretraining: ~20 tokens per parameter (D ~ 20N) and C ~ 6ND.",
-    "pdf_path": "papers/05-scaling-laws/2203.15556_chinchilla-scaling-laws.pdf",
-    "txt_path": "papers/05-scaling-laws/2203.15556_chinchilla-scaling-laws.txt",
-    "pdf_bytes": 6004349,
-    "txt_lines": 3775
+    "why_it_matters": "Compute-optimal pretraining: ~20 tokens per parameter (D ~ 20N) and C ~ 6ND."
   },
   {
     "arxiv_id": "2305.16264",
@@ -2623,11 +2315,7 @@
     "pdf_url": "https://arxiv.org/pdf/2305.16264.pdf",
     "category": "05-scaling-laws",
     "short_label": "Data-Constrained Scaling Laws",
-    "why_it_matters": "How repeated epochs and synthetic data behave when unique tokens run out (~4 epochs sweet spot).",
-    "pdf_path": "papers/05-scaling-laws/2305.16264_data-constrained-scaling-laws.pdf",
-    "txt_path": "papers/05-scaling-laws/2305.16264_data-constrained-scaling-laws.txt",
-    "pdf_bytes": 2161011,
-    "txt_lines": 7266
+    "why_it_matters": "How repeated epochs and synthetic data behave when unique tokens run out (~4 epochs sweet spot)."
   },
   {
     "arxiv_id": "2605.01640",
@@ -2648,11 +2336,7 @@
     "pdf_url": "https://arxiv.org/pdf/2605.01640.pdf",
     "category": "05-scaling-laws",
     "short_label": "Prescriptive Data-Constrained Scaling",
-    "why_it_matters": "2026 refined prescriptive laws modeling excess loss under data repetition.",
-    "pdf_path": "papers/05-scaling-laws/2605.01640_prescriptive-data-constrained-scaling.pdf",
-    "txt_path": "papers/05-scaling-laws/2605.01640_prescriptive-data-constrained-scaling.txt",
-    "pdf_bytes": 682472,
-    "txt_lines": 4111
+    "why_it_matters": "2026 refined prescriptive laws modeling excess loss under data repetition."
   },
   {
     "arxiv_id": "2401.00448",
@@ -2672,11 +2356,7 @@
     "pdf_url": "https://arxiv.org/pdf/2401.00448.pdf",
     "category": "05-scaling-laws",
     "short_label": "Beyond Chinchilla (Inference-Optimal)",
-    "why_it_matters": "Why modern labs deliberately overtrain small models (100-2000+ tok/param) to minimize total serving cost.",
-    "pdf_path": "papers/05-scaling-laws/2401.00448_beyond-chinchilla-inference-optimal.pdf",
-    "txt_path": "papers/05-scaling-laws/2401.00448_beyond-chinchilla-inference-optimal.txt",
-    "pdf_bytes": 3957782,
-    "txt_lines": 1524
+    "why_it_matters": "Why modern labs deliberately overtrain small models (100-2000+ tok/param) to minimize total serving cost."
   },
   {
     "arxiv_id": "2402.07871",
@@ -2704,11 +2384,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.07871.pdf",
     "category": "05-scaling-laws",
     "short_label": "Scaling Laws for Fine-Grained MoE",
-    "why_it_matters": "How active parameters, total parameters, and granularity jointly determine MoE loss and efficiency.",
-    "pdf_path": "papers/05-scaling-laws/2402.07871_scaling-laws-for-fine-grained-moe.pdf",
-    "txt_path": "papers/05-scaling-laws/2402.07871_scaling-laws-for-fine-grained-moe.txt",
-    "pdf_bytes": 607873,
-    "txt_lines": 1809
+    "why_it_matters": "How active parameters, total parameters, and granularity jointly determine MoE loss and efficiency."
   },
   {
     "arxiv_id": "2411.04330",
@@ -2733,11 +2409,7 @@
     "pdf_url": "https://arxiv.org/pdf/2411.04330.pdf",
     "category": "05-scaling-laws",
     "short_label": "Scaling Laws for Precision",
-    "why_it_matters": "Unified precision-aware scaling laws showing how FP8/FP4/INT4 bits trade off against parameter count and overtraining.",
-    "pdf_path": "papers/05-scaling-laws/2411.04330_scaling-laws-for-precision.pdf",
-    "txt_path": "papers/05-scaling-laws/2411.04330_scaling-laws-for-precision.txt",
-    "pdf_bytes": 1634483,
-    "txt_lines": 3525
+    "why_it_matters": "Unified precision-aware scaling laws showing how FP8/FP4/INT4 bits trade off against parameter count and overtraining."
   },
   {
     "arxiv_id": "2205.14135",
@@ -2758,11 +2430,7 @@
     "pdf_url": "https://arxiv.org/pdf/2205.14135.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "FlashAttention",
-    "why_it_matters": "IO-aware exact attention tiling in SRAM \u2014 eliminates O(N^2) HBM reads/writes.",
-    "pdf_path": "papers/06-kernels-and-systems/2205.14135_flashattention.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2205.14135_flashattention.txt",
-    "pdf_bytes": 2630825,
-    "txt_lines": 4132
+    "why_it_matters": "IO-aware exact attention tiling in SRAM \u2014 eliminates O(N^2) HBM reads/writes."
   },
   {
     "arxiv_id": "2307.08691",
@@ -2779,11 +2447,7 @@
     "pdf_url": "https://arxiv.org/pdf/2307.08691.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "FlashAttention-2",
-    "why_it_matters": "Better parallelism and warp work partitioning, ~2x faster than FlashAttention-1.",
-    "pdf_path": "papers/06-kernels-and-systems/2307.08691_flashattention-2.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2307.08691_flashattention-2.txt",
-    "pdf_bytes": 1660578,
-    "txt_lines": 2004
+    "why_it_matters": "Better parallelism and warp work partitioning, ~2x faster than FlashAttention-1."
   },
   {
     "arxiv_id": "2407.08608",
@@ -2805,11 +2469,7 @@
     "pdf_url": "https://arxiv.org/pdf/2407.08608.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "FlashAttention-3",
-    "why_it_matters": "Hopper H100 asynchrony, warp-specialization, and FP8 attention kernels.",
-    "pdf_path": "papers/06-kernels-and-systems/2407.08608_flashattention-3.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2407.08608_flashattention-3.txt",
-    "pdf_bytes": 1096663,
-    "txt_lines": 2150
+    "why_it_matters": "Hopper H100 asynchrony, warp-specialization, and FP8 attention kernels."
   },
   {
     "arxiv_id": "2603.05451",
@@ -2831,11 +2491,7 @@
     "pdf_url": "https://arxiv.org/pdf/2603.05451.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "FlashAttention-4",
-    "why_it_matters": "2026 Blackwell kernel pipelining co-design for asymmetric hardware scaling.",
-    "pdf_path": "papers/06-kernels-and-systems/2603.05451_flashattention-4.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2603.05451_flashattention-4.txt",
-    "pdf_bytes": 7634447,
-    "txt_lines": 1065
+    "why_it_matters": "2026 Blackwell kernel pipelining co-design for asymmetric hardware scaling."
   },
   {
     "arxiv_id": "2310.01889",
@@ -2854,11 +2510,7 @@
     "pdf_url": "https://arxiv.org/pdf/2310.01889.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Ring Attention",
-    "why_it_matters": "Blockwise sequence parallelism overlapping KV ring comms with attention compute for near-infinite context.",
-    "pdf_path": "papers/06-kernels-and-systems/2310.01889_ring-attention.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2310.01889_ring-attention.txt",
-    "pdf_bytes": 1766025,
-    "txt_lines": 1177
+    "why_it_matters": "Blockwise sequence parallelism overlapping KV ring comms with attention compute for near-infinite context."
   },
   {
     "arxiv_id": "1909.08053",
@@ -2880,11 +2532,7 @@
     "pdf_url": "https://arxiv.org/pdf/1909.08053.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Megatron-LM",
-    "why_it_matters": "Intra-layer tensor parallelism for training multi-billion parameter Transformers.",
-    "pdf_path": "papers/06-kernels-and-systems/1909.08053_megatron-lm.pdf",
-    "txt_path": "papers/06-kernels-and-systems/1909.08053_megatron-lm.txt",
-    "pdf_bytes": 3850425,
-    "txt_lines": 1513
+    "why_it_matters": "Intra-layer tensor parallelism for training multi-billion parameter Transformers."
   },
   {
     "arxiv_id": "2104.04473",
@@ -2912,11 +2560,7 @@
     "pdf_url": "https://arxiv.org/pdf/2104.04473.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Megatron-LM 3D Parallelism",
-    "why_it_matters": "Combining tensor, pipeline (interleaved 1F1B), and data parallelism at thousand-GPU scale.",
-    "pdf_path": "papers/06-kernels-and-systems/2104.04473_megatron-lm-3d-parallelism.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2104.04473_megatron-lm-3d-parallelism.txt",
-    "pdf_bytes": 1035739,
-    "txt_lines": 2527
+    "why_it_matters": "Combining tensor, pipeline (interleaved 1F1B), and data parallelism at thousand-GPU scale."
   },
   {
     "arxiv_id": "2205.05198",
@@ -2939,11 +2583,7 @@
     "pdf_url": "https://arxiv.org/pdf/2205.05198.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Sequence Parallelism & Selective Recomputation",
-    "why_it_matters": "Cutting activation memory dramatically without full checkpointing overhead.",
-    "pdf_path": "papers/06-kernels-and-systems/2205.05198_sequence-parallelism-selective-recomputation.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2205.05198_sequence-parallelism-selective-recomputation.txt",
-    "pdf_bytes": 3050278,
-    "txt_lines": 1117
+    "why_it_matters": "Cutting activation memory dramatically without full checkpointing overhead."
   },
   {
     "arxiv_id": "1910.02054",
@@ -2963,11 +2603,7 @@
     "pdf_url": "https://arxiv.org/pdf/1910.02054.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "ZeRO",
-    "why_it_matters": "Sharding optimizer states, gradients, and parameters (ZeRO-1/2/3, foundation of FSDP).",
-    "pdf_path": "papers/06-kernels-and-systems/1910.02054_zero.pdf",
-    "txt_path": "papers/06-kernels-and-systems/1910.02054_zero.txt",
-    "pdf_bytes": 779206,
-    "txt_lines": 1789
+    "why_it_matters": "Sharding optimizer states, gradients, and parameters (ZeRO-1/2/3, foundation of FSDP)."
   },
   {
     "arxiv_id": "2410.06511",
@@ -2996,11 +2632,7 @@
     "pdf_url": "https://arxiv.org/pdf/2410.06511.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "TorchTitan",
-    "why_it_matters": "PyTorch-native production 3D-parallelism pretraining stack and scaling benchmarks.",
-    "pdf_path": "papers/06-kernels-and-systems/2410.06511_torchtitan.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2410.06511_torchtitan.txt",
-    "pdf_bytes": 3050264,
-    "txt_lines": 1388
+    "why_it_matters": "PyTorch-native production 3D-parallelism pretraining stack and scaling benchmarks."
   },
   {
     "arxiv_id": "2410.20399",
@@ -3021,11 +2653,7 @@
     "pdf_url": "https://arxiv.org/pdf/2410.20399.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "ThunderKittens",
-    "why_it_matters": "Tile-level CUDA DSL for writing H100/B200 tensor-core kernels with minimal boilerplate.",
-    "pdf_path": "papers/06-kernels-and-systems/2410.20399_thunderkittens.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2410.20399_thunderkittens.txt",
-    "pdf_bytes": 13844355,
-    "txt_lines": 2223
+    "why_it_matters": "Tile-level CUDA DSL for writing H100/B200 tensor-core kernels with minimal boilerplate."
   },
   {
     "arxiv_id": "2410.10989",
@@ -3051,11 +2679,7 @@
     "pdf_url": "https://arxiv.org/pdf/2410.10989.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Liger Kernel",
-    "why_it_matters": "Fused Triton kernels (RMSNorm, RoPE, SwiGLU, CrossEntropy) cutting VRAM ~60% and boosting throughput ~20%.",
-    "pdf_path": "papers/06-kernels-and-systems/2410.10989_liger-kernel.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2410.10989_liger-kernel.txt",
-    "pdf_bytes": 1318800,
-    "txt_lines": 1024
+    "why_it_matters": "Fused Triton kernels (RMSNorm, RoPE, SwiGLU, CrossEntropy) cutting VRAM ~60% and boosting throughput ~20%."
   },
   {
     "arxiv_id": "2401.10241",
@@ -3075,11 +2699,7 @@
     "pdf_url": "https://arxiv.org/pdf/2401.10241.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Zero Bubble Pipeline Parallelism",
-    "why_it_matters": "Splits backward into activation & weight grads to eliminate pipeline bubbles almost entirely.",
-    "pdf_path": "papers/06-kernels-and-systems/2401.10241_zero-bubble-pipeline-parallelism.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2401.10241_zero-bubble-pipeline-parallelism.txt",
-    "pdf_bytes": 649126,
-    "txt_lines": 2901
+    "why_it_matters": "Splits backward into activation & weight grads to eliminate pipeline bubbles almost entirely."
   },
   {
     "arxiv_id": "2311.08105",
@@ -3104,11 +2724,7 @@
     "pdf_url": "https://arxiv.org/pdf/2311.08105.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "DiLoCo",
-    "why_it_matters": "Distributed Low-Communication pretraining across poorly connected islands using inner AdamW + outer Nesterov.",
-    "pdf_path": "papers/06-kernels-and-systems/2311.08105_diloco.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2311.08105_diloco.txt",
-    "pdf_bytes": 1643265,
-    "txt_lines": 1255
+    "why_it_matters": "Distributed Low-Communication pretraining across poorly connected islands using inner AdamW + outer Nesterov."
   },
   {
     "arxiv_id": "2304.11277",
@@ -3142,11 +2758,7 @@
     "pdf_url": "https://arxiv.org/pdf/2304.11277.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "PyTorch FSDP",
-    "why_it_matters": "Meta's production Fully Sharded Data Parallel implementation scaling cleanly across thousands of GPUs.",
-    "pdf_path": "papers/06-kernels-and-systems/2304.11277_pytorch-fsdp.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2304.11277_pytorch-fsdp.txt",
-    "pdf_bytes": 1032702,
-    "txt_lines": 1980
+    "why_it_matters": "Meta's production Fully Sharded Data Parallel implementation scaling cleanly across thousands of GPUs."
   },
   {
     "arxiv_id": "2211.15841",
@@ -3166,11 +2778,7 @@
     "pdf_url": "https://arxiv.org/pdf/2211.15841.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "MegaBlocks",
-    "why_it_matters": "Block-sparse GPU kernels eliminating token dropping and padding waste in Mixture-of-Experts training.",
-    "pdf_path": "papers/06-kernels-and-systems/2211.15841_megablocks.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2211.15841_megablocks.txt",
-    "pdf_bytes": 566067,
-    "txt_lines": 1523
+    "why_it_matters": "Block-sparse GPU kernels eliminating token dropping and padding waste in Mixture-of-Experts training."
   },
   {
     "arxiv_id": "2309.14509",
@@ -3193,11 +2801,7 @@
     "pdf_url": "https://arxiv.org/pdf/2309.14509.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "DeepSpeed-Ulysses",
-    "why_it_matters": "All-to-all head-sharded sequence parallelism scaling attention to million-token contexts.",
-    "pdf_path": "papers/06-kernels-and-systems/2309.14509_deepspeed-ulysses.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2309.14509_deepspeed-ulysses.txt",
-    "pdf_bytes": 643890,
-    "txt_lines": 554
+    "why_it_matters": "All-to-all head-sharded sequence parallelism scaling attention to million-token contexts."
   },
   {
     "arxiv_id": "2309.06180",
@@ -3222,11 +2826,7 @@
     "pdf_url": "https://arxiv.org/pdf/2309.06180.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "PagedAttention (vLLM)",
-    "why_it_matters": "Virtual-memory-inspired KV-cache paging cutting serving memory waste near zero.",
-    "pdf_path": "papers/06-kernels-and-systems/2309.06180_pagedattention-vllm.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2309.06180_pagedattention-vllm.txt",
-    "pdf_bytes": 1459631,
-    "txt_lines": 2612
+    "why_it_matters": "Virtual-memory-inspired KV-cache paging cutting serving memory waste near zero."
   },
   {
     "arxiv_id": "2211.17192",
@@ -3245,11 +2845,7 @@
     "pdf_url": "https://arxiv.org/pdf/2211.17192.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Speculative Decoding",
-    "why_it_matters": "Exact lossless LLM decoding acceleration using a small draft model verified in parallel.",
-    "pdf_path": "papers/06-kernels-and-systems/2211.17192_speculative-decoding.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2211.17192_speculative-decoding.txt",
-    "pdf_bytes": 574982,
-    "txt_lines": 1599
+    "why_it_matters": "Exact lossless LLM decoding acceleration using a small draft model verified in parallel."
   },
   {
     "arxiv_id": "2401.10774",
@@ -3272,11 +2868,7 @@
     "pdf_url": "https://arxiv.org/pdf/2401.10774.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "Medusa",
-    "why_it_matters": "Multi-head parallel speculative decoding eliminating the separate draft model.",
-    "pdf_path": "papers/06-kernels-and-systems/2401.10774_medusa.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2401.10774_medusa.txt",
-    "pdf_bytes": 2121059,
-    "txt_lines": 2724
+    "why_it_matters": "Multi-head parallel speculative decoding eliminating the separate draft model."
   },
   {
     "arxiv_id": "2401.15077",
@@ -3296,11 +2888,7 @@
     "pdf_url": "https://arxiv.org/pdf/2401.15077.pdf",
     "category": "06-kernels-and-systems",
     "short_label": "EAGLE",
-    "why_it_matters": "Feature-level autoregressive speculative drafting achieving 2-3x lossless inference speedup.",
-    "pdf_path": "papers/06-kernels-and-systems/2401.15077_eagle.pdf",
-    "txt_path": "papers/06-kernels-and-systems/2401.15077_eagle.txt",
-    "pdf_bytes": 1865998,
-    "txt_lines": 1928
+    "why_it_matters": "Feature-level autoregressive speculative drafting achieving 2-3x lossless inference speedup."
   },
   {
     "arxiv_id": "1707.06347",
@@ -3321,11 +2909,7 @@
     "pdf_url": "https://arxiv.org/pdf/1707.06347.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "PPO",
-    "why_it_matters": "Proximal Policy Optimization \u2014 foundation of classic RLHF.",
-    "pdf_path": "papers/07-rl-and-post-training/1707.06347_ppo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/1707.06347_ppo.txt",
-    "pdf_bytes": 2923532,
-    "txt_lines": 1446
+    "why_it_matters": "Proximal Policy Optimization \u2014 foundation of classic RLHF."
   },
   {
     "arxiv_id": "2203.02155",
@@ -3361,11 +2945,7 @@
     "pdf_url": "https://arxiv.org/pdf/2203.02155.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "InstructGPT",
-    "why_it_matters": "The canonical SFT -> Reward Model -> PPO RLHF pipeline.",
-    "pdf_path": "papers/07-rl-and-post-training/2203.02155_instructgpt.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2203.02155_instructgpt.txt",
-    "pdf_bytes": 1797405,
-    "txt_lines": 5375
+    "why_it_matters": "The canonical SFT -> Reward Model -> PPO RLHF pipeline."
   },
   {
     "arxiv_id": "2305.18290",
@@ -3387,11 +2967,7 @@
     "pdf_url": "https://arxiv.org/pdf/2305.18290.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "DPO",
-    "why_it_matters": "Direct Preference Optimization \u2014 closed-form RLHF without a separate reward model.",
-    "pdf_path": "papers/07-rl-and-post-training/2305.18290_dpo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2305.18290_dpo.txt",
-    "pdf_bytes": 1299212,
-    "txt_lines": 2201
+    "why_it_matters": "Direct Preference Optimization \u2014 closed-form RLHF without a separate reward model."
   },
   {
     "arxiv_id": "2405.14734",
@@ -3410,11 +2986,7 @@
     "pdf_url": "https://arxiv.org/pdf/2405.14734.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "SimPO",
-    "why_it_matters": "Reference-free preference optimization with length-normalized reward margin.",
-    "pdf_path": "papers/07-rl-and-post-training/2405.14734_simpo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2405.14734_simpo.txt",
-    "pdf_bytes": 1315763,
-    "txt_lines": 4262
+    "why_it_matters": "Reference-free preference optimization with length-normalized reward margin."
   },
   {
     "arxiv_id": "2402.01306",
@@ -3435,11 +3007,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.01306.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "KTO",
-    "why_it_matters": "Kahneman-Tversky Optimization \u2014 preference alignment from unpaired thumbs-up/down binary feedback.",
-    "pdf_path": "papers/07-rl-and-post-training/2402.01306_kto.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2402.01306_kto.txt",
-    "pdf_bytes": 929595,
-    "txt_lines": 2097
+    "why_it_matters": "Kahneman-Tversky Optimization \u2014 preference alignment from unpaired thumbs-up/down binary feedback."
   },
   {
     "arxiv_id": "2403.07691",
@@ -3458,11 +3026,7 @@
     "pdf_url": "https://arxiv.org/pdf/2403.07691.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "ORPO",
-    "why_it_matters": "Monolithic single-stage SFT + odds-ratio preference alignment without a reference model.",
-    "pdf_path": "papers/07-rl-and-post-training/2403.07691_orpo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2403.07691_orpo.txt",
-    "pdf_bytes": 1395389,
-    "txt_lines": 1986
+    "why_it_matters": "Monolithic single-stage SFT + odds-ratio preference alignment without a reference model."
   },
   {
     "arxiv_id": "2402.03300",
@@ -3489,11 +3053,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.03300.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "DeepSeekMath (GRPO)",
-    "why_it_matters": "Introduces Group Relative Policy Optimization (GRPO), eliminating the value/critic network.",
-    "pdf_path": "papers/07-rl-and-post-training/2402.03300_deepseekmath-grpo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2402.03300_deepseekmath-grpo.txt",
-    "pdf_bytes": 1844642,
-    "txt_lines": 2385
+    "why_it_matters": "Introduces Group Relative Policy Optimization (GRPO), eliminating the value/critic network."
   },
   {
     "arxiv_id": "2501.12948",
@@ -3709,11 +3269,7 @@
     "pdf_url": "https://arxiv.org/pdf/2501.12948.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "DeepSeek-R1",
-    "why_it_matters": "Pure RLVR (GRPO) inducing emergent reasoning, self-verification, and long chain-of-thought.",
-    "pdf_path": "papers/07-rl-and-post-training/2501.12948_deepseek-r1.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2501.12948_deepseek-r1.txt",
-    "pdf_bytes": 5034998,
-    "txt_lines": 6361
+    "why_it_matters": "Pure RLVR (GRPO) inducing emergent reasoning, self-verification, and long chain-of-thought."
   },
   {
     "arxiv_id": "2503.14476",
@@ -3764,11 +3320,7 @@
     "pdf_url": "https://arxiv.org/pdf/2503.14476.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "DAPO",
-    "why_it_matters": "Open-source large-scale LLM RL system fixing GRPO clip-higher, dynamic sampling, and length bias.",
-    "pdf_path": "papers/07-rl-and-post-training/2503.14476_dapo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2503.14476_dapo.txt",
-    "pdf_bytes": 826801,
-    "txt_lines": 1285
+    "why_it_matters": "Open-source large-scale LLM RL system fixing GRPO clip-higher, dynamic sampling, and length bias."
   },
   {
     "arxiv_id": "2503.20783",
@@ -3792,11 +3344,7 @@
     "pdf_url": "https://arxiv.org/pdf/2503.20783.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "Dr. GRPO (R1-Zero Analysis)",
-    "why_it_matters": "Critical diagnosis of GRPO length/difficulty biases and minimal unbiased RLVR recipe.",
-    "pdf_path": "papers/07-rl-and-post-training/2503.20783_dr-grpo-r1-zero-analysis.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2503.20783_dr-grpo-r1-zero-analysis.txt",
-    "pdf_bytes": 1620055,
-    "txt_lines": 2361
+    "why_it_matters": "Critical diagnosis of GRPO length/difficulty biases and minimal unbiased RLVR recipe."
   },
   {
     "arxiv_id": "2408.03314",
@@ -3816,11 +3364,7 @@
     "pdf_url": "https://arxiv.org/pdf/2408.03314.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "Scaling Test-Time Compute",
-    "why_it_matters": "How spending inference compute on search/verification trades off against pretraining model size.",
-    "pdf_path": "papers/07-rl-and-post-training/2408.03314_scaling-test-time-compute.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2408.03314_scaling-test-time-compute.txt",
-    "pdf_bytes": 3870997,
-    "txt_lines": 2376
+    "why_it_matters": "How spending inference compute on search/verification trades off against pretraining model size."
   },
   {
     "arxiv_id": "2507.18071",
@@ -3848,11 +3392,7 @@
     "pdf_url": "https://arxiv.org/pdf/2507.18071.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "GSPO (Qwen3 MoE RL)",
-    "why_it_matters": "Group Sequence Policy Optimization shifting importance ratios to sequence level to stabilize MoE RL.",
-    "pdf_path": "papers/07-rl-and-post-training/2507.18071_gspo-qwen3-moe-rl.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2507.18071_gspo-qwen3-moe-rl.txt",
-    "pdf_bytes": 458773,
-    "txt_lines": 695
+    "why_it_matters": "Group Sequence Policy Optimization shifting importance ratios to sequence level to stabilize MoE RL."
   },
   {
     "arxiv_id": "2505.24864",
@@ -3876,11 +3416,7 @@
     "pdf_url": "https://arxiv.org/pdf/2505.24864.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "ProRL (Prolonged RL)",
-    "why_it_matters": "Demonstrates prolonged RL with KL/reference resets genuinely expands OOD reasoning boundaries.",
-    "pdf_path": "papers/07-rl-and-post-training/2505.24864_prorl-prolonged-rl.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2505.24864_prorl-prolonged-rl.txt",
-    "pdf_bytes": 3999591,
-    "txt_lines": 8066
+    "why_it_matters": "Demonstrates prolonged RL with KL/reference resets genuinely expands OOD reasoning boundaries."
   },
   {
     "arxiv_id": "2504.05118",
@@ -3923,11 +3459,7 @@
     "pdf_url": "https://arxiv.org/pdf/2504.05118.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "VAPO",
-    "why_it_matters": "Value-based augmented PPO fixing critic bias and sparsity for long-CoT reasoning.",
-    "pdf_path": "papers/07-rl-and-post-training/2504.05118_vapo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2504.05118_vapo.txt",
-    "pdf_bytes": 1129657,
-    "txt_lines": 731
+    "why_it_matters": "Value-based augmented PPO fixing critic bias and sparsity for long-CoT reasoning."
   },
   {
     "arxiv_id": "2501.03262",
@@ -3947,11 +3479,7 @@
     "pdf_url": "https://arxiv.org/pdf/2501.03262.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "REINFORCE++",
-    "why_it_matters": "Critic-free RL with global advantage normalization stabilizing both RLHF and reasoning runs.",
-    "pdf_path": "papers/07-rl-and-post-training/2501.03262_reinforce.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2501.03262_reinforce.txt",
-    "pdf_bytes": 1246089,
-    "txt_lines": 1664
+    "why_it_matters": "Critic-free RL with global advantage normalization stabilizing both RLHF and reasoning runs."
   },
   {
     "arxiv_id": "2501.19393",
@@ -3977,11 +3505,7 @@
     "pdf_url": "https://arxiv.org/pdf/2501.19393.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "s1: Simple Test-Time Scaling",
-    "why_it_matters": "1,000 curated examples + 'Wait' budget forcing matching o1-preview test-time scaling.",
-    "pdf_path": "papers/07-rl-and-post-training/2501.19393_s1-simple-test-time-scaling.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2501.19393_s1-simple-test-time-scaling.txt",
-    "pdf_bytes": 1480533,
-    "txt_lines": 5231
+    "why_it_matters": "1,000 curated examples + 'Wait' budget forcing matching o1-preview test-time scaling."
   },
   {
     "arxiv_id": "2305.20050",
@@ -4007,11 +3531,7 @@
     "pdf_url": "https://arxiv.org/pdf/2305.20050.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "Let's Verify Step by Step (PRM800K)",
-    "why_it_matters": "Process reward models outperform outcome reward models on multi-step math verification.",
-    "pdf_path": "papers/07-rl-and-post-training/2305.20050_let-s-verify-step-by-step-prm800k.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2305.20050_let-s-verify-step-by-step-prm800k.txt",
-    "pdf_bytes": 4384742,
-    "txt_lines": 1148
+    "why_it_matters": "Process reward models outperform outcome reward models on multi-step math verification."
   },
   {
     "arxiv_id": "2203.14465",
@@ -4031,11 +3551,7 @@
     "pdf_url": "https://arxiv.org/pdf/2203.14465.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "STaR (Self-Taught Reasoner)",
-    "why_it_matters": "Bootstrapping chain-of-thought reasoning via rationalization and iterative self-training.",
-    "pdf_path": "papers/07-rl-and-post-training/2203.14465_star-self-taught-reasoner.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2203.14465_star-self-taught-reasoner.txt",
-    "pdf_bytes": 771851,
-    "txt_lines": 2345
+    "why_it_matters": "Bootstrapping chain-of-thought reasoning via rationalization and iterative self-training."
   },
   {
     "arxiv_id": "2402.14740",
@@ -4059,11 +3575,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.14740.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "RLOO",
-    "why_it_matters": "Back to basics: Leave-One-Out REINFORCE outperforming PPO with far lower variance & complexity.",
-    "pdf_path": "papers/07-rl-and-post-training/2402.14740_rloo.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2402.14740_rloo.txt",
-    "pdf_bytes": 989314,
-    "txt_lines": 1700
+    "why_it_matters": "Back to basics: Leave-One-Out REINFORCE outperforming PPO with far lower variance & complexity."
   },
   {
     "arxiv_id": "2212.08073",
@@ -4130,11 +3642,7 @@
     "pdf_url": "https://arxiv.org/pdf/2212.08073.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "Constitutional AI",
-    "why_it_matters": "RLAIF pipeline using a written constitution to critique and revise outputs.",
-    "pdf_path": "papers/07-rl-and-post-training/2212.08073_constitutional-ai.pdf",
-    "txt_path": "papers/07-rl-and-post-training/2212.08073_constitutional-ai.txt",
-    "pdf_bytes": 2088111,
-    "txt_lines": 2323
+    "why_it_matters": "RLAIF pipeline using a written constitution to critique and revise outputs."
   },
   {
     "arxiv_id": "2404.06395",
@@ -4175,11 +3683,7 @@
     "pdf_url": "https://arxiv.org/pdf/2404.06395.pdf",
     "category": "08-frontier-recipes",
     "short_label": "MiniCPM (WSD Schedule)",
-    "why_it_matters": "Small-model wind tunnel experiments + Warmup-Stable-Decay (WSD) LR schedule.",
-    "pdf_path": "papers/08-frontier-recipes/2404.06395_minicpm-wsd-schedule.pdf",
-    "txt_path": "papers/08-frontier-recipes/2404.06395_minicpm-wsd-schedule.txt",
-    "pdf_bytes": 15188294,
-    "txt_lines": 4709
+    "why_it_matters": "Small-model wind tunnel experiments + Warmup-Stable-Decay (WSD) LR schedule."
   },
   {
     "arxiv_id": "2407.21783",
@@ -4756,11 +4260,7 @@
     "pdf_url": "https://arxiv.org/pdf/2407.21783.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Llama 3 Herd of Models",
-    "why_it_matters": "Meta's 8B/70B/405B recipe: 15T tokens, 3.8e25 FLOPs, 16K H100s, reliability & infra numbers.",
-    "pdf_path": "papers/08-frontier-recipes/2407.21783_llama-3-herd-of-models.pdf",
-    "txt_path": "papers/08-frontier-recipes/2407.21783_llama-3-herd-of-models.txt",
-    "pdf_bytes": 9833173,
-    "txt_lines": 7918
+    "why_it_matters": "Meta's 8B/70B/405B recipe: 15T tokens, 3.8e25 FLOPs, 16K H100s, reliability & infra numbers."
   },
   {
     "arxiv_id": "2412.19437",
@@ -4976,11 +4476,7 @@
     "pdf_url": "https://arxiv.org/pdf/2412.19437.pdf",
     "category": "08-frontier-recipes",
     "short_label": "DeepSeek-V3",
-    "why_it_matters": "671B/37B MoE on 14.8T tokens in 2.788M H800 GPU-hours (~$5.58M) with FP8, MLA, MTP, aux-loss-free routing.",
-    "pdf_path": "papers/08-frontier-recipes/2412.19437_deepseek-v3.pdf",
-    "txt_path": "papers/08-frontier-recipes/2412.19437_deepseek-v3.txt",
-    "pdf_bytes": 1887366,
-    "txt_lines": 4533
+    "why_it_matters": "671B/37B MoE on 14.8T tokens in 2.788M H800 GPU-hours (~$5.58M) with FP8, MLA, MTP, aux-loss-free routing."
   },
   {
     "arxiv_id": "2512.02556",
@@ -5260,11 +4756,7 @@
     "pdf_url": "https://arxiv.org/pdf/2512.02556.pdf",
     "category": "08-frontier-recipes",
     "short_label": "DeepSeek-V3.2",
-    "why_it_matters": "Late-2025 sparse attention & RL scaling follow-up pushing long-context efficiency and agentic performance.",
-    "pdf_path": "papers/08-frontier-recipes/2512.02556_deepseek-v3-2.pdf",
-    "txt_path": "papers/08-frontier-recipes/2512.02556_deepseek-v3-2.txt",
-    "pdf_bytes": 980616,
-    "txt_lines": 1797
+    "why_it_matters": "Late-2025 sparse attention & RL scaling follow-up pushing long-context efficiency and agentic performance."
   },
   {
     "arxiv_id": "2501.00656",
@@ -5323,11 +4815,7 @@
     "pdf_url": "https://arxiv.org/pdf/2501.00656.pdf",
     "category": "08-frontier-recipes",
     "short_label": "OLMo 2",
-    "why_it_matters": "Fully open 7B/13B/32B pretraining recipe: Dolmino mid-training annealing, QK-Norm, and soup merging.",
-    "pdf_path": "papers/08-frontier-recipes/2501.00656_olmo-2.pdf",
-    "txt_path": "papers/08-frontier-recipes/2501.00656_olmo-2.txt",
-    "pdf_bytes": 4213966,
-    "txt_lines": 8292
+    "why_it_matters": "Fully open 7B/13B/32B pretraining recipe: Dolmino mid-training annealing, QK-Norm, and soup merging."
   },
   {
     "arxiv_id": "2512.13961",
@@ -5412,11 +4900,7 @@
     "pdf_url": "https://arxiv.org/pdf/2512.13961.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Olmo 3",
-    "why_it_matters": "AI2's late-2025 fully open 7B/32B pretraining + mid-training + thinking RL lifecycle.",
-    "pdf_path": "papers/08-frontier-recipes/2512.13961_olmo-3.pdf",
-    "txt_path": "papers/08-frontier-recipes/2512.13961_olmo-3.txt",
-    "pdf_bytes": 6817890,
-    "txt_lines": 18861
+    "why_it_matters": "AI2's late-2025 fully open 7B/32B pretraining + mid-training + thinking RL lifecycle."
   },
   {
     "arxiv_id": "2502.02737",
@@ -5454,11 +4938,7 @@
     "pdf_url": "https://arxiv.org/pdf/2502.02737.pdf",
     "category": "08-frontier-recipes",
     "short_label": "SmolLM2",
-    "why_it_matters": "Data-centric 135M/360M/1.7B pretraining on 11T tokens \u2014 ideal blueprint for small-model runs.",
-    "pdf_path": "papers/08-frontier-recipes/2502.02737_smollm2.pdf",
-    "txt_path": "papers/08-frontier-recipes/2502.02737_smollm2.txt",
-    "pdf_bytes": 640228,
-    "txt_lines": 2562
+    "why_it_matters": "Data-centric 135M/360M/1.7B pretraining on 11T tokens \u2014 ideal blueprint for small-model runs."
   },
   {
     "arxiv_id": "2503.19786",
@@ -5690,11 +5170,7 @@
     "pdf_url": "https://arxiv.org/pdf/2503.19786.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Gemma 3",
-    "why_it_matters": "1B-27B open models with local/global sliding-window attention (5:1) to slash KV-cache memory.",
-    "pdf_path": "papers/08-frontier-recipes/2503.19786_gemma-3.pdf",
-    "txt_path": "papers/08-frontier-recipes/2503.19786_gemma-3.txt",
-    "pdf_bytes": 3699196,
-    "txt_lines": 2978
+    "why_it_matters": "1B-27B open models with local/global sliding-window attention (5:1) to slash KV-cache memory."
   },
   {
     "arxiv_id": "2505.09388",
@@ -5770,11 +5246,7 @@
     "pdf_url": "https://arxiv.org/pdf/2505.09388.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Qwen3",
-    "why_it_matters": "0.6B-235B dense & MoE family trained on 36T tokens with unified thinking/non-thinking modes.",
-    "pdf_path": "papers/08-frontier-recipes/2505.09388_qwen3.pdf",
-    "txt_path": "papers/08-frontier-recipes/2505.09388_qwen3.txt",
-    "pdf_bytes": 779424,
-    "txt_lines": 6732
+    "why_it_matters": "0.6B-235B dense & MoE family trained on 36T tokens with unified thinking/non-thinking modes."
   },
   {
     "arxiv_id": "2507.20534",
@@ -5990,11 +5462,7 @@
     "pdf_url": "https://arxiv.org/pdf/2507.20534.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Kimi K2",
-    "why_it_matters": "1T/32B MoE trained on 15.5T tokens with MuonClip (QK-clip) and zero loss spikes.",
-    "pdf_path": "papers/08-frontier-recipes/2507.20534_kimi-k2.pdf",
-    "txt_path": "papers/08-frontier-recipes/2507.20534_kimi-k2.txt",
-    "pdf_bytes": 5872335,
-    "txt_lines": 3877
+    "why_it_matters": "1T/32B MoE trained on 15.5T tokens with MuonClip (QK-clip) and zero loss spikes."
   },
   {
     "arxiv_id": "2304.01373",
@@ -6023,11 +5491,7 @@
     "pdf_url": "https://arxiv.org/pdf/2304.01373.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Pythia",
-    "why_it_matters": "EleutherAI's 70M-12B open suite with 154 intermediate checkpoints for studying scaling & memorization.",
-    "pdf_path": "papers/08-frontier-recipes/2304.01373_pythia.pdf",
-    "txt_path": "papers/08-frontier-recipes/2304.01373_pythia.txt",
-    "pdf_bytes": 1091147,
-    "txt_lines": 4205
+    "why_it_matters": "EleutherAI's 70M-12B open suite with 154 intermediate checkpoints for studying scaling & memorization."
   },
   {
     "arxiv_id": "2401.02385",
@@ -6047,11 +5511,7 @@
     "pdf_url": "https://arxiv.org/pdf/2401.02385.pdf",
     "category": "08-frontier-recipes",
     "short_label": "TinyLlama",
-    "why_it_matters": "1.1B open model pretrained on 3T tokens using 16 A100s \u2014 classic small-cluster blueprint.",
-    "pdf_path": "papers/08-frontier-recipes/2401.02385_tinyllama.pdf",
-    "txt_path": "papers/08-frontier-recipes/2401.02385_tinyllama.txt",
-    "pdf_bytes": 2487961,
-    "txt_lines": 855
+    "why_it_matters": "1.1B open model pretrained on 3T tokens using 16 A100s \u2014 classic small-cluster blueprint."
   },
   {
     "arxiv_id": "2312.06550",
@@ -6095,11 +5555,7 @@
     "pdf_url": "https://arxiv.org/pdf/2312.06550.pdf",
     "category": "08-frontier-recipes",
     "short_label": "LLM360",
-    "why_it_matters": "Full open-source release of Amber 7B & CrystalCoder 7B with every checkpoint, data shard, and metric.",
-    "pdf_path": "papers/08-frontier-recipes/2312.06550_llm360.pdf",
-    "txt_path": "papers/08-frontier-recipes/2312.06550_llm360.txt",
-    "pdf_bytes": 8826637,
-    "txt_lines": 1796
+    "why_it_matters": "Full open-source release of Amber 7B & CrystalCoder 7B with every checkpoint, data shard, and metric."
   },
   {
     "arxiv_id": "2408.00118",
@@ -6313,11 +5769,7 @@
     "pdf_url": "https://arxiv.org/pdf/2408.00118.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Gemma 2",
-    "why_it_matters": "Knowledge distillation from larger teacher during pretraining + logit soft-capping + local/global attn.",
-    "pdf_path": "papers/08-frontier-recipes/2408.00118_gemma-2.pdf",
-    "txt_path": "papers/08-frontier-recipes/2408.00118_gemma-2.txt",
-    "pdf_bytes": 610320,
-    "txt_lines": 2490
+    "why_it_matters": "Knowledge distillation from larger teacher during pretraining + logit soft-capping + local/global attn."
   },
   {
     "arxiv_id": "2412.15115",
@@ -6377,11 +5829,7 @@
     "pdf_url": "https://arxiv.org/pdf/2412.15115.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Qwen2.5",
-    "why_it_matters": "18T-token pretraining suite across 0.5B-72B setting strong open-weight baselines.",
-    "pdf_path": "papers/08-frontier-recipes/2412.15115_qwen2-5.pdf",
-    "txt_path": "papers/08-frontier-recipes/2412.15115_qwen2-5.txt",
-    "pdf_bytes": 1938604,
-    "txt_lines": 3385
+    "why_it_matters": "18T-token pretraining suite across 0.5B-72B setting strong open-weight baselines."
   },
   {
     "arxiv_id": "2307.09288",
@@ -6465,11 +5913,7 @@
     "pdf_url": "https://arxiv.org/pdf/2307.09288.pdf",
     "category": "08-frontier-recipes",
     "short_label": "Llama 2",
-    "why_it_matters": "Meta's 7B-70B 2T-token recipe introducing GQA and detailed iterative RLHF methodology.",
-    "pdf_path": "papers/08-frontier-recipes/2307.09288_llama-2.pdf",
-    "txt_path": "papers/08-frontier-recipes/2307.09288_llama-2.txt",
-    "pdf_bytes": 13661300,
-    "txt_lines": 8708
+    "why_it_matters": "Meta's 7B-70B 2T-token recipe introducing GQA and detailed iterative RLHF methodology."
   },
   {
     "arxiv_id": "2409.20296",
@@ -6490,11 +5934,7 @@
     "pdf_url": "https://arxiv.org/pdf/2409.20296.pdf",
     "category": "09-personal-llm",
     "short_label": "PersonalLLM",
-    "why_it_matters": "Zollo et al. (ICLR 2025): Tailoring LLMs to idiosyncratic individual preferences via preference ensembles & ICL.",
-    "pdf_path": "papers/09-personal-llm/2409.20296_personalllm.pdf",
-    "txt_path": "papers/09-personal-llm/2409.20296_personalllm.txt",
-    "pdf_bytes": 3087672,
-    "txt_lines": 1656
+    "why_it_matters": "Zollo et al. (ICLR 2025): Tailoring LLMs to idiosyncratic individual preferences via preference ensembles & ICL."
   },
   {
     "arxiv_id": "2404.16019",
@@ -6522,11 +5962,7 @@
     "pdf_url": "https://arxiv.org/pdf/2404.16019.pdf",
     "category": "09-personal-llm",
     "short_label": "PRISM Alignment Dataset",
-    "why_it_matters": "Participatory, individualized human feedback from 1,500 people across 75 countries.",
-    "pdf_path": "papers/09-personal-llm/2404.16019_prism-alignment-dataset.pdf",
-    "txt_path": "papers/09-personal-llm/2404.16019_prism-alignment-dataset.txt",
-    "pdf_bytes": 11439637,
-    "txt_lines": 16109
+    "why_it_matters": "Participatory, individualized human feedback from 1,500 people across 75 countries."
   },
   {
     "arxiv_id": "2504.07070",
@@ -6554,11 +5990,7 @@
     "pdf_url": "https://arxiv.org/pdf/2504.07070.pdf",
     "category": "09-personal-llm",
     "short_label": "Survey: Personalized & Pluralistic Alignment",
-    "why_it_matters": "Comprehensive 2025 taxonomy of individual preference modeling, routing, prompting, and fine-tuning.",
-    "pdf_path": "papers/09-personal-llm/2504.07070_survey-personalized-pluralistic-alignment.pdf",
-    "txt_path": "papers/09-personal-llm/2504.07070_survey-personalized-pluralistic-alignment.txt",
-    "pdf_bytes": 769645,
-    "txt_lines": 978
+    "why_it_matters": "Comprehensive 2025 taxonomy of individual preference modeling, routing, prompting, and fine-tuning."
   },
   {
     "arxiv_id": "2603.10009",
@@ -6583,11 +6015,7 @@
     "pdf_url": "https://arxiv.org/pdf/2603.10009.pdf",
     "category": "09-personal-llm",
     "short_label": "Personalized GRPO",
-    "why_it_matters": "Adapting group-relative RL optimization to individual user preference profiles.",
-    "pdf_path": "papers/09-personal-llm/2603.10009_personalized-grpo.pdf",
-    "txt_path": "papers/09-personal-llm/2603.10009_personalized-grpo.txt",
-    "pdf_bytes": 2126063,
-    "txt_lines": 2309
+    "why_it_matters": "Adapting group-relative RL optimization to individual user preference profiles."
   },
   {
     "arxiv_id": "2610.00061",
@@ -6612,11 +6040,7 @@
     "pdf_url": "https://arxiv.org/pdf/2610.00061.pdf",
     "category": "09-personal-llm",
     "short_label": "GAP-DPO",
-    "why_it_matters": "Gradient-Aligned Pair Selection for data-efficient Personalized Preference Optimization.",
-    "pdf_path": "papers/09-personal-llm/2610.00061_gap-dpo.pdf",
-    "txt_path": "papers/09-personal-llm/2610.00061_gap-dpo.txt",
-    "pdf_bytes": 429490,
-    "txt_lines": 2337
+    "why_it_matters": "Gradient-Aligned Pair Selection for data-efficient Personalized Preference Optimization."
   },
   {
     "arxiv_id": "2611.22210",
@@ -6637,11 +6061,7 @@
     "pdf_url": "https://arxiv.org/pdf/2611.22210.pdf",
     "category": "09-personal-llm",
     "short_label": "Sample-Efficient Personalized Alignment",
-    "why_it_matters": "Multidimensional user preference alignment under sparse per-user interaction budgets.",
-    "pdf_path": "papers/09-personal-llm/2611.22210_sample-efficient-personalized-alignment.pdf",
-    "txt_path": "papers/09-personal-llm/2611.22210_sample-efficient-personalized-alignment.txt",
-    "pdf_bytes": 486430,
-    "txt_lines": 1662
+    "why_it_matters": "Multidimensional user preference alignment under sparse per-user interaction budgets."
   },
   {
     "arxiv_id": "2106.09685",
@@ -6665,11 +6085,7 @@
     "pdf_url": "https://arxiv.org/pdf/2106.09685.pdf",
     "category": "09-personal-llm",
     "short_label": "LoRA",
-    "why_it_matters": "Low-Rank Adaptation \u2014 per-user trainable adapters in megabytes instead of gigabytes.",
-    "pdf_path": "papers/09-personal-llm/2106.09685_lora.pdf",
-    "txt_path": "papers/09-personal-llm/2106.09685_lora.txt",
-    "pdf_bytes": 1609513,
-    "txt_lines": 3160
+    "why_it_matters": "Low-Rank Adaptation \u2014 per-user trainable adapters in megabytes instead of gigabytes."
   },
   {
     "arxiv_id": "2305.14314",
@@ -6689,11 +6105,7 @@
     "pdf_url": "https://arxiv.org/pdf/2305.14314.pdf",
     "category": "09-personal-llm",
     "short_label": "QLoRA",
-    "why_it_matters": "4-bit NormalFloat quantized base weights + LoRA for fine-tuning large models on a single GPU.",
-    "pdf_path": "papers/09-personal-llm/2305.14314_qlora.pdf",
-    "txt_path": "papers/09-personal-llm/2305.14314_qlora.txt",
-    "pdf_bytes": 1065470,
-    "txt_lines": 2365
+    "why_it_matters": "4-bit NormalFloat quantized base weights + LoRA for fine-tuning large models on a single GPU."
   },
   {
     "arxiv_id": "2402.09353",
@@ -6716,11 +6128,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.09353.pdf",
     "category": "09-personal-llm",
     "short_label": "DoRA",
-    "why_it_matters": "Weight-Decomposed LoRA splitting magnitude and direction to close the gap with full fine-tuning.",
-    "pdf_path": "papers/09-personal-llm/2402.09353_dora.pdf",
-    "txt_path": "papers/09-personal-llm/2402.09353_dora.txt",
-    "pdf_bytes": 7830644,
-    "txt_lines": 2419
+    "why_it_matters": "Weight-Decomposed LoRA splitting magnitude and direction to close the gap with full fine-tuning."
   },
   {
     "arxiv_id": "2402.05133",
@@ -6740,11 +6148,7 @@
     "pdf_url": "https://arxiv.org/pdf/2402.05133.pdf",
     "category": "09-personal-llm",
     "short_label": "Personalized-RLHF (P-RLHF)",
-    "why_it_matters": "Lightweight user preference model co-trained with an LLM for individualized human feedback.",
-    "pdf_path": "papers/09-personal-llm/2402.05133_personalized-rlhf-p-rlhf.pdf",
-    "txt_path": "papers/09-personal-llm/2402.05133_personalized-rlhf-p-rlhf.txt",
-    "pdf_bytes": 668917,
-    "txt_lines": 1807
+    "why_it_matters": "Lightweight user preference model co-trained with an LLM for individualized human feedback."
   },
   {
     "arxiv_id": "2310.11564",
@@ -6769,11 +6173,7 @@
     "pdf_url": "https://arxiv.org/pdf/2310.11564.pdf",
     "category": "09-personal-llm",
     "short_label": "Personalized Soups",
-    "why_it_matters": "Post-hoc parameter merging of multi-objective aligned models to match each user's taste.",
-    "pdf_path": "papers/09-personal-llm/2310.11564_personalized-soups.pdf",
-    "txt_path": "papers/09-personal-llm/2310.11564_personalized-soups.txt",
-    "pdf_bytes": 3138066,
-    "txt_lines": 1678
+    "why_it_matters": "Post-hoc parameter merging of multi-objective aligned models to match each user's taste."
   },
   {
     "arxiv_id": "2311.03285",
@@ -6801,11 +6201,7 @@
     "pdf_url": "https://arxiv.org/pdf/2311.03285.pdf",
     "category": "09-personal-llm",
     "short_label": "S-LoRA",
-    "why_it_matters": "Unified paging & custom kernels to serve thousands of per-user LoRA adapters on a single GPU.",
-    "pdf_path": "papers/09-personal-llm/2311.03285_s-lora.pdf",
-    "txt_path": "papers/09-personal-llm/2311.03285_s-lora.txt",
-    "pdf_bytes": 737811,
-    "txt_lines": 2106
+    "why_it_matters": "Unified paging & custom kernels to serve thousands of per-user LoRA adapters on a single GPU."
   },
   {
     "arxiv_id": "2503.09925",
@@ -6824,11 +6220,7 @@
     "pdf_url": "https://arxiv.org/pdf/2503.09925.pdf",
     "category": "09-personal-llm",
     "short_label": "PluralLLM (Federated)",
-    "why_it_matters": "Federated pluralistic alignment learning preference models across users without sharing private logs.",
-    "pdf_path": "papers/09-personal-llm/2503.09925_pluralllm-federated.pdf",
-    "txt_path": "papers/09-personal-llm/2503.09925_pluralllm-federated.txt",
-    "pdf_bytes": 1376045,
-    "txt_lines": 695
+    "why_it_matters": "Federated pluralistic alignment learning preference models across users without sharing private logs."
   },
   {
     "arxiv_id": "2403.13787",
@@ -6856,11 +6248,7 @@
     "pdf_url": "https://arxiv.org/pdf/2403.13787.pdf",
     "category": "09-personal-llm",
     "short_label": "RewardBench",
-    "why_it_matters": "Standard open benchmark for evaluating the reward models behind RLHF and PersonalLLM ensembles.",
-    "pdf_path": "papers/09-personal-llm/2403.13787_rewardbench.pdf",
-    "txt_path": "papers/09-personal-llm/2403.13787_rewardbench.txt",
-    "pdf_bytes": 1121878,
-    "txt_lines": 7399
+    "why_it_matters": "Standard open benchmark for evaluating the reward models behind RLHF and PersonalLLM ensembles."
   },
   {
     "arxiv_id": "2406.08673",
@@ -6885,11 +6273,7 @@
     "pdf_url": "https://arxiv.org/pdf/2406.08673.pdf",
     "category": "09-personal-llm",
     "short_label": "HelpSteer2",
-    "why_it_matters": "Open multi-attribute preference dataset (helpfulness, correctness, coherence, complexity, verbosity).",
-    "pdf_path": "papers/09-personal-llm/2406.08673_helpsteer2.pdf",
-    "txt_path": "papers/09-personal-llm/2406.08673_helpsteer2.txt",
-    "pdf_bytes": 360892,
-    "txt_lines": 1916
+    "why_it_matters": "Open multi-attribute preference dataset (helpfulness, correctness, coherence, complexity, verbosity)."
   },
   {
     "arxiv_id": "2310.05344",
@@ -6910,11 +6294,7 @@
     "pdf_url": "https://arxiv.org/pdf/2310.05344.pdf",
     "category": "09-personal-llm",
     "short_label": "SteerLM",
-    "why_it_matters": "Attribute-conditioned SFT allowing users to steer verbosity, complexity, and tone at inference time.",
-    "pdf_path": "papers/09-personal-llm/2310.05344_steerlm.pdf",
-    "txt_path": "papers/09-personal-llm/2310.05344_steerlm.txt",
-    "pdf_bytes": 1632659,
-    "txt_lines": 1313
+    "why_it_matters": "Attribute-conditioned SFT allowing users to steer verbosity, complexity, and tone at inference time."
   },
   {
     "arxiv_id": "2304.11406",
@@ -6934,11 +6314,7 @@
     "pdf_url": "https://arxiv.org/pdf/2304.11406.pdf",
     "category": "09-personal-llm",
     "short_label": "LaMP (Personalization Benchmark)",
-    "why_it_matters": "Seven personalized text classification & generation tasks evaluating user-profile retrieval.",
-    "pdf_path": "papers/09-personal-llm/2304.11406_lamp-personalization-benchmark.pdf",
-    "txt_path": "papers/09-personal-llm/2304.11406_lamp-personalization-benchmark.txt",
-    "pdf_bytes": 1049588,
-    "txt_lines": 3585
+    "why_it_matters": "Seven personalized text classification & generation tasks evaluating user-profile retrieval."
   },
   {
     "arxiv_id": "2310.08560",
@@ -6961,11 +6337,7 @@
     "pdf_url": "https://arxiv.org/pdf/2310.08560.pdf",
     "category": "09-personal-llm",
     "short_label": "MemGPT",
-    "why_it_matters": "OS-inspired virtual context management giving personal LLMs persistent hierarchical memory.",
-    "pdf_path": "papers/09-personal-llm/2310.08560_memgpt.pdf",
-    "txt_path": "papers/09-personal-llm/2310.08560_memgpt.txt",
-    "pdf_bytes": 663708,
-    "txt_lines": 1486
+    "why_it_matters": "OS-inspired virtual context management giving personal LLMs persistent hierarchical memory."
   },
   {
     "arxiv_id": "2407.17387",
@@ -6986,11 +6358,7 @@
     "pdf_url": "https://arxiv.org/pdf/2407.17387.pdf",
     "category": "09-personal-llm",
     "short_label": "Persona (Pluralistic Testbed)",
-    "why_it_matters": "Reproducible benchmark for pluralistic alignment across diverse simulated personas.",
-    "pdf_path": "papers/09-personal-llm/2407.17387_persona-pluralistic-testbed.pdf",
-    "txt_path": "papers/09-personal-llm/2407.17387_persona-pluralistic-testbed.txt",
-    "pdf_bytes": 2966129,
-    "txt_lines": 849
+    "why_it_matters": "Reproducible benchmark for pluralistic alignment across diverse simulated personas."
   },
   {
     "arxiv_id": "2406.20094",
@@ -7012,10 +6380,6 @@
     "pdf_url": "https://arxiv.org/pdf/2406.20094.pdf",
     "category": "09-personal-llm",
     "short_label": "PersonaHub (1B Personas)",
-    "why_it_matters": "Synthesizing 1 billion diverse personas from web text for synthetic data & personalization.",
-    "pdf_path": "papers/09-personal-llm/2406.20094_personahub-1b-personas.pdf",
-    "txt_path": "papers/09-personal-llm/2406.20094_personahub-1b-personas.txt",
-    "pdf_bytes": 3737124,
-    "txt_lines": 1801
+    "why_it_matters": "Synthesizing 1 billion diverse personas from web text for synthetic data & personalization."
   }
 ]

@@ -16,14 +16,14 @@ We rely on your disclosure for authorship. The poem is here to make code review 
 
 ## Guides
 
-Identify the guide and section, cite the original paper with a page, table, or section number, and include a reproducible calculation or example. Label estimates and measured results. Update both the HTML and Markdown editions where applicable. Add arXiv IDs in the prose and preserve the guide credit. The bibliography is generated.
+Identify the guide and section, cite the original paper with a page, table, or section number, and include a reproducible calculation or example. Label estimates and measured results. Update both the HTML and Markdown editions where applicable. Add arXiv IDs in the prose and preserve the guide credit. The bibliography is generated. Record substantive corrections in [CHANGELOG.md](CHANGELOG.md).
 
 ## Papers and the abstract corpus
 
-1. Check [the catalog](CATALOG.md) for duplicates. Add a permanent entry to `CURATED_PAPERS` in `scripts/fetch_papers.py` with the unversioned ID, topic key, short label and an original sentence explaining relevance. For corrections, edit the existing entry.
+1. Check [the catalog](CATALOG.md) for duplicates. Add a row to [catalog/papers.csv](catalog/papers.csv) with the unversioned ID, topic key, short label and an original sentence explaining relevance. For corrections, edit the existing entry. Use an existing [topic key](catalog/topics.json). Treat the ID as text to preserve trailing zeros. Quote CSV fields that contain commas.
 2. Supply the canonical arXiv URL, versioned ID, title, authors, submission date, topic, relevance, and provenance in the PR. Link to the rights information on the arXiv record. Identify the changed field and its source for a correction.
 3. Use the metadata-only command below. For corrected upstream metadata, use `--refresh-id 2203.15556` with the actual ID. Check the generated record against the original. Keep abstracts faithful to arXiv.
-4. Commit the updated manifest, catalog, relevant guide source lists and both corpus exports. Leave local downloads under the ignored `papers/` directory. Do not add the poem to the data.
+4. Commit the CSV, updated manifest, catalog, relevant guide source lists and both corpus exports. Leave local downloads under the ignored `papers/` directory. Do not add the poem to the data.
 
 The public text corpus accepts descriptive metadata and abstracts under [arXivâ€™s CC0 terms](https://info.arxiv.org/help/api/tou.html). The license of each paper is separate. For a new source, open an issue first with its provenance and reuse terms.
 
@@ -31,7 +31,6 @@ The public text corpus accepts descriptive metadata and abstracts under [arXivâ€
 
 ```bash
 python3 scripts/fetch_papers.py --metadata-only
-python3 scripts/build_references.py
 python3 scripts/fetch_papers.py --verify-only
 python3 -m unittest discover -s tests -p test_corpus.py
 git diff --check

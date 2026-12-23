@@ -99,34 +99,36 @@ If you are pretraining a model today:
 ---
 
 <!-- Generated bibliography -->
+<p><em>Adam remembers two moments. The lab notebook should remember the learning rate.</em></p>
+<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/optimizers/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (25)</summary>
 <ol>
-<li><a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
-<li><a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
-<li><a href="https://arxiv.org/abs/2302.06675">Symbolic Discovery of Optimization Algorithms (arXiv 2302.06675)</a></li>
-<li><a href="https://arxiv.org/abs/2310.10537">Microscaling Data Formats for Deep Learning (arXiv 2310.10537)</a></li>
-<li><a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models (arXiv 2310.18313)</a></li>
-<li><a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
-<li><a href="https://arxiv.org/abs/2405.15682">The Road Less Scheduled (arXiv 2405.15682)</a></li>
-<li><a href="https://arxiv.org/abs/2405.18392">Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations (arXiv 2405.18392)</a></li>
-<li><a href="https://arxiv.org/abs/2409.03137">The AdEMAMix Optimizer: Better, Faster, Older (arXiv 2409.03137)</a></li>
-<li><a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
-<li><a href="https://arxiv.org/abs/2409.12517">Scaling FP8 training to trillion-token LLMs (arXiv 2409.12517)</a></li>
-<li><a href="https://arxiv.org/abs/2411.16085">Cautious Optimizers: Improving Training with One Line of Code (arXiv 2411.16085)</a></li>
-<li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
-<li><a href="https://arxiv.org/abs/2502.07529">Training Deep Learning Models with Norm-Constrained LMOs (arXiv 2502.07529)</a></li>
-<li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
-<li><a href="https://arxiv.org/abs/2505.02222">Practical Efficiency of Muon for Pretraining (arXiv 2505.02222)</a></li>
-<li><a href="https://arxiv.org/abs/2505.13416">Gluon: Making Muon &amp; Scion Great Again! (Bridging Theory and Practice of LMO-based Optimizers for LLMs) (arXiv 2505.13416)</a></li>
-<li><a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
-<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
-<li><a href="https://arxiv.org/abs/2606.27153">DMuon: Efficient Distributed Muon Training with Near-Adam Overhead (arXiv 2606.27153)</a></li>
-<li><a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
-<li><a href="https://arxiv.org/abs/2609.35701">MeqMuon: Matrix-Equilibrating Muon for LLM Pretraining (arXiv 2609.35701)</a></li>
-<li><a href="https://arxiv.org/abs/2610.17285">Which Geometry on Which Layer? Measured Sign-Spectral Assignment in Mixed-Optimizer Training (arXiv 2610.17285)</a></li>
-<li><a href="https://arxiv.org/abs/2610.37647">MuonGS: Pretraining LLMs with Relaxed Weight-Norm Control (arXiv 2610.37647)</a></li>
-<li><a href="https://arxiv.org/abs/2611.07084">DMuon-2: Scaling Matrix Optimizers in Data Parallelism with Topology-Aware Matrix Ownership and Communication (arXiv 2611.07084)</a></li>
+<li>Ilya Loshchilov, Frank Hutter (2017). <a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
+<li>Greg Yang et al. (2022). <a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
+<li>Xiangning Chen et al. (2023). <a href="https://arxiv.org/abs/2302.06675">Symbolic Discovery of Optimization Algorithms (arXiv 2302.06675)</a></li>
+<li>Bita Darvish Rouhani et al. (2023). <a href="https://arxiv.org/abs/2310.10537">Microscaling Data Formats for Deep Learning (arXiv 2310.10537)</a></li>
+<li>Houwen Peng et al. (2023). <a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models (arXiv 2310.18313)</a></li>
+<li>Shengding Hu et al. (2024). <a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
+<li>Aaron Defazio et al. (2024). <a href="https://arxiv.org/abs/2405.15682">The Road Less Scheduled (arXiv 2405.15682)</a></li>
+<li>Alexander Hägele et al. (2024). <a href="https://arxiv.org/abs/2405.18392">Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations (arXiv 2405.18392)</a></li>
+<li>Matteo Pagliardini, Pierre Ablin, David Grangier (2024). <a href="https://arxiv.org/abs/2409.03137">The AdEMAMix Optimizer: Better, Faster, Older (arXiv 2409.03137)</a></li>
+<li>Nikhil Vyas et al. (2024). <a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
+<li>Maxim Fishman et al. (2024). <a href="https://arxiv.org/abs/2409.12517">Scaling FP8 training to trillion-token LLMs (arXiv 2409.12517)</a></li>
+<li>Kaizhao Liang et al. (2024). <a href="https://arxiv.org/abs/2411.16085">Cautious Optimizers: Improving Training with One Line of Code (arXiv 2411.16085)</a></li>
+<li>DeepSeek-AI et al. (2024). <a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
+<li>Thomas Pethick et al. (2025). <a href="https://arxiv.org/abs/2502.07529">Training Deep Learning Models with Norm-Constrained LMOs (arXiv 2502.07529)</a></li>
+<li>Jingyuan Liu et al. (2025). <a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
+<li>Essential AI et al. (2025). <a href="https://arxiv.org/abs/2505.02222">Practical Efficiency of Muon for Pretraining (arXiv 2505.02222)</a></li>
+<li>Artem Riabinin et al. (2025). <a href="https://arxiv.org/abs/2505.13416">Gluon: Making Muon &amp; Scion Great Again! (Bridging Theory and Practice of LMO-based Optimizers for LLMs) (arXiv 2505.13416)</a></li>
+<li>Brian Chmiel et al. (2025). <a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
+<li>Kimi Team et al. (2025). <a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
+<li>Vincent Chen et al. (2026). <a href="https://arxiv.org/abs/2606.27153">DMuon: Efficient Distributed Muon Training with Near-Adam Overhead (arXiv 2606.27153)</a></li>
+<li>Mikail Khona et al. (2026). <a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
+<li>Chang-Wei Shi, Xu Wang, Wu-Jun Li (2026). <a href="https://arxiv.org/abs/2609.35701">MeqMuon: Matrix-Equilibrating Muon for LLM Pretraining (arXiv 2609.35701)</a></li>
+<li>Hiroki Naganuma et al. (2026). <a href="https://arxiv.org/abs/2610.17285">Which Geometry on Which Layer? Measured Sign-Spectral Assignment in Mixed-Optimizer Training (arXiv 2610.17285)</a></li>
+<li>Athanasios Glentis, Dawei Li, Mingyi Hong (2026). <a href="https://arxiv.org/abs/2610.37647">MuonGS: Pretraining LLMs with Relaxed Weight-Norm Control (arXiv 2610.37647)</a></li>
+<li>Starrick Liu et al. (2026). <a href="https://arxiv.org/abs/2611.07084">DMuon-2: Scaling Matrix Optimizers in Data Parallelism with Topology-Aware Matrix Ownership and Communication (arXiv 2611.07084)</a></li>
 </ol>
 </details>
 <!-- Generated bibliography -->
-We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
+We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.

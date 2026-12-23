@@ -21,14 +21,16 @@ For a batch of $B$ sequences of length $S$ across $L$ layers in precision $p$ by
 
 $$\text{KV Cache Bytes (MHA / GQA)} = 2 \cdot L \cdot n_{kv} \cdot d_{\text{head}} \cdot S \cdot B \cdot p$$
 
-Compare how much VRAM a **single 128K-token conversation** consumes on a ~70B–671B class model (BF16, $p=2$):
+Compare how much VRAM a **single 131,072-token conversation** consumes on a ~70B–671B class model (BF16, $p=2$):
 
-| Architecture | Paper | Per-Token KV Elements / Layer | KV Cache @ 128K Context (BF16) | Reduction vs. MHA |
+| Architecture | Paper | Per-Token KV Elements / Layer | KV Cache @ 128K Context (BF16) | Reduction vs. 80-layer MHA |
 |---|---|---:|---:|---:|
-| **Classic MHA** ($L=80, n_{kv}=64, d_h=128$) | `1706.03762` | 16,384 | **320.0 GB** (4× H100s just for 1 user!) | 1.0× |
-| **GQA-8 (Llama 3 70B)** ($L=80, n_{kv}=8, d_h=128$) | `2305.13245` | 2,048 | **40.0 GB** | **8.0×** |
-| **Gemma 3 5:1 Local/Global** ($L=62$, 1024-tok local window) | `2503.19786` | 5/6 layers capped at 1K | **~6.5 GB** | **~6× over GQA** |
-| **DeepSeek-V2/V3 MLA** ($L=61, d_c=512 + d_R=64$) | `2405.04434` | **576** (latent vector!) | **~8.6 GB** (for a **671B** model!) | **93.3% reduction** (**14.9×** smaller) |
+| **Classic MHA** ($L=80, n_{kv}=64, d_h=128$) | `1706.03762` | 16,384 | **320.0 GiB** | 1.0× |
+| **GQA-8 (Llama 3 70B)** ($L=80, n_{kv}=8, d_h=128$) | `2305.13245` | 2,048 | **40.0 GiB** | **8.0×** |
+| **Illustrative Gemma 3-style 5:1 mix** ($L=60$, eight KV heads of width 128) | `2503.19786` | 2,048 with 50 layers capped at 1,024 tokens | **5.20 GiB** | **61.6×** |
+| **MLA example** ($L=61, d_c=512, d_R=64$) | `2405.04434` | 576 | **8.58 GiB** | **37.3×** |
+
+These are simplified cache layouts at different depths. The hybrid stores 50 × 1,024 + 10 × 131,072 positions, each with 2,048 two-byte values. Compared with 60 all-global GQA layers (30 GiB), that saves a factor of 5.77. The original DeepSeek-V2 report uses its own baseline for its 93.3% figure.
 
 **Why DeepSeek MLA (`2405.04434`) was a watershed:** Instead of caching separate $K$ and $V$ matrices per head, MLA projects the hidden state into a single compressed latent vector $c_t^{KV} \in \mathbb{R}^{512}$ (plus a tiny 64-dim decoupled RoPE key). DeepSeek-V2 cut KV cache by **93.3%**, saved **42.5%** of training cost, and boosted maximum generation throughput **5.76×**.
 
@@ -68,29 +70,31 @@ At 64K–1M tokens, even FlashAttention-4 is still $O(S^2)$ FLOPs. Four 2025–2
 ---
 
 <!-- Generated bibliography -->
+<p><em>Attention is expensive. The cache has kept the receipts.</em></p>
+<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/attention-and-kernels/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (20)</summary>
 <ol>
-<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need (arXiv 1706.03762)</a></li>
-<li><a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
-<li><a href="https://arxiv.org/abs/2211.15841">MegaBlocks: Efficient Sparse Training with Mixture-of-Experts (arXiv 2211.15841)</a></li>
-<li><a href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints (arXiv 2305.13245)</a></li>
-<li><a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
-<li><a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention (arXiv 2309.06180)</a></li>
-<li><a href="https://arxiv.org/abs/2309.14509">DeepSpeed Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models (arXiv 2309.14509)</a></li>
-<li><a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context (arXiv 2310.01889)</a></li>
-<li><a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (arXiv 2405.04434)</a></li>
-<li><a href="https://arxiv.org/abs/2405.21060">Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (arXiv 2405.21060)</a></li>
-<li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
-<li><a href="https://arxiv.org/abs/2410.10989">Liger Kernel: Efficient Triton Kernels for LLM Training (arXiv 2410.10989)</a></li>
-<li><a href="https://arxiv.org/abs/2410.20399">ThunderKittens: Simple, Fast, and Adorable AI Kernels (arXiv 2410.20399)</a></li>
-<li><a href="https://arxiv.org/abs/2412.06464">Gated Delta Networks: Improving Mamba2 with Delta Rule (arXiv 2412.06464)</a></li>
-<li><a href="https://arxiv.org/abs/2501.00663">Titans: Learning to Memorize at Test Time (arXiv 2501.00663)</a></li>
-<li><a href="https://arxiv.org/abs/2502.11089">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (arXiv 2502.11089)</a></li>
-<li><a href="https://arxiv.org/abs/2502.13189">MoBA: Mixture of Block Attention for Long-Context LLMs (arXiv 2502.13189)</a></li>
-<li><a href="https://arxiv.org/abs/2503.14456">RWKV-7 &quot;Goose&quot; with Expressive Dynamic State Evolution (arXiv 2503.14456)</a></li>
-<li><a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
-<li><a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
+<li>Ashish Vaswani et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need (arXiv 1706.03762)</a></li>
+<li>Tri Dao et al. (2022). <a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
+<li>Trevor Gale et al. (2022). <a href="https://arxiv.org/abs/2211.15841">MegaBlocks: Efficient Sparse Training with Mixture-of-Experts (arXiv 2211.15841)</a></li>
+<li>Joshua Ainslie et al. (2023). <a href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints (arXiv 2305.13245)</a></li>
+<li>Tri Dao (2023). <a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
+<li>Woosuk Kwon et al. (2023). <a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention (arXiv 2309.06180)</a></li>
+<li>Sam Ade Jacobs et al. (2023). <a href="https://arxiv.org/abs/2309.14509">DeepSpeed Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models (arXiv 2309.14509)</a></li>
+<li>Hao Liu, Matei Zaharia, Pieter Abbeel (2023). <a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context (arXiv 2310.01889)</a></li>
+<li>DeepSeek-AI et al. (2024). <a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (arXiv 2405.04434)</a></li>
+<li>Tri Dao, Albert Gu (2024). <a href="https://arxiv.org/abs/2405.21060">Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (arXiv 2405.21060)</a></li>
+<li>Jay Shah et al. (2024). <a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
+<li>Pin-Lun Hsu et al. (2024). <a href="https://arxiv.org/abs/2410.10989">Liger Kernel: Efficient Triton Kernels for LLM Training (arXiv 2410.10989)</a></li>
+<li>Benjamin F. Spector et al. (2024). <a href="https://arxiv.org/abs/2410.20399">ThunderKittens: Simple, Fast, and Adorable AI Kernels (arXiv 2410.20399)</a></li>
+<li>Songlin Yang, Jan Kautz, Ali Hatamizadeh (2024). <a href="https://arxiv.org/abs/2412.06464">Gated Delta Networks: Improving Mamba2 with Delta Rule (arXiv 2412.06464)</a></li>
+<li>Ali Behrouz, Peilin Zhong, Vahab Mirrokni (2024). <a href="https://arxiv.org/abs/2501.00663">Titans: Learning to Memorize at Test Time (arXiv 2501.00663)</a></li>
+<li>Jingyang Yuan et al. (2025). <a href="https://arxiv.org/abs/2502.11089">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (arXiv 2502.11089)</a></li>
+<li>Enzhe Lu et al. (2025). <a href="https://arxiv.org/abs/2502.13189">MoBA: Mixture of Block Attention for Long-Context LLMs (arXiv 2502.13189)</a></li>
+<li>Bo Peng et al. (2025). <a href="https://arxiv.org/abs/2503.14456">RWKV-7 &quot;Goose&quot; with Expressive Dynamic State Evolution (arXiv 2503.14456)</a></li>
+<li>Gemma Team et al. (2025). <a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
+<li>Ted Zadouri et al. (2026). <a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
 </ol>
 </details>
 <!-- Generated bibliography -->
-We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
+We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.

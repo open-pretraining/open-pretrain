@@ -76,16 +76,18 @@ Meta's **BLT** deletes the tokenizer completely:
 ---
 
 <!-- Generated bibliography -->
+<p><em>The tokenizer has divided the committee. It started with the word “committee.”</em></p>
+<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/tokenizers/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (7)</summary>
 <ol>
-<li><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units (arXiv 1508.07909)</a></li>
-<li><a href="https://arxiv.org/abs/2402.01035">Getting the most out of your tokenizer for pre-training and domain adaptation (arXiv 2402.01035)</a></li>
-<li><a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
-<li><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
-<li><a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
-<li><a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
-<li><a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
+<li>Rico Sennrich, Barry Haddow, Alexandra Birch (2015). <a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units (arXiv 1508.07909)</a></li>
+<li>Gautier Dagan, Gabriel Synnaeve, Baptiste Rozière (2024). <a href="https://arxiv.org/abs/2402.01035">Getting the most out of your tokenizer for pre-training and domain adaptation (arXiv 2402.01035)</a></li>
+<li>Chaofan Tao et al. (2024). <a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
+<li>Artidoro Pagnoni et al. (2024). <a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
+<li>Alisa Liu et al. (2025). <a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
+<li>Sukjun Hwang, Brandon Wang, Albert Gu (2025). <a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
+<li>Julie Kallini et al. (2026). <a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
 </ol>
 </details>
 <!-- Generated bibliography -->
-We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
+We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.

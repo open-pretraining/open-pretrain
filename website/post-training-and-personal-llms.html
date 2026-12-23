@@ -24,10 +24,10 @@
   <div class="container">
     <header class="hero">
       <div>
-        <div class="eyebrow">By the Numbers · Part 5 of 5 · Verified Against 35+ RLVR &amp; PersonalLLM Papers</div>
+        <div class="eyebrow">By the Numbers · Part 5 of 5</div>
         <h1>Post-Training, RLVR &amp; Personal LLMs by the Numbers</h1>
         <p class="subtitle">
-          Why GRPO/DAPO rollout generation eats 70–85% of RL compute, how PersonalLLM (2409.20296)
+          How rollout length affects the GRPO/DAPO budget, how PersonalLLM (2409.20296)
           beats persona prompting 2-to-1, and how much a personal QLoRA + DPO/KTO model actually costs.
         </p>
       </div>
@@ -58,7 +58,7 @@
 
     <h2><span class="num">01</span> Interactive RLVR Rollout &amp; Personalization Cost Calculator</h2>
     <p class="section-desc">
-      Estimate how many rollout tokens a GRPO/DAPO reasoning run burns—and compare it against personalizing an open model with QLoRA + DPO/KTO.
+      Estimate how many rollout tokens a GRPO/DAPO reasoning run burns—and compare it against personalizing an open model with QLoRA + DPO/KTO. The illustrative RL budget uses 2N operations per generated token at 18% utilization and 6N per update token at 40%, with one update pass. Actual times depend on throughput and scheduling.
     </p>
 
     <div class="calc-layout">
@@ -138,7 +138,7 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Method</th><th>Paper</th><th>Core Mechanism</th><th>Verified Result</th></tr>
+          <tr><th>Method</th><th>Paper</th><th>Core Mechanism</th><th>Reported Result</th></tr>
         </thead>
         <tbody>
           <tr><td><strong>DPO / SimPO / KTO</strong></td><td class="mono"><a href="https://arxiv.org/abs/2305.18290">2305.18290</a> · <a href="https://arxiv.org/abs/2402.01306">2402.01306</a></td><td>Reward-model-free preference optimization</td><td>KTO works directly on unpaired thumbs-up/down user logs.</td></tr>
@@ -159,22 +159,24 @@
     </div>
 
 <!-- Generated bibliography -->
+<p><em>We asked for eight answers and received nine opinions.</em></p>
+<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/post-training-and-personal-llms/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (10)</summary>
 <ol>
-<li><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv 2305.18290)</a></li>
-<li><a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization (arXiv 2402.01306)</a></li>
-<li><a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
-<li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv 2501.12948)</a></li>
-<li><a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling (arXiv 2501.19393)</a></li>
-<li><a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale (arXiv 2503.14476)</a></li>
-<li><a href="https://arxiv.org/abs/2503.20783">Understanding R1-Zero-Like Training: A Critical Perspective (arXiv 2503.20783)</a></li>
-<li><a href="https://arxiv.org/abs/2507.18071">Group Sequence Policy Optimization (arXiv 2507.18071)</a></li>
-<li><a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
-<li><a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
+<li>Rafael Rafailov et al. (2023). <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv 2305.18290)</a></li>
+<li>Kawin Ethayarajh et al. (2024). <a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization (arXiv 2402.01306)</a></li>
+<li>Thomas P. Zollo et al. (2024). <a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
+<li>DeepSeek-AI et al. (2025). <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv 2501.12948)</a></li>
+<li>Niklas Muennighoff et al. (2025). <a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling (arXiv 2501.19393)</a></li>
+<li>Qiying Yu et al. (2025). <a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale (arXiv 2503.14476)</a></li>
+<li>Zichen Liu et al. (2025). <a href="https://arxiv.org/abs/2503.20783">Understanding R1-Zero-Like Training: A Critical Perspective (arXiv 2503.20783)</a></li>
+<li>Chujie Zheng et al. (2025). <a href="https://arxiv.org/abs/2507.18071">Group Sequence Policy Optimization (arXiv 2507.18071)</a></li>
+<li>Jialu Wang et al. (2026). <a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
+<li>Ruoming Jin et al. (2026). <a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
 </ol>
 </details>
 <!-- Generated bibliography -->
-    <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.</p>
+    <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
     <footer>
       <div>Open-Pretrain · 159-Paper Offline Archive</div>
       <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
@@ -212,7 +214,7 @@
       const tokPerStep = bp * g * len;
       const totalTok = tokPerStep * steps;
 
-      // Rollout generation (~2N FLOPs/tok @ ~20% decode MFU) + policy update (~6N FLOPs/tok @ 40% MFU)
+      // Rollout generation (~2N FLOPs/tok @ 18% decode MFU) + policy update (~6N FLOPs/tok @ 40% MFU)
       const decodeGpuHrs = (2 * nB * 1e9 * totalTok) / (989e12 * 0.18 * 3600);
       const trainGpuHrs = (6 * nB * 1e9 * totalTok) / (989e12 * 0.40 * 3600);
       const totalGpuHrs = decodeGpuHrs + trainGpuHrs;

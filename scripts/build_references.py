@@ -3,9 +3,11 @@
 import json
 import re
 from html import escape
-from pathlib import Path
 
-from fetch_papers import ROOT, MANIFEST_PATH, write_catalog
+if __package__:
+    from .catalog import MANIFEST_PATH, ROOT, byline, write_catalog
+else:
+    from catalog import MANIFEST_PATH, ROOT, byline, write_catalog
 
 FIELDS = (
     "arxiv_id",
@@ -19,19 +21,43 @@ FIELDS = (
 MARKER = "<!-- Generated bibliography -->"
 
 
+ASIDES = {
+    "pretraining": "Our fallback for pretraining questions is long division.",
+    "optimizers": "Adam remembers two moments. The lab notebook should remember the learning rate.",
+    "tokenizers": "The tokenizer has divided the committee. It started with the word “committee.”",
+    "attention-and-kernels": "Attention is expensive. The cache has kept the receipts.",
+    "post-training-and-personal-llms": "We asked for eight answers and received nine opinions.",
+    "personal-llm-and-pretraining-guide": "Your model may learn your preferences. It will still suggest a meeting at 8 a.m.",
+}
+
+
 def bibliography(path, papers):
     text = path.read_text(encoding="utf-8")
-    text = re.sub(f"{MARKER}.*?{MARKER}\\n?", "", text, flags=re.S)
+    text = re.sub(f"{MARKER}.*?{MARKER}\\n?", "", text, flags=re.DOTALL)
     ids = sorted(set(re.findall(r"\b\d{4}\.\d{5}\b", text)))
     links = []
     for aid in ids:
         paper = papers[aid]
         label = escape(f"{paper['title']} (arXiv {aid})")
-        links.append(f'<li><a href="{paper["abs_url"]}">{label}</a></li>')
+        links.append(
+            f'<li>{escape(byline(paper))} ({paper["published"][:4]}). <a href="{paper["abs_url"]}">{label}</a></li>'
+        )
+    slug = path.stem.replace("-by-the-numbers", "")
+    if slug == "index":
+        slug = "pretraining"
+    base = "https://openpretrain.ai/by-the-numbers/"
+    link = base + slug + "/" if path.parent.name == "website" else base
     block = (
         "\n".join(
             [
                 MARKER,
+                f"<p><em>{escape(ASIDES[slug])}</em></p>" if slug in ASIDES else "",
+                (
+                    "<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. "
+                    'Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. '
+                    f'<a href="{link}">By the Numbers</a> · <a href="{base}#verification">Disclosure and checks</a> · '
+                    '<a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>'
+                ),
                 f"<details><summary>Sources on arXiv ({len(ids)})</summary>",
                 "<ol>",
                 *links,

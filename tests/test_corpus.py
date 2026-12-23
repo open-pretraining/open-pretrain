@@ -105,3 +105,32 @@ class CorpusTests(unittest.TestCase):
                             re.findall(r"https://arxiv.org/abs/(\d{4}\.\d{5})", sources)
                         ),
                     )
+
+    def test_reject_invalid_selections(self):
+        from scripts.catalog import validate
+
+        row = CURATED_PAPERS[0]
+        for records in (
+            [],
+            [row, row],
+            [("2401.12345v2", *row[1:])],
+            [("2413.12345", *row[1:])],
+            [(row[0], "unknown", *row[2:])],
+            [(*row[:3], "")],
+            [row[:3]],
+        ):
+            with self.subTest(records=records), self.assertRaises(ValueError):
+                validate(records)
+
+    def test_catalog_credits(self):
+        from scripts.catalog import byline
+
+        text = (ROOT / "CATALOG.md").read_text(encoding="utf-8")
+        entries = [line for line in text.splitlines() if line.startswith("| [\x60")]
+        self.assertEqual(len(entries), len(self.rows))
+        for row in self.rows:
+            (entry,) = [line for line in entries if row["abs_url"] in line]
+            self.assertIn(byline(row), entry)
+            self.assertTrue(
+                set(row).isdisjoint({"txt_lines", "pdf_bytes", "txt_path", "pdf_path"})
+            )

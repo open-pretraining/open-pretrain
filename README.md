@@ -6,9 +6,17 @@ Estimate what it takes to train a language model, trace the assumptions to resea
 
 **Every important number should be traceable to a paper, derivable from an equation, or reproducible through an experiment.**
 
+## Thank you, researchers
+
+A great big thank-you to everyone who shares a paper, checkpoint, dataset, or account of a failed run in public. You give people outside your lab the chance to learn from your work, check a result, and try the next idea. The research credit belongs to the authors linked throughout this library.
+
+Assembled by [Evan Volgas (ashita.ai)](https://ashita.ai). Read [our manifesto for open weights and public research](https://openpretrain.ai/manifesto/) and the [changelog](CHANGELOG.md).
+
+Our fallback for a blocked pretraining question is the [library](CATALOG.md). It has excellent backward compatibility.
+
 ## By the Numbers
 
-Open [the calculator](website/index.html) in a browser. All five pages run locally without a build step.
+Explore [the interactive series](https://openpretrain.ai/by-the-numbers/), [disclosures](https://openpretrain.ai/by-the-numbers/#verification), and [public revisions](https://openpretrain.ai/by-the-numbers/#corrections). Open [the calculator](website/index.html) in a browser. All five pages run locally without a build step.
 
 | Guide | What you can explore | Markdown |
 |---|---|---|
@@ -20,7 +28,7 @@ Open [the calculator](website/index.html) in a browser. All five pages run local
 
 The budget calculator estimates training FLOPs as `6 × active parameters × tokens`. Its multipliers are hypothetical and start at 1×. Combining them assumes independent gains. Only a controlled experiment can establish the resulting validation loss.
 
-We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
+We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.
 
 ## Run a smoke test
 
@@ -69,7 +77,7 @@ The preset shapes changed after commit `7c3354c`. For older weights, use the `mo
 
 ## Search the research archive
 
-The [catalog](CATALOG.md) and [manifest](manifest.json) cover 159 papers. Download the [plain text corpus](corpus/abstracts.txt) or [JSON Lines corpus](corpus/abstracts.jsonl) for local search. The [arXiv API terms](https://info.arxiv.org/help/api/tou.html) make descriptive metadata, including abstracts, available under CC0. Paper rights remain with their respective holders. This repository links to arXiv and excludes both PDFs and full-text extractions. Before sharing a paper, check the license on its abstract page. The optional download script is for local research. Install `pdftotext` for text extraction.
+The [catalog](CATALOG.md) links each paper to its authors and original arXiv record. Download the [plain text corpus](corpus/abstracts.txt) or [JSON Lines corpus](corpus/abstracts.jsonl) for local search. The [arXiv API terms](https://info.arxiv.org/help/api/tou.html) make descriptive metadata, including abstracts, available under CC0. Paper rights remain with their respective holders. This repository links to arXiv and excludes both PDFs and full-text extractions. Before sharing a paper, check the license on its abstract page. The optional download script is for local research. Install `pdftotext` for text extraction.
 
 ```bash
 # Check metadata, reusing cached entries and querying arXiv for missing titles
@@ -97,4 +105,5 @@ We welcome contributions to the guides, research catalog, and abstract corpus. S
 
 ## Refresh the bibliography
 
-Run `python3 scripts/build_references.py` after changing the manifest or adding an arXiv ID to a guide. It rebuilds the catalog, source lists and both abstract files from cached metadata. The project license applies to our original work. The arXiv metadata in the corpus remains [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+Edit [catalog/papers.csv](catalog/papers.csv) to curate papers. Keep IDs as text, including trailing zeros. Use the keys in [topics.json](catalog/topics.json). Run `python3 scripts/fetch_papers.py --metadata-only` to fetch missing records and regenerate [manifest.json](manifest.json), the catalog, source lists, and both abstract files. Use `--offline` for a network-free rebuild or `--metadata-only --refresh-id 2203.15556` to refresh a single record. The manifest no longer contains machine-specific download stats. Search discovers extracted text by ID under `papers/`.
+ The project license applies to our original work. The arXiv metadata in the corpus remains [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

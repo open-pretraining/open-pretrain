@@ -1,0 +1,38 @@
+{
+  "01-pretraining-data": {
+    "title": "Pretraining Data, Filtering, Mixing & Curricula",
+    "description": "Web-scale filtering, deduplication, data mixtures, synthetic data, and annealing/mid-training corpora."
+  },
+  "02-tokenizers": {
+    "title": "Tokenizers, Subwords, Byte-Level & Dynamic Chunking",
+    "description": "BPE, SuperBPE, vocabulary scaling, tokenizer efficiency, Byte Latent Transformer (BLT), and H-Net."
+  },
+  "03-architectures": {
+    "title": "Model Architectures, Attention, MoE & State-Space Hybrids",
+    "description": "Core transformer blocks, RoPE/YaRN, GQA/MLA, SwiGLU, RMSNorm, QK-Norm, MoE, Mamba-2, Multi-Token Prediction, and mHC."
+  },
+  "04-optimizers-and-precision": {
+    "title": "Optimizers, Schedules, Parameterization & Low-Precision Training",
+    "description": "AdamW, Muon, SOAP, AdEMAMix, Schedule-Free, WSD, muP, FP8/FP4 training, and large-batch stability."
+  },
+  "05-scaling-laws": {
+    "title": "Scaling Laws & Compute Multipliers",
+    "description": "Kaplan, Chinchilla, inference-optimal overtraining, data-constrained scaling, MoE scaling, precision scaling, and vocabulary scaling."
+  },
+  "06-kernels-and-systems": {
+    "title": "GPU Kernels, Attention IO-Awareness & Distributed Training",
+    "description": "FlashAttention 1-4, Ring Attention, Megatron-LM, ZeRO, Activation Recomputation, and TorchTitan."
+  },
+  "07-rl-and-post-training": {
+    "title": "RL, Reasoning, Alignment & Test-Time Compute",
+    "description": "PPO, InstructGPT, DPO, SimPO, KTO, ORPO, GRPO/DeepSeekMath, DeepSeek-R1, DAPO, Dr. GRPO, and test-time compute scaling."
+  },
+  "08-frontier-recipes": {
+    "title": "End-to-End Frontier Pretraining Technical Reports",
+    "description": "Complete open/semi-open pretraining blueprints with real FLOPs, GPU-hours, data mixes, and stability lessons."
+  },
+  "09-personal-llm": {
+    "title": "Personal LLMs, Pluralistic Alignment & Efficient Adaptation",
+    "description": "PersonalLLM (2409.20296), PRISM, personalized preference alignment, federated/sample-efficient personalization, LoRA, and QLoRA."
+  }
+}

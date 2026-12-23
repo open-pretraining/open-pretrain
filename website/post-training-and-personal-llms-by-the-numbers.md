@@ -28,7 +28,7 @@ In PPO (`1707.06347`), you keep 4 models in memory (Policy, Reference, Reward, V
 
 $$A_i = \frac{r_i - \text{mean}(\{r_1, \dots, r_G\})}{\text{std}(\{r_1, \dots, r_G\})}$$
 
-Where do the GPU hours go in RLVR? **Rollout generation dominates (~70%–85% of wall-clock time):**
+Where do the GPU hours go in RLVR? Start with the generated token count. The companion calculator assumes one update pass, 2N operations per generated token at 18% utilization and 6N per update token at 40%. That puts decoding at about 43% of modeled GPU-hours. Measure the actual share on your workload.
 - Prompt batch $B_p = 512$, group size $G = 16$ completions/prompt, average reasoning trace $L_{\text{out}} = 4{,}096$ tokens:
   - **Tokens generated per single RL step:** $512 \times 16 \times 4{,}096 = \mathbf{33.5\text{M tokens/step}}$!
   - Across 1,000 RL steps, you generate **33.5 billion reasoning tokens** just to compute ~1,000 gradient updates.
@@ -69,33 +69,35 @@ Columbia's ICLR 2025 paper **PersonalLLM** quantified why monolithic alignment a
 ---
 
 <!-- Generated bibliography -->
+<p><em>We asked for eight answers and received nine opinions.</em></p>
+<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/post-training-and-personal-llms/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (24)</summary>
 <ol>
-<li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms (arXiv 1707.06347)</a></li>
-<li><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models (arXiv 2106.09685)</a></li>
-<li><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback (arXiv 2203.02155)</a></li>
-<li><a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)</a></li>
-<li><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv 2305.18290)</a></li>
-<li><a href="https://arxiv.org/abs/2311.03285">S-LoRA: Serving Thousands of Concurrent LoRA Adapters (arXiv 2311.03285)</a></li>
-<li><a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization (arXiv 2402.01306)</a></li>
-<li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (arXiv 2402.03300)</a></li>
-<li><a href="https://arxiv.org/abs/2402.09353">DoRA: Weight-Decomposed Low-Rank Adaptation (arXiv 2402.09353)</a></li>
-<li><a href="https://arxiv.org/abs/2403.07691">ORPO: Monolithic Preference Optimization without Reference Model (arXiv 2403.07691)</a></li>
-<li><a href="https://arxiv.org/abs/2404.16019">The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models (arXiv 2404.16019)</a></li>
-<li><a href="https://arxiv.org/abs/2405.14734">SimPO: Simple Preference Optimization with a Reference-Free Reward (arXiv 2405.14734)</a></li>
-<li><a href="https://arxiv.org/abs/2408.03314">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (arXiv 2408.03314)</a></li>
-<li><a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
-<li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv 2501.12948)</a></li>
-<li><a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling (arXiv 2501.19393)</a></li>
-<li><a href="https://arxiv.org/abs/2503.09925">PluralLLM: Pluralistic Alignment in LLMs via Federated Learning (arXiv 2503.09925)</a></li>
-<li><a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale (arXiv 2503.14476)</a></li>
-<li><a href="https://arxiv.org/abs/2503.20783">Understanding R1-Zero-Like Training: A Critical Perspective (arXiv 2503.20783)</a></li>
-<li><a href="https://arxiv.org/abs/2504.05118">VAPO: Efficient and Reliable Reinforcement Learning for Advanced Reasoning Tasks (arXiv 2504.05118)</a></li>
-<li><a href="https://arxiv.org/abs/2505.24864">ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models (arXiv 2505.24864)</a></li>
-<li><a href="https://arxiv.org/abs/2507.18071">Group Sequence Policy Optimization (arXiv 2507.18071)</a></li>
-<li><a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
-<li><a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
+<li>John Schulman et al. (2017). <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms (arXiv 1707.06347)</a></li>
+<li>Edward J. Hu et al. (2021). <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models (arXiv 2106.09685)</a></li>
+<li>Long Ouyang et al. (2022). <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback (arXiv 2203.02155)</a></li>
+<li>Tim Dettmers et al. (2023). <a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)</a></li>
+<li>Rafael Rafailov et al. (2023). <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv 2305.18290)</a></li>
+<li>Ying Sheng et al. (2023). <a href="https://arxiv.org/abs/2311.03285">S-LoRA: Serving Thousands of Concurrent LoRA Adapters (arXiv 2311.03285)</a></li>
+<li>Kawin Ethayarajh et al. (2024). <a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization (arXiv 2402.01306)</a></li>
+<li>Zhihong Shao et al. (2024). <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (arXiv 2402.03300)</a></li>
+<li>Shih-Yang Liu et al. (2024). <a href="https://arxiv.org/abs/2402.09353">DoRA: Weight-Decomposed Low-Rank Adaptation (arXiv 2402.09353)</a></li>
+<li>Jiwoo Hong, Noah Lee, James Thorne (2024). <a href="https://arxiv.org/abs/2403.07691">ORPO: Monolithic Preference Optimization without Reference Model (arXiv 2403.07691)</a></li>
+<li>Hannah Rose Kirk et al. (2024). <a href="https://arxiv.org/abs/2404.16019">The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models (arXiv 2404.16019)</a></li>
+<li>Yu Meng, Mengzhou Xia, Danqi Chen (2024). <a href="https://arxiv.org/abs/2405.14734">SimPO: Simple Preference Optimization with a Reference-Free Reward (arXiv 2405.14734)</a></li>
+<li>Charlie Snell et al. (2024). <a href="https://arxiv.org/abs/2408.03314">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (arXiv 2408.03314)</a></li>
+<li>Thomas P. Zollo et al. (2024). <a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
+<li>DeepSeek-AI et al. (2025). <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv 2501.12948)</a></li>
+<li>Niklas Muennighoff et al. (2025). <a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling (arXiv 2501.19393)</a></li>
+<li>Mahmoud Srewa, Tianyu Zhao, Salma Elmalaki (2025). <a href="https://arxiv.org/abs/2503.09925">PluralLLM: Pluralistic Alignment in LLMs via Federated Learning (arXiv 2503.09925)</a></li>
+<li>Qiying Yu et al. (2025). <a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale (arXiv 2503.14476)</a></li>
+<li>Zichen Liu et al. (2025). <a href="https://arxiv.org/abs/2503.20783">Understanding R1-Zero-Like Training: A Critical Perspective (arXiv 2503.20783)</a></li>
+<li>Yu Yue et al. (2025). <a href="https://arxiv.org/abs/2504.05118">VAPO: Efficient and Reliable Reinforcement Learning for Advanced Reasoning Tasks (arXiv 2504.05118)</a></li>
+<li>Mingjie Liu et al. (2025). <a href="https://arxiv.org/abs/2505.24864">ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models (arXiv 2505.24864)</a></li>
+<li>Chujie Zheng et al. (2025). <a href="https://arxiv.org/abs/2507.18071">Group Sequence Policy Optimization (arXiv 2507.18071)</a></li>
+<li>Jialu Wang et al. (2026). <a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
+<li>Ruoming Jin et al. (2026). <a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
 </ol>
 </details>
 <!-- Generated bibliography -->
-We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
+We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.
