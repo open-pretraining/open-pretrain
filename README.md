@@ -78,7 +78,7 @@ The budget calculator estimates training FLOPs as `6 × active parameters × tok
 
 Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their methods, math, and empirical results in public—with many also releasing code, weights, datasets, or ablations. Research credit belongs to the original authors linked throughout this catalog of **214 metadata-checked papers**. Maintained by [Ardent](https://tryardent.com).
 
-Read [the manifesto for open weights and public research](https://openpretrain.ai/manifesto/) and the [changelog](CHANGELOG.md).
+Read [about Open Pretraining](https://openpretrain.ai/about/) and the [changelog](CHANGELOG.md).
 
 Our fallback for a blocked pretraining question is the [library](CATALOG.md). It has excellent backward compatibility.
 
