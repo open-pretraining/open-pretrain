@@ -1,0 +1,20 @@
+# Keep the GitHub repo light; regenerate the 113-paper offline PDF/TXT archive locally via:
+#   python3 scripts/fetch_papers.py
+papers/
+
+# Python / training artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+uv.lock
+*.egg-info/
+dist/
+build/
+checkpoints/
+runs/
+data/
+*.pt
+*.bin
+*.safetensors
+.DS_Store

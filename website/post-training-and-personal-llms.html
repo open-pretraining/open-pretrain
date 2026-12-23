@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Training, RLVR &amp; Personal LLMs by the Numbers — Open-Pretrain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">open-<span>pretrain</span></a>
+      <div class="nav-links">
+        <a href="index.html">01 Pretraining</a>
+        <a href="optimizers.html">02 Optimizers</a>
+        <a href="tokenizers.html">03 Tokenizers</a>
+        <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
+        <a class="active" href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">By the Numbers · Part 5 of 5 · Verified Against 35+ RLVR &amp; PersonalLLM Papers</div>
+        <h1>Post-Training, RLVR &amp; Personal LLMs by the Numbers</h1>
+        <p class="subtitle">
+          Why GRPO/DAPO rollout generation eats 70–85% of RL compute, how PersonalLLM (2409.20296)
+          beats persona prompting 2-to-1, and how much a personal QLoRA + DPO/KTO model actually costs.
+        </p>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Personal QLoRA + DPO Cost</div>
+        <div class="kpi-val green">$1 – $20</div>
+        <div class="kpi-sub">8B–32B base + 200–2,000 personal preference pairs</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Per-User LoRA Footprint</div>
+        <div class="kpi-val accent">~40–84 MB</div>
+        <div class="kpi-sub">Rank-16 adapter on 8B model (~0.4% of weights; S-LoRA pages 1,000s)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">PersonalLLM Diversity Edge</div>
+        <div class="kpi-val warn">50% vs. 90%</div>
+        <div class="kpi-sub">2409.20296: Majority collapse drops nearly in half vs. persona prompts</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Dr. GRPO 7B AIME'24</div>
+        <div class="kpi-val">43.3%</div>
+        <div class="kpi-sub">2503.20783: Minimal unbiased R1-Zero recipe; DAPO 32B hits 50%</div>
+      </div>
+    </div>
+
+    <h2><span class="num">01</span> Interactive RLVR Rollout &amp; Personalization Cost Calculator</h2>
+    <p class="section-desc">
+      Estimate how many rollout tokens a GRPO/DAPO reasoning run burns—and compare it against personalizing an open model with QLoRA + DPO/KTO.
+    </p>
+
+    <div class="calc-layout">
+      <div class="card">
+        <h3 style="margin-top:0">RLVR (GRPO / DAPO / GSPO) Run</h3>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="rlPrompts">Prompts per Step (B<sub>p</sub>)</label>
+            <span class="control-val" id="rlPromptsVal">512</span>
+          </div>
+          <input id="rlPrompts" type="range" min="32" max="1024" step="32" value="512" />
+        </div>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="rlGroup">Group Size (G rollouts / prompt)</label>
+            <span class="control-val" id="rlGroupVal">16</span>
+          </div>
+          <input id="rlGroup" type="range" min="4" max="32" step="4" value="16" />
+        </div>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="rlLen">Avg Rollout Length (tokens)</label>
+            <span class="control-val" id="rlLenVal">4,096</span>
+          </div>
+          <input id="rlLen" type="range" min="512" max="16384" step="512" value="4096" />
+        </div>
+        <div class="two-col">
+          <div class="control-group" style="margin-bottom:0">
+            <div class="control-head">
+              <label for="rlSteps">Total RL Steps</label>
+              <span class="control-val" id="rlStepsVal">500</span>
+            </div>
+            <input id="rlSteps" type="range" min="50" max="2000" step="50" value="500" />
+          </div>
+          <div class="control-group" style="margin-bottom:0">
+            <div class="control-head"><label for="rlModel">Model Size</label></div>
+            <select id="rlModel">
+              <option value="7">7B / 8B Dense</option>
+              <option value="32" selected>32B Dense (Qwen / OLMo)</option>
+              <option value="70">70B Dense</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Rollout vs. Personal QLoRA Output</h3>
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr; margin-bottom:1rem;">
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Generated Tokens / Step</div>
+            <div class="kpi-val accent" id="rlTokStep" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub">B<sub>p</sub> × G × L<sub>out</sub></div>
+          </div>
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Total Rollout Tokens</div>
+            <div class="kpi-val warn" id="rlTokTotal" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub">Dominates RLVR GPU time</div>
+          </div>
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Est. RLVR Cloud Cost</div>
+            <div class="kpi-val" id="rlCost" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub" id="rlGpuHrs">—</div>
+          </div>
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Personal QLoRA + DPO (1K pairs)</div>
+            <div class="kpi-val green" id="pCost" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub" id="pDisk">—</div>
+          </div>
+        </div>
+        <div class="callout" style="margin:0;">
+          <strong>PersonalLLM (<a href="https://arxiv.org/abs/2409.20296">2409.20296</a>) takeaway:</strong> Use <em>Winning-Only ICL</em> at inference time for zero-cost style matching, and save negative pairs for gradient updates (DPO/KTO/GAP-DPO). Try it locally: <code>python3 src/personalize.py --demo</code>.
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="num">02</span> Key RLVR &amp; Personalization Papers in the Archive</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Paper</th><th>Core Mechanism</th><th>Verified Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>DPO / SimPO / KTO</strong></td><td class="mono"><a href="https://arxiv.org/abs/2305.18290">2305.18290</a> · <a href="https://arxiv.org/abs/2402.01306">2402.01306</a></td><td>Reward-model-free preference optimization</td><td>KTO works directly on unpaired thumbs-up/down user logs.</td></tr>
+          <tr><td><strong>DeepSeek-R1 (GRPO)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2501.12948">2501.12948</a></td><td>Critic-free group-relative RL on verifiable rewards</td><td>Emergent self-verification &amp; long-CoT without SFT warmup.</td></tr>
+          <tr><td><strong>DAPO</strong></td><td class="mono"><a href="https://arxiv.org/abs/2503.14476">2503.14476</a></td><td>Clip-Higher + dynamic sampling + token-level loss</td><td><strong>50% AIME 2024</strong> on Qwen2.5-32B base, fully open-source.</td></tr>
+          <tr><td><strong>Dr. GRPO</strong></td><td class="mono"><a href="https://arxiv.org/abs/2503.20783">2503.20783</a></td><td>Removes GRPO length &amp; difficulty biases</td><td><strong>43.3% AIME 2024</strong> from a 7B base model.</td></tr>
+          <tr><td><strong>GSPO (Qwen3)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2507.18071">2507.18071</a></td><td>Sequence-level importance ratio clipping</td><td>Eliminates MoE collapse in large-scale reasoning RL.</td></tr>
+          <tr><td><strong>s1 Budget Forcing</strong></td><td class="mono"><a href="https://arxiv.org/abs/2501.19393">2501.19393</a></td><td>1,000 curated traces + forced <code>"Wait"</code> tokens</td><td>Matches o1-preview scaling on Qwen2.5-32B in minutes of SFT.</td></tr>
+          <tr><td><strong>PersonalLLM</strong></td><td class="mono"><a href="https://arxiv.org/abs/2409.20296">2409.20296</a></td><td>10,402 prompts × 8 LLMs × 10 Dirichlet RMs</td><td>0.839 OpinionQA score (59/60 groups); Winning-Only ICL wins.</td></tr>
+          <tr><td><strong>GAP-DPO / P-GRPO</strong></td><td class="mono"><a href="https://arxiv.org/abs/2610.00061">2610.00061</a> · <a href="https://arxiv.org/abs/2603.10009">2603.10009</a></td><td>Gradient-aligned pair selection &amp; personalized RL</td><td>2026 sample-efficient individual preference optimization.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="series-next">
+      <a href="attention-and-kernels.html">← Part 4: Attention &amp; Kernels by the Numbers</a>
+      <a href="index.html">Back to Part 1: Pretraining by the Numbers →</a>
+    </div>
+
+    <footer>
+      <div>Open-Pretrain · 159-Paper Offline Archive</div>
+      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const savedTheme = localStorage.getItem("op-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    $("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("op-theme", next);
+    });
+
+    function fmtMoney(x) {
+      if (x >= 1e6) return "$" + (x / 1e6).toFixed(2) + "M";
+      if (x >= 1e3) return "$" + Math.round(x).toLocaleString();
+      return "$" + x.toFixed(2);
+    }
+
+    function update() {
+      const bp = parseInt($("rlPrompts").value, 10);
+      const g = parseInt($("rlGroup").value, 10);
+      const len = parseInt($("rlLen").value, 10);
+      const steps = parseInt($("rlSteps").value, 10);
+      const nB = parseFloat($("rlModel").value);
+
+      $("rlPromptsVal").textContent = bp.toLocaleString();
+      $("rlGroupVal").textContent = g;
+      $("rlLenVal").textContent = len.toLocaleString();
+      $("rlStepsVal").textContent = steps.toLocaleString();
+
+      const tokPerStep = bp * g * len;
+      const totalTok = tokPerStep * steps;
+
+      // Rollout generation (~2N FLOPs/tok @ ~20% decode MFU) + policy update (~6N FLOPs/tok @ 40% MFU)
+      const decodeGpuHrs = (2 * nB * 1e9 * totalTok) / (989e12 * 0.18 * 3600);
+      const trainGpuHrs = (6 * nB * 1e9 * totalTok) / (989e12 * 0.40 * 3600);
+      const totalGpuHrs = decodeGpuHrs + trainGpuHrs;
+      const rlUsd = totalGpuHrs * 2.50;
+
+      // Personal QLoRA + DPO on 1,000 preference pairs (~1.5M tokens, 3 epochs, ~2x ref fwd + bwd)
+      const pTok = 4.5e6;
+      const pGpuHrs = Math.max(0.25, (8 * nB * 1e9 * pTok) / (989e12 * 0.30 * 3600));
+      const pUsd = pGpuHrs * 2.50;
+      const loraMb = Math.round(nB * 5.2); // ~42 MB for 8B rank-16 BF16
+
+      $("rlTokStep").textContent = (tokPerStep / 1e6).toFixed(1) + " M";
+      $("rlTokTotal").textContent = totalTok >= 1e9 ? (totalTok / 1e9).toFixed(1) + " B" : (totalTok / 1e6).toFixed(0) + " M";
+      $("rlCost").textContent = fmtMoney(rlUsd);
+      $("rlGpuHrs").textContent = `${Math.round(totalGpuHrs).toLocaleString()} H100-hrs (decode ${Math.round(100*decodeGpuHrs/totalGpuHrs)}%)`;
+      $("pCost").textContent = fmtMoney(pUsd);
+      $("pDisk").textContent = `~${pGpuHrs.toFixed(2)} H100-hr · ~${loraMb} MB LoRA adapter`;
+    }
+
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>

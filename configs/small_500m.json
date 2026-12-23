@@ -1,0 +1,28 @@
+{
+  "name": "small-500m-modern",
+  "notes": "500M dense model trained to 25B tokens (50 tok/param, ~47 H100-hrs, ~$120-$150).",
+  "model": {
+    "vocab_size": 50304,
+    "n_layer": 24,
+    "n_head": 16,
+    "n_kv_head": 4,
+    "d_model": 1280,
+    "d_ff": 3456,
+    "max_seq_len": 4096,
+    "rope_theta": 500000.0,
+    "qk_norm": true,
+    "tie_embeddings": true,
+    "mtp_depth": 1,
+    "z_loss_weight": 0.0001
+  },
+  "training": {
+    "batch_size": 8,
+    "grad_accum": 32,
+    "seq_len": 2048,
+    "steps": 48000,
+    "warmup_steps": 1000,
+    "adam_lr": 0.0004,
+    "muon_lr": 0.02,
+    "weight_decay": 0.1
+  }
+}

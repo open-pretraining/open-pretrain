@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optimizers by the Numbers — Open-Pretrain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">open-<span>pretrain</span></a>
+      <div class="nav-links">
+        <a href="index.html">01 Pretraining</a>
+        <a class="active" href="optimizers.html">02 Optimizers</a>
+        <a href="tokenizers.html">03 Tokenizers</a>
+        <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
+        <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">By the Numbers · Part 2 of 5 · Verified Against 23 Optimizer Papers</div>
+        <h1>Optimizers by the Numbers: Why Muon &amp; SOAP Are Replacing AdamW</h1>
+        <p class="subtitle">
+          How orthogonalized 2D matrix updates cut optimizer memory by 25%, halve compute-optimal FLOPs,
+          survive 100M-token batches, and add less than 0.5% Newton-Schulz overhead at scale.
+        </p>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Muon Compute Efficiency</div>
+        <div class="kpi-val green">~2.0×</div>
+        <div class="kpi-sub">Moonlight (2502.16982): 0.519× AdamW FLOPs on 5.7T tokens</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Static VRAM Reduction</div>
+        <div class="kpi-val accent">16 → 12 B/p</div>
+        <div class="kpi-sub">Drops AdamW's FP32 second moment (v) on 2D hidden weights</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Stable Batch Ceiling</div>
+        <div class="kpi-val warn">100M tok</div>
+        <div class="kpi-sub">NVIDIA (2607.20548): SOAP &amp; Muon hold where AdamW degrades</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">DMuon Step Speedup</div>
+        <div class="kpi-val">6.85–163×</div>
+        <div class="kpi-sub">Optimizer-step speedup (2606.27153) → near-AdamW latency</div>
+      </div>
+    </div>
+
+    <h2><span class="num">01</span> Interactive AdamW vs. Muon vs. SOAP Comparator</h2>
+    <p class="section-desc">
+      Compare exact static VRAM, Newton-Schulz FLOP overhead, and total cloud cost to reach the same validation loss.
+    </p>
+
+    <div class="calc-layout">
+      <div class="card">
+        <div class="control-group">
+          <div class="control-head">
+            <label for="optParams">Model Parameters (Dense)</label>
+            <span class="control-val" id="optParamsVal">8 B</span>
+          </div>
+          <input id="optParams" type="range" min="-0.9" max="2.0" step="0.02" value="0.903" />
+        </div>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="optTokens">Baseline AdamW Token Budget</label>
+            <span class="control-val" id="optTokensVal">1.0 T</span>
+          </div>
+          <input id="optTokens" type="range" min="-2.5" max="1.2" step="0.02" value="0.0" />
+        </div>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="optBatch">Global Batch Size (Tokens / Step)</label>
+            <span class="control-val" id="optBatchVal">4.0 M</span>
+          </div>
+          <input id="optBatch" type="range" min="5.5" max="8.0" step="0.05" value="6.602" />
+        </div>
+        <div class="two-col">
+          <div class="control-group" style="margin-bottom:0">
+            <div class="control-head">
+              <label for="muonGain">Muon Efficiency Gain</label>
+              <span class="control-val" id="muonGainVal">1.8×</span>
+            </div>
+            <input id="muonGain" type="range" min="1.2" max="2.2" step="0.05" value="1.8" />
+          </div>
+          <div class="control-group" style="margin-bottom:0">
+            <div class="control-head">
+              <label for="optCostHr">H100 Cost ($/hr)</label>
+              <span class="control-val" id="optCostHrVal">$2.50</span>
+            </div>
+            <input id="optCostHr" type="range" min="1.0" max="5.0" step="0.25" value="2.5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap" style="margin:0;">
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>AdamW</th><th>SOAP (1.5×)</th><th>Muon</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Static VRAM</td><td class="mono" id="cAdamVram">—</td><td class="mono" id="cSoapVram">—</td><td class="mono" style="color:var(--accent-2)" id="cMuonVram">—</td></tr>
+              <tr><td>Tokens for Equal Loss</td><td class="mono" id="cAdamTok">—</td><td class="mono" id="cSoapTok">—</td><td class="mono" style="color:var(--accent-2)" id="cMuonTok">—</td></tr>
+              <tr><td>NS5 Overhead (% FLOPs)</td><td class="mono">0.00%</td><td class="mono">~2–5%</td><td class="mono" id="cMuonNs">—</td></tr>
+              <tr><td>Est. Cloud Cost (H100 BF16)</td><td class="mono" id="cAdamCost">—</td><td class="mono" id="cSoapCost">—</td><td class="mono" style="color:var(--accent-2); font-weight:700" id="cMuonCost">—</td></tr>
+              <tr><td><strong>Dollars Saved vs. AdamW</strong></td><td class="mono">—</td><td class="mono" id="cSoapSave">—</td><td class="mono" style="color:var(--accent-2); font-weight:700" id="cMuonSave">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout" style="margin:1rem 0 0;">
+          <strong>Why NS5 overhead shrinks at larger batch sizes:</strong> Newton-Schulz runs <em>once per optimizer step</em>, while forward/backward scales with batch size <code>B_tok</code>. Ratio ≈ <code>4·d / B_tok</code> = <strong id="cNsFormula">—</strong>.
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="num">02</span> The 2025–2026 Optimizer &amp; Precision Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Paper</th><th>State Memory</th><th>Key Breakthrough</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>AdamW</strong></td><td class="mono"><a href="https://arxiv.org/abs/1711.05101">1711.05101</a></td><td class="mono">16 B/p</td><td>Decoupled weight decay; 10-year baseline.</td></tr>
+          <tr><td><strong>μP (Tensor Programs V)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2203.03466">2203.03466</a></td><td class="mono">—</td><td>Zero-shot LR &amp; init transfer from 40M proxy → 10B+ target.</td></tr>
+          <tr><td><strong>SOAP</strong></td><td class="mono"><a href="https://arxiv.org/abs/2409.11321">2409.11321</a></td><td class="mono">16–18 B/p</td><td>Runs Adam inside Shampoo's eigenbasis; 2026 NVIDIA fix adds per-step QR.</td></tr>
+          <tr><td><strong>Muon (Moonlight)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2502.16982">2502.16982</a></td><td class="mono">~12 B/p</td><td>5-step Newton-Schulz + RMS matching (<code>0.2√max(m,n)</code>) → ~2× efficiency.</td></tr>
+          <tr><td><strong>MuonClip (Kimi K2)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2507.20534">2507.20534</a></td><td class="mono">~12 B/p</td><td>QK-Clip tames attention logit spikes across 1T MoE / 15.5T tokens.</td></tr>
+          <tr><td><strong>DMuon / DMuon-2</strong></td><td class="mono"><a href="https://arxiv.org/abs/2606.27153">2606.27153</a></td><td class="mono">~12 B/p</td><td>Topology-aware distributed Muon with near-AdamW wall-clock step time.</td></tr>
+          <tr><td><strong>MeqMuon / MuonGS</strong></td><td class="mono"><a href="https://arxiv.org/abs/2609.35701">2609.35701</a></td><td class="mono">~12 B/p</td><td>Row/col matrix equilibration &amp; Gram-Schmidt weight-norm control for long runs.</td></tr>
+          <tr><td><strong>Scaling FP8 to 2T Tokens</strong></td><td class="mono"><a href="https://arxiv.org/abs/2409.12517">2409.12517</a></td><td class="mono">~8–10 B/p</td><td>Fixes late-stage SwiGLU outliers via Smooth-SwiGLU + FP8 Adam (+34% speed).</td></tr>
+          <tr><td><strong>FP4 All the Way</strong></td><td class="mono"><a href="https://arxiv.org/abs/2505.19115">2505.19115</a></td><td class="mono">~6–8 B/p</td><td>Fully quantized NVFP4/MXFP4 weights, activations, and gradients at 7B+ scale.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2><span class="num">03</span> WSD vs. Cosine: Never Guess Your Token Budget Again</h2>
+    <p>
+      Traditional cosine schedules force you to guess the final token count <code>D</code> before step 1—stop early and your model is under-decayed; extend longer and the learning rate is already dead.
+      <strong>Warmup-Stable-Decay (WSD)</strong> (<a href="https://arxiv.org/abs/2404.06395">2404.06395</a>, <a href="https://arxiv.org/abs/2405.18392">2405.18392</a>) holds LR flat across 85–90% of training, then applies a fast <code>1 - √t</code> or linear decay over the final 10–15% while switching to your cleanest math, code, and synthetic annealing data. Both <code>Muon</code> and <code>WSD</code> are built directly into <code>src/muon.py</code> and <code>src/schedule.py</code>.
+    </p>
+
+    <div class="series-next">
+      <a href="index.html">← Part 1: Pretraining by the Numbers</a>
+      <a href="tokenizers.html">Part 3: Tokenizers by the Numbers →</a>
+    </div>
+
+    <footer>
+      <div>Open-Pretrain · 159-Paper Offline Archive</div>
+      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const savedTheme = localStorage.getItem("op-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    $("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("op-theme", next);
+    });
+
+    function fmtMoney(x) {
+      if (x >= 1e6) return "$" + (x / 1e6).toFixed(2) + "M";
+      if (x >= 1e3) return "$" + Math.round(x).toLocaleString();
+      return "$" + x.toFixed(2);
+    }
+    function fmtTok(t) {
+      return t >= 1 ? t.toFixed(2) + " T" : (t * 1000).toFixed(1) + " B";
+    }
+
+    function update() {
+      const nB = Math.pow(10, parseFloat($("optParams").value));
+      const tokT = Math.pow(10, parseFloat($("optTokens").value));
+      const batchTok = Math.pow(10, parseFloat($("optBatch").value));
+      const gain = parseFloat($("muonGain").value);
+      const usdHr = parseFloat($("optCostHr").value);
+
+      $("optParamsVal").textContent = nB >= 1 ? nB.toFixed(nB >= 10 ? 0 : 1) + " B" : Math.round(nB * 1000) + " M";
+      $("optTokensVal").textContent = fmtTok(tokT);
+      $("optBatchVal").textContent = (batchTok / 1e6).toFixed(1) + " M";
+      $("muonGainVal").textContent = gain.toFixed(2) + "×";
+      $("optCostHrVal").textContent = "$" + usdHr.toFixed(2);
+
+      // Approximate hidden dim d ~ 1800 * (N_B)^0.38
+      const dModel = Math.round(1800 * Math.pow(nB, 0.38));
+      const nsPct = (4 * dModel / batchTok) * 100;
+
+      const adamVram = (nB * 1e9 * 16) / (1024 ** 3);
+      const soapVram = (nB * 1e9 * 17) / (1024 ** 3);
+      const muonVram = (nB * 1e9 * 12) / (1024 ** 3);
+
+      const sustained = 989e12 * 0.45 * 3600; // H100 BF16 @ 45% MFU
+      const adamFlops = 6 * nB * 1e9 * tokT * 1e12;
+      const adamCost = (adamFlops / sustained) * usdHr;
+
+      const soapTok = tokT / 1.5;
+      const soapCost = (adamCost / 1.5) * 1.035;
+
+      const muonTok = tokT / gain;
+      const muonCost = (adamCost / gain) * (1 + nsPct / 100);
+
+      $("cAdamVram").textContent = adamVram.toFixed(1) + " GB";
+      $("cSoapVram").textContent = soapVram.toFixed(1) + " GB";
+      $("cMuonVram").textContent = muonVram.toFixed(1) + " GB";
+      $("cAdamTok").textContent = fmtTok(tokT);
+      $("cSoapTok").textContent = fmtTok(soapTok);
+      $("cMuonTok").textContent = fmtTok(muonTok);
+      $("cMuonNs").textContent = nsPct.toFixed(2) + "%";
+      $("cAdamCost").textContent = fmtMoney(adamCost);
+      $("cSoapCost").textContent = fmtMoney(soapCost);
+      $("cMuonCost").textContent = fmtMoney(muonCost);
+      $("cSoapSave").textContent = fmtMoney(Math.max(0, adamCost - soapCost));
+      $("cMuonSave").textContent = fmtMoney(Math.max(0, adamCost - muonCost));
+      $("cNsFormula").textContent = `4 × ${dModel.toLocaleString()} / ${(batchTok/1e6).toFixed(1)}M = ${nsPct.toFixed(2)}%`;
+    }
+
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>

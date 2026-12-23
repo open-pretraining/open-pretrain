@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tokenizers by the Numbers — Open-Pretrain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">open-<span>pretrain</span></a>
+      <div class="nav-links">
+        <a href="index.html">01 Pretraining</a>
+        <a href="optimizers.html">02 Optimizers</a>
+        <a class="active" href="tokenizers.html">03 Tokenizers</a>
+        <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
+        <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">By the Numbers · Part 3 of 5 · Verified Against 7 Tokenization &amp; Byte-Level Papers</div>
+        <h1>Tokenizers by the Numbers: BPE vs. SuperBPE vs. Raw Bytes</h1>
+        <p class="subtitle">
+          How vocabulary size trades off embedding parameter tax against sequence compression—and why
+          SuperBPE, Byte Latent Transformers, and H-Net are rewriting the input layer.
+        </p>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">SuperBPE Token Savings</div>
+        <div class="kpi-val green">-33%</div>
+        <div class="kpi-sub">2503.13423 (200k vocab): +8.2% MMLU &amp; -27% inference FLOPs</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Modern BPE Ratio</div>
+        <div class="kpi-val accent">~4.2 B/tok</div>
+        <div class="kpi-sub">128k–262k vocab on English prose (~0.75 words/token)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">BLT Patch Allocation</div>
+        <div class="kpi-val warn">4.5–8 B/patch</div>
+        <div class="kpi-sub">2412.09871: Entropy-guided patches up to 8B / 4T bytes</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">H-Net Scaling Edge</div>
+        <div class="kpi-val">2× size eq.</div>
+        <div class="kpi-sub">2507.07955: Multi-stage byte H-Net matches 2× larger BPE model</div>
+      </div>
+    </div>
+
+    <h2><span class="num">01</span> Interactive Vocabulary Tax &amp; Compression Calculator</h2>
+    <p class="section-desc">
+      See how vocabulary size eats into small models—and how better compression slashes total training tokens &amp; serving cost for a fixed raw-text corpus.
+    </p>
+
+    <div class="calc-layout">
+      <div class="card">
+        <div class="control-group">
+          <div class="control-head">
+            <label for="tokV">Vocabulary Size (V)</label>
+            <span class="control-val" id="tokVVal">128,000</span>
+          </div>
+          <input id="tokV" type="range" min="32000" max="262144" step="2048" value="128000" />
+        </div>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="tokD">Hidden Dimension (d<sub>model</sub>)</label>
+            <span class="control-val" id="tokDVal">4,096</span>
+          </div>
+          <input id="tokD" type="range" min="512" max="8192" step="256" value="4096" />
+        </div>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="tokL">Transformer Layers (L)</label>
+            <span class="control-val" id="tokLVal">32</span>
+          </div>
+          <input id="tokL" type="range" min="8" max="80" step="4" value="32" />
+        </div>
+        <div class="two-col">
+          <div class="control-group" style="margin-bottom:0">
+            <div class="control-head"><label for="tokScheme">Tokenization Scheme</label></div>
+            <select id="tokScheme">
+              <option value="3.8">Classic 50k BPE (~3.8 B/tok)</option>
+              <option value="4.2" selected>Modern 128k BPE (~4.2 B/tok)</option>
+              <option value="5.7">SuperBPE 200k (~5.7 B/tok, -33%)</option>
+              <option value="6.0">BLT Entropy Patches (~6.0 B/patch)</option>
+            </select>
+          </div>
+          <div class="control-group" style="margin-bottom:0">
+            <div class="control-head"><label for="tokTied">Embeddings</label></div>
+            <select id="tokTied">
+              <option value="1">Tied (V × d)</option>
+              <option value="2" selected>Untied (2 × V × d)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr; margin-bottom:1rem;">
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Embedding Params</div>
+            <div class="kpi-val accent" id="tEmbParams" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub" id="tEmbPct">—</div>
+          </div>
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Total Model Params</div>
+            <div class="kpi-val" id="tTotalParams" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub">Using GQA (g=4) + SwiGLU</div>
+          </div>
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Tokens per 10 TB Raw Text</div>
+            <div class="kpi-val green" id="tCorpusTok" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub" id="tCorpusSave">—</div>
+          </div>
+          <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+            <div class="kpi-label">Disk Size (uint16/uint32)</div>
+            <div class="kpi-val warn" id="tDiskSize" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub" id="tDiskNote">—</div>
+          </div>
+        </div>
+        <div class="callout" style="margin:0;">
+          <strong>Rule of thumb:</strong> Once <code>V &gt; 65,535</code>, token IDs overflow <code>uint16</code> and require <code>uint32</code> (4 bytes/token on disk instead of 2) unless you bit-pack or compress shards.
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="num">02</span> Frontier Tokenization Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Approach</th><th>Paper</th><th>Mechanism</th><th>Verified Gain / Trade-off</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Standard BPE</strong></td><td class="mono"><a href="https://arxiv.org/abs/1508.07909">1508.07909</a></td><td>Whitespace regex + iterative byte-pair merges</td><td>Fast, simple, universal; weak on spelling, math digits, and multi-word idioms.</td></tr>
+          <tr><td><strong>Vocab Scaling Laws</strong></td><td class="mono"><a href="https://arxiv.org/abs/2407.13623">2407.13623</a></td><td>IsoFLOP scaling across 33M–3B &amp; 500B chars</td><td>Proves optimal <code>V</code> grows with compute; 32k vocabs were heavily under-sized.</td></tr>
+          <tr><td><strong>SuperBPE</strong></td><td class="mono"><a href="https://arxiv.org/abs/2503.13423">2503.13423</a></td><td>Curriculum lifting whitespace split mid-training</td><td><strong>-33% tokens</strong>, <strong>+4.0% avg (+8.2% MMLU)</strong> at 8B, <strong>-27% inference FLOPs</strong>.</td></tr>
+          <tr><td><strong>Byte Latent Transformer</strong></td><td class="mono"><a href="https://arxiv.org/abs/2412.09871">2412.09871</a></td><td>Next-byte entropy dynamic patching (no vocab)</td><td>Matches 8B BPE on 4T bytes; dynamic compute allocation + strong noise robustness.</td></tr>
+          <tr><td><strong>Fast BLT</strong></td><td class="mono"><a href="https://arxiv.org/abs/2605.08044">2605.08044</a></td><td>Block-wise diffusion &amp; self-speculation for BLT</td><td>Solves slow byte-by-byte autoregressive decoding bottleneck.</td></tr>
+          <tr><td><strong>H-Net</strong></td><td class="mono"><a href="https://arxiv.org/abs/2507.07955">2507.07955</a></td><td>End-to-end differentiable hierarchical chunking</td><td>Single stage beats BPE; multi-stage matches BPE Transformer <strong>2× its size</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="series-next">
+      <a href="optimizers.html">← Part 2: Optimizers by the Numbers</a>
+      <a href="attention-and-kernels.html">Part 4: Attention &amp; Kernels by the Numbers →</a>
+    </div>
+
+    <footer>
+      <div>Open-Pretrain · 159-Paper Offline Archive</div>
+      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const savedTheme = localStorage.getItem("op-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    $("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("op-theme", next);
+    });
+
+    function fmtP(n) {
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + " B";
+      return (n / 1e6).toFixed(1) + " M";
+    }
+
+    function update() {
+      const V = parseInt($("tokV").value, 10);
+      const d = parseInt($("tokD").value, 10);
+      const L = parseInt($("tokL").value, 10);
+      const bpt = parseFloat($("tokScheme").value);
+      const tieMult = parseInt($("tokTied").value, 10);
+
+      $("tokVVal").textContent = V.toLocaleString();
+      $("tokDVal").textContent = d.toLocaleString();
+      $("tokLVal").textContent = L;
+
+      const emb = tieMult * V * d;
+      const body = L * 10.5 * d * d; // GQA g=4 (2.5 d^2) + SwiGLU (8 d^2)
+      const total = emb + body;
+
+      const rawBytes = 10e12; // 10 TB raw UTF-8 text
+      const tokensT = (rawBytes / bpt) / 1e12;
+      const baseTokensT = (rawBytes / 3.8) / 1e12;
+      const pctSaved = (1 - tokensT / baseTokensT) * 100;
+
+      const idBytes = V > 65535 ? 4 : 2;
+      const diskTb = (tokensT * 1e12 * idBytes) / 1e12;
+
+      $("tEmbParams").textContent = fmtP(emb);
+      $("tEmbPct").textContent = `${(100 * emb / total).toFixed(1)}% of total model weights`;
+      $("tTotalParams").textContent = fmtP(total);
+      $("tCorpusTok").textContent = tokensT.toFixed(2) + " T";
+      $("tCorpusSave").textContent = pctSaved > 0.5 ? `${pctSaved.toFixed(0)}% fewer tokens vs. 50k BPE` : "Baseline 50k BPE compression";
+      $("tDiskSize").textContent = diskTb.toFixed(1) + " TB";
+      $("tDiskNote").textContent = idBytes === 4 ? "uint32 (4 B/tok since V > 65,535)" : "uint16 (2 B/tok since V ≤ 65,535)";
+    }
+
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>

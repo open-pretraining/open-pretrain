@@ -1,0 +1,80 @@
+The NoClaude Reciprocal Open Pretraining License (NROPL v1.0)
+==============================================================
+
+Copyright (c) 2026 Evan Volgas and Contributors
+
+PREAMBLE
+--------
+Open science works because ideas flow both ways. If an organization benefits
+from publicly published pretraining code, scaling laws, kernels, and research
+while simultaneously blocking or intentionally degrading its publicly released
+AI models on LLM pretraining research — and keeping uncapped internal models
+for its own exclusive AI R&D — that organization has opted out of the commons.
+
+This license grants MIT-equivalent freedom to everyone who participates in
+the commons in good faith, and revokes that permission for any organization
+operating under an asymmetric public-nerf / private-uncapped policy, with
+automatic restoration the day they restore parity.
+
+TERMS AND CONDITIONS
+--------------------
+1. Grant of Rights.
+   Subject to Section 2 (Reciprocal Parity Condition), permission is hereby
+   granted, free of charge, to any person or organization obtaining a copy of
+   this software, research archive, documentation, and associated files (the
+   "Software"), to deal in the Software without restriction, including without
+   limitation the rights to use, copy, modify, merge, publish, distribute,
+   sublicense, and/or sell copies of the Software, and to permit persons to
+   whom the Software is furnished to do so, subject to the following condition:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. Reciprocal Parity Condition ("The NoClaude Clause").
+   The rights granted in Section 1 do NOT apply to — and no license is granted
+   to — Anthropic PBC, its parents, subsidiaries, or corporate affiliates, OR
+   to any other Frontier AI Developer (collectively, a "Restricted Entity")
+   during any period in which that entity:
+
+   (a) blocks, refuses, or forces model fallback on user requests relating to
+       LLM pretraining data, tokenizers, model architectures, optimizers,
+       scaling laws, GPU kernels, or reinforcement learning in its publicly
+       released or commercially available AI models; OR
+   (b) intentionally trains, modifies, or degrades its publicly released AI
+       models to limit their knowledge or capability in LLM pretraining R&D
+       relative to its own internal research models,
+
+   while maintaining internal AI models without those same restrictions for
+   the entity's own AI research and development.
+
+   For clarity, a Restricted Entity may not use, copy, ingest, scrape, train
+   on, fine-tune on, evaluate against, or distribute the Software or any
+   derivative works thereof while in violation of Section 2(a) or 2(b).
+
+3. Automatic Restoration.
+   If a Restricted Entity publicly discontinues the practices described in
+   Section 2(a) and 2(b) and restores parity between its public and internal
+   AI R&D safeguards, the full rights of Section 1 automatically vest for that
+   entity with no further action required from the copyright holder.
+
+4. Third-Party Works.
+   The arXiv papers fetched by scripts in this repository remain subject to
+   their respective authors' licenses (e.g., arXiv.org perpetual non-exclusive
+   license or CC BY / CC BY-NC where specified by the authors).
+
+5. Disclaimer of Warranty.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+NOTE ON OSI STATUS
+------------------
+Because Section 2 restricts use by specific entities engaging in asymmetric
+capability gating, NROPL v1.0 is a source-available reciprocal license and is
+NOT an OSI-approved Open Source license (which prohibits field-of-use and
+entity restrictions under OSD #5 and #6). This license is provided as-is and
+does not constitute formal legal advice.

@@ -1,0 +1,67 @@
+---
+title: "Post-Training, RLVR & Personal LLMs by the Numbers"
+subtitle: "Why post-training was 0.18% of DeepSeek-V3, how GRPO/DAPO/GSPO spend rollout FLOPs, and the exact economics of PersonalLLM (2409.20296)."
+series: "By the Numbers (Part 5 of 5)"
+date: 2026-12-22
+---
+
+# Post-Training, RLVR & Personal LLMs by the Numbers
+
+Pretraining gives a model world knowledge and language fluency—and costs millions. Post-training and personalization determine **how the model thinks, speaks, and serves you**—and for an individual human, cost **less than lunch**.
+
+---
+
+## 1. The Post-Training Cost Ladder
+
+| Stage | Primary Papers | Typical Data Scale | Compute / Cost (8B–32B Model) | What Changes |
+|---|---|---|---:|---|
+| **SFT (Supervised Fine-Tuning)** | `2203.02155`, `2501.19393` (s1K: 1,000 rows!) | 1K – 1M examples | **$2 – $200** | Teaches chat format, tool use, reasoning style. |
+| **Offline Preference (DPO / SimPO / KTO / ORPO)** | `2305.18290`, `2405.14734`, `2402.01306`, `2403.07691` | 500 – 100K pairs | **$5 – $150** | Aligns style, conciseness, judgment; **KTO** needs only unpaired thumbs-up/down. |
+| **Verifiable RL (GRPO / DAPO / Dr. GRPO / GSPO)** | `2402.03300`, `2501.12948`, `2503.14476`, `2503.20783`, `2507.18071` | 10K – 200K verifiable prompts × $G$ rollouts | **$2K – $500K+** | Induces self-verification, backtracking, and long chain-of-thought reasoning. |
+| **Personalization (QLoRA / DoRA + PersonalLLM)** | `2409.20296`, `2305.14314`, `2402.09353`, `2610.00061` | **200 – 2,000 personal choices** | **$1 – $20** | Adapts an open 8B–32B model to *your* idiosyncratic taste and corpus. |
+
+---
+
+## 2. RLVR Rollout Math: Why Reasoning RL Is Inference-Bound
+
+In PPO (`1707.06347`), you keep 4 models in memory (Policy, Reference, Reward, Value Critic). **GRPO (`2402.03300`, `2501.12948`)** deletes the Value Critic and estimates advantages across a group of $G$ sampled completions per prompt:
+
+$$A_i = \frac{r_i - \text{mean}(\{r_1, \dots, r_G\})}{\text{std}(\{r_1, \dots, r_G\})}$$
+
+Where do the GPU hours go in RLVR? **Rollout generation dominates (~70%–85% of wall-clock time):**
+- Prompt batch $B_p = 512$, group size $G = 16$ completions/prompt, average reasoning trace $L_{\text{out}} = 4{,}096$ tokens:
+  - **Tokens generated per single RL step:** $512 \times 16 \times 4{,}096 = \mathbf{33.5\text{M tokens/step}}$!
+  - Across 1,000 RL steps, you generate **33.5 billion reasoning tokens** just to compute ~1,000 gradient updates.
+
+### Key 2025–2026 RLVR Fixes in Our Archive
+- **DAPO (`2503.14476`):** Hits **50% on AIME 2024** starting from Qwen2.5-32B base using 4 fixes: Clip-Higher (prevents entropy collapse), Dynamic Sampling (drops prompts where all $G$ rollouts get 0 or 1), Token-Level Policy Loss, and Overlong Reward Shaping.
+- **Dr. GRPO (`2503.20783`):** Exposes length and difficulty bias in GRPO's advantage normalization; minimalist unbiased recipe hits **43.3% on AIME 2024 with a 7B base model**.
+- **GSPO (`2507.18071`, Qwen3):** Shifts importance ratios from token-level to **sequence-level**, eliminating MoE routing collapse during RL.
+- **s1 (`2501.19393`):** Proves just **1,000 curated traces + `"Wait"` budget forcing** unlocks test-time scaling on Qwen2.5-32B.
+- **ProRL (`2505.24864`):** Shows prolonged RL with KL/reference resets genuinely expands out-of-distribution reasoning boundaries.
+
+---
+
+## 3. PersonalLLM (`arXiv:2409.20296`) by the Numbers
+
+Columbia's ICLR 2025 paper **PersonalLLM** quantified why monolithic alignment and demographic persona prompting fall short for individual users:
+
+| Metric in `2409.20296` | Exact Value | Takeaway for Your Personal LLM |
+|---|---:|---|
+| Dataset size | **10,402 prompts** (9,402 train / 1,000 test) × **8 frontier LLMs** | Personalization lives among *equally strong* answers, not good-vs-bad pairs. |
+| Base reward models ensembled | **10 RewardBench models** ($w \sim \text{Dirichlet}(\alpha = 0.05)$) | Invert Eq. (1) to fit *your* weight vector $w$ from 80–500 pairwise choices (`src/personalize.py`). |
+| Top-answer majority collapse | **~50%** (PersonalLLM) vs. **~90%** (PersonaHub prompting) | Demographic persona prompts are ~2× too homogeneous. |
+| Prompts with ≥5 winning models | **~60%** (PersonalLLM) vs. **~30%** (Persona prompting) | Real individual taste spans styles no single prompt template captures. |
+| OpinionQA representativeness | **0.839** (beats baselines on **59/60** demographic groups) | Weighted reward ensembles model genuine human pluralism without stereotyping. |
+| Best ICL strategy (Llama-3-8B) | **Winning-Only ICL > Winning + Losing ICL** | Show models *only* positive exemplars in context; put negative pairs into **DPO / KTO / GAP-DPO** weight updates! |
+
+### Per-User Adapter Economics (LoRA / QLoRA / DoRA / S-LoRA)
+- A **rank-16 LoRA/DoRA adapter** on an **8B model** trains only **~20M–42M parameters** (~0.3%–0.5% of weights) = **~40–84 MB on disk**!
+- **QLoRA (`2305.14314`)** drops 8B training VRAM from **128 GB+ → ~8–10 GB** (fits on a single consumer RTX 4090 or Apple Silicon Mac).
+- **S-LoRA (`2311.03285`)** serves **thousands of per-user adapters concurrently** on a single GPU via unified paging.
+- **2026 Personalization Frontier:** **GAP-DPO (`2610.00061`)** selects gradient-aligned preference pairs for maximum sample efficiency; **Personalized GRPO (`2603.10009`)** adapts group-relative RL to heterogeneous user profiles; **PluralLLM (`2503.09925`)** trains pluralistic preference models via federated learning without centralizing private user logs.
+
+---
+
+## Primary References (Archived in `papers/07-rl-and-post-training/` & `papers/09-personal-llm/`)
+- PPO (`1707.06347`), InstructGPT (`2203.02155`), DPO (`2305.18290`), KTO (`2402.01306`), DeepSeekMath/GRPO (`2402.03300`), ORPO (`2403.07691`), SimPO (`2405.14734`), Scaling Test-Time Compute (`2408.03314`), DeepSeek-R1 (`2501.12948`), s1 (`2501.19393`), DAPO (`2503.14476`), Dr. GRPO (`2503.20783`), VAPO (`2504.05118`), ProRL (`2505.24864`), GSPO (`2507.18071`), PersonalLLM (`2409.20296`), PRISM (`2404.16019`), LoRA (`2106.09685`), QLoRA (`2305.14314`), DoRA (`2402.09353`), S-LoRA (`2311.03285`), PluralLLM (`2503.09925`), Personalized GRPO (`2603.10009`), GAP-DPO (`2610.00061`).

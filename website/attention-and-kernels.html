@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attention &amp; Kernels by the Numbers — Open-Pretrain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">open-<span>pretrain</span></a>
+      <div class="nav-links">
+        <a href="index.html">01 Pretraining</a>
+        <a href="optimizers.html">02 Optimizers</a>
+        <a href="tokenizers.html">03 Tokenizers</a>
+        <a class="active" href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
+        <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">By the Numbers · Part 4 of 5 · Verified Against 20+ Attention &amp; Kernel Papers</div>
+        <h1>Attention &amp; Kernels by the Numbers: GQA, MLA, NSA &amp; FlashAttention 1–4</h1>
+        <p class="subtitle">
+          How architectural KV-cache compression (GQA, DeepSeek MLA, 5:1 sliding window) and IO-aware GPU
+          kernels (FlashAttention-4 @ 1,613 TFLOPs/s on B200, Liger Kernel) broke the memory wall.
+        </p>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">FlashAttention-4 (B200)</div>
+        <div class="kpi-val accent">1,613 TF/s</div>
+        <div class="kpi-sub">2603.05451: 71% Blackwell BF16 utilization (2.7× over Triton)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">FlashAttention-3 (H100)</div>
+        <div class="kpi-val green">740 / 1,200 TF</div>
+        <div class="kpi-sub">2407.08608: 75% BF16 util · 1.2 PFLOPs/s in FP8</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">DeepSeek MLA KV Savings</div>
+        <div class="kpi-val warn">-93.3%</div>
+        <div class="kpi-sub">2405.04434: 5.76× max serving throughput, -42.5% training cost</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Liger Triton Kernels</div>
+        <div class="kpi-val">-60% VRAM</div>
+        <div class="kpi-sub">2410.10989: Fused cross-entropy/RMSNorm/SwiGLU (+20% speed)</div>
+      </div>
+    </div>
+
+    <h2><span class="num">01</span> Interactive KV-Cache &amp; Long-Context Memory Calculator</h2>
+    <p class="section-desc">
+      See why classic MHA blows up at 128K context—and how GQA, FP8 KV cache, and DeepSeek MLA rescue serving memory.
+    </p>
+
+    <div class="calc-layout">
+      <div class="card">
+        <div class="control-group">
+          <div class="control-head">
+            <label for="kvSeq">Context Length (S tokens)</label>
+            <span class="control-val" id="kvSeqVal">128 K</span>
+          </div>
+          <input id="kvSeq" type="range" min="10" max="20" step="1" value="17" />
+        </div>
+        <div class="control-group">
+          <div class="control-head">
+            <label for="kvBatch">Concurrent Users (Batch Size B)</label>
+            <span class="control-val" id="kvBatchVal">1</span>
+          </div>
+          <input id="kvBatch" type="range" min="1" max="64" step="1" value="1" />
+        </div>
+        <div class="two-col">
+          <div class="control-group">
+            <div class="control-head">
+              <label for="kvLayers">Layers (L)</label>
+              <span class="control-val" id="kvLayersVal">80</span>
+            </div>
+            <input id="kvLayers" type="range" min="24" max="96" step="4" value="80" />
+          </div>
+          <div class="control-group">
+            <div class="control-head"><label for="kvPrec">KV Precision</label></div>
+            <select id="kvPrec">
+              <option value="2" selected>BF16 / FP16 (2 bytes)</option>
+              <option value="1">FP8 / INT8 (1 byte)</option>
+              <option value="0.5">INT4 KV Quant (0.5 bytes)</option>
+            </select>
+          </div>
+        </div>
+        <div class="callout" style="margin:0;">
+          Formula: <code>KV = 2 · L · n_kv · d_head · S · B · bytes</code> (for MLA: <code>L · 576 · S · B · bytes</code>; for 5:1 hybrid: 5/6 layers capped at 1,024 tokens).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap" style="margin:0;">
+          <table>
+            <thead>
+              <tr><th>Attention Type</th><th>KV Memory</th><th>H100s Needed (KV only)</th><th>vs. MHA</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MHA</strong> (64 KV heads × 128)</td><td class="mono" id="kvMha">—</td><td class="mono" id="kvMhaG">—</td><td class="mono">1.0×</td></tr>
+              <tr><td><strong>GQA-8</strong> (Llama 3: 8 KV heads)</td><td class="mono" id="kvGqa">—</td><td class="mono" id="kvGqaG">—</td><td class="mono" style="color:var(--accent)">8.0×</td></tr>
+              <tr><td><strong>5:1 Local/Global</strong> (Gemma 3 style)</td><td class="mono" id="kvHyb">—</td><td class="mono" id="kvHybG">—</td><td class="mono" style="color:var(--accent-2)" id="kvHybX">—</td></tr>
+              <tr><td><strong>DeepSeek MLA</strong> (576-dim latent)</td><td class="mono" style="color:var(--accent-2); font-weight:700" id="kvMla">—</td><td class="mono" id="kvMlaG">—</td><td class="mono" style="color:var(--accent-2); font-weight:700" id="kvMlaX">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h2><span class="num">02</span> FlashAttention 1 → 4 Progression &amp; Sparse Frontiers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>System / Paper</th><th>Target</th><th>Verified Throughput / Gain</th><th>Why It Matters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>FlashAttention-1</strong> <a href="https://arxiv.org/abs/2205.14135"><code>2205.14135</code></a></td><td>A100</td><td class="mono">~130 TF/s · O(S) VRAM</td><td>Tiled SRAM online softmax eliminating O(S²) HBM materialization.</td></tr>
+          <tr><td><strong>FlashAttention-2</strong> <a href="https://arxiv.org/abs/2307.08691"><code>2307.08691</code></a></td><td>A100</td><td class="mono">~220 TF/s (~2× FA1)</td><td>Parallelizes across sequence length; cuts non-matmul overhead.</td></tr>
+          <tr><td><strong>FlashAttention-3</strong> <a href="https://arxiv.org/abs/2407.08608"><code>2407.08608</code></a></td><td>H100</td><td class="mono">740 TF (BF16) · 1.2 PF (FP8)</td><td>Hopper TMA asynchrony + warp specialization + 2.6× lower FP8 error.</td></tr>
+          <tr><td><strong>FlashAttention-4</strong> <a href="https://arxiv.org/abs/2603.05451"><code>2603.05451</code></a></td><td>B200</td><td class="mono">1,613 TF (BF16 · 71% util)</td><td>Blackwell async UMMA + TMEM pipelining (2.7× over Triton).</td></tr>
+          <tr><td><strong>Native Sparse Attention</strong> <a href="https://arxiv.org/abs/2502.11089"><code>2502.11089</code></a></td><td>64K+ ctx</td><td class="mono">Hardware-aligned sparse</td><td>Compressed + top-k block + sliding window; faster fwd, bwd &amp; decode.</td></tr>
+          <tr><td><strong>Liger Kernel</strong> <a href="https://arxiv.org/abs/2410.10989"><code>2410.10989</code></a></td><td>Triton</td><td class="mono">+20% speed · -60% VRAM</td><td>Fused Linear Cross-Entropy eliminates giant FP32 logit buffers.</td></tr>
+          <tr><td><strong>ThunderKittens</strong> <a href="https://arxiv.org/abs/2410.20399"><code>2410.20399</code></a></td><td>H100/B200</td><td class="mono">Tile CUDA DSL</td><td>Write tensor-core kernels cleanly at ~10× lower code complexity.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="series-next">
+      <a href="tokenizers.html">← Part 3: Tokenizers by the Numbers</a>
+      <a href="post-training-and-personal-llms.html">Part 5: RLVR &amp; Personal LLMs →</a>
+    </div>
+
+    <footer>
+      <div>Open-Pretrain · 159-Paper Offline Archive</div>
+      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const savedTheme = localStorage.getItem("op-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    $("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("op-theme", next);
+    });
+
+    function fmtGb(bytes) {
+      const gb = bytes / (1024 ** 3);
+      if (gb >= 1024) return (gb / 1024).toFixed(2) + " TB";
+      return gb.toFixed(2) + " GB";
+    }
+
+    function update() {
+      const S = Math.pow(2, parseInt($("kvSeq").value, 10));
+      const B = parseInt($("kvBatch").value, 10);
+      const L = parseInt($("kvLayers").value, 10);
+      const bpe = parseFloat($("kvPrec").value);
+
+      $("kvSeqVal").textContent = S >= 1048576 ? "1 M" : Math.round(S / 1024) + " K";
+      $("kvBatchVal").textContent = B;
+      $("kvLayersVal").textContent = L;
+
+      const mha = 2 * L * 64 * 128 * S * B * bpe;
+      const gqa = 2 * L * 8 * 128 * S * B * bpe;
+      const localS = Math.min(S, 1024);
+      const hyb = 2 * ((L * 5 / 6) * 8 * 128 * localS + (L * 1 / 6) * 8 * 128 * S) * B * bpe;
+      const mla = L * 576 * S * B * bpe;
+
+      const gpus = (bytes) => Math.max(1, Math.ceil((bytes / (1024 ** 3)) / 70));
+
+      $("kvMha").textContent = fmtGb(mha);
+      $("kvMhaG").textContent = gpus(mha) + "× 80GB";
+      $("kvGqa").textContent = fmtGb(gqa);
+      $("kvGqaG").textContent = gpus(gqa) + "× 80GB";
+      $("kvHyb").textContent = fmtGb(hyb);
+      $("kvHybG").textContent = gpus(hyb) + "× 80GB";
+      $("kvHybX").textContent = (mha / hyb).toFixed(1) + "×";
+      $("kvMla").textContent = fmtGb(mla);
+      $("kvMlaG").textContent = gpus(mla) + "× 80GB";
+      $("kvMlaX").textContent = (mha / mla).toFixed(1) + "×";
+    }
+
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>

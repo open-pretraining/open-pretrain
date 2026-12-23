@@ -1,0 +1,28 @@
+{
+  "name": "medium-1b-modern",
+  "notes": "1.1B dense model (20B Chinchilla = ~75 H100-hrs / ~$200; 200B overtrained = ~750 H100-hrs / ~$2k).",
+  "model": {
+    "vocab_size": 128256,
+    "n_layer": 24,
+    "n_head": 16,
+    "n_kv_head": 4,
+    "d_model": 1792,
+    "d_ff": 4864,
+    "max_seq_len": 4096,
+    "rope_theta": 500000.0,
+    "qk_norm": true,
+    "tie_embeddings": false,
+    "mtp_depth": 1,
+    "z_loss_weight": 0.0001
+  },
+  "training": {
+    "batch_size": 8,
+    "grad_accum": 32,
+    "seq_len": 2048,
+    "steps": 38200,
+    "warmup_steps": 1000,
+    "adam_lr": 0.0003,
+    "muon_lr": 0.02,
+    "weight_decay": 0.1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "nano-124m-modern",
+  "notes": "Modern 2026 124M educational model (RoPE + GQA + QK-Norm + SwiGLU + Muon + WSD). Chinchilla ~2.5B tokens (~1.2 H100-hrs, ~$3-$10).",
+  "model": {
+    "vocab_size": 50304,
+    "n_layer": 12,
+    "n_head": 12,
+    "n_kv_head": 4,
+    "d_model": 768,
+    "d_ff": 2048,
+    "max_seq_len": 2048,
+    "rope_theta": 500000.0,
+    "qk_norm": true,
+    "tie_embeddings": true,
+    "mtp_depth": 0,
+    "z_loss_weight": 0.0001
+  },
+  "training": {
+    "batch_size": 16,
+    "grad_accum": 16,
+    "seq_len": 1024,
+    "steps": 9600,
+    "warmup_steps": 300,
+    "adam_lr": 0.0006,
+    "muon_lr": 0.02,
+    "weight_decay": 0.1
+  }
+}

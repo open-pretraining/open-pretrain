@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Pretraining by the Numbers — Open-Pretrain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">open-<span>pretrain</span></a>
+      <div class="nav-links">
+        <a class="active" href="index.html">01 Pretraining</a>
+        <a href="optimizers.html">02 Optimizers</a>
+        <a href="tokenizers.html">03 Tokenizers</a>
+        <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
+        <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">By the Numbers · Part 1 of 5 · Verified Against 159 Archived arXiv Papers</div>
+        <h1>LLM Pretraining by the Numbers</h1>
+        <p class="subtitle">
+          Every FLOP, byte, token, watt, and dollar between raw text and a frontier model—grounded in
+          159 archived arXiv papers and interactive math you can sanity-check in real time.
+        </p>
+      </div>
+    </header>
+
+    <!-- Hero KPI strip -->
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Compute Equation</div>
+        <div class="kpi-val accent">C ≈ 6 · N<sub>act</sub> · D</div>
+        <div class="kpi-sub">2N forward + 4N backward FLOPs per token</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Static Training VRAM</div>
+        <div class="kpi-val">16 → 12 B/p</div>
+        <div class="kpi-sub">AdamW BF16 vs. Muon (drops 2nd moment on 2D weights)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Peak Open Token Horizon</div>
+        <div class="kpi-val green">36 Trillion</div>
+        <div class="kpi-sub">Qwen3 (2505.09388); SmolLM2 1.7B hit 6,470 tok/param</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">DeepSeek-V3 Post-Training Share</div>
+        <div class="kpi-val warn">0.18%</div>
+        <div class="kpi-sub">5K post-training vs. 2,664K pretraining H800 GPU-hrs</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Interactive Budget & Compute Multiplier Calculator -->
+    <h2><span class="num">01</span> Interactive Pretraining Budget &amp; Compute Multiplier Calculator</h2>
+    <p class="section-desc">
+      Pick a real historical preset or dial in your own architecture, token horizon, hardware, and compounding algorithmic multipliers.
+    </p>
+
+    <div class="preset-row" id="presetRow">
+      <button class="preset-btn active" data-preset="nano">Nano 124M ($3–$10)</button>
+      <button class="preset-btn" data-preset="chinchilla1b">Chinchilla 1B</button>
+      <button class="preset-btn" data-preset="smollm2">SmolLM2 1.7B (11T)</button>
+      <button class="preset-btn" data-preset="llama3_8b">Llama 3 8B (15.6T)</button>
+      <button class="preset-btn" data-preset="deepseek_v3">DeepSeek-V3 (671B/37B MoE)</button>
+      <button class="preset-btn" data-preset="kimi_k2">Kimi K2 (1T/32B MoE)</button>
+      <button class="preset-btn" data-preset="llama3_405b">Llama 3 405B</button>
+    </div>
+
+    <div class="calc-layout">
+      <!-- Controls -->
+      <div class="card">
+        <div class="control-group">
+          <div class="control-head">
+            <label for="activeParams">Active Parameters (N<sub>active</sub>)</label>
+            <span class="control-val" id="activeParamsVal">0.124 B</span>
+          </div>
+          <input id="activeParams" type="range" min="-1.0" max="2.65" step="0.01" value="-0.906" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="totalParams">Total Parameters (N<sub>total</sub> — raise for MoE)</label>
+            <span class="control-val" id="totalParamsVal">0.124 B</span>
+          </div>
+          <input id="totalParams" type="range" min="-1.0" max="3.0" step="0.01" value="-0.906" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="tokensT">Training Tokens (D)</label>
+            <span class="control-val" id="tokensTVal">2.5 B</span>
+          </div>
+          <input id="tokensT" type="range" min="-3.0" max="1.6" step="0.01" value="-2.602" />
+        </div>
+
+        <div class="two-col">
+          <div class="control-group">
+            <div class="control-head"><label for="gpuSelect">Hardware &amp; Precision</label></div>
+            <select id="gpuSelect">
+              <option value="989,80,2.50">H100 SXM (BF16 · 989 TF · $2.50/hr)</option>
+              <option value="1979,80,2.50">H100 SXM (FP8 · 1,979 TF · $2.50/hr)</option>
+              <option value="1979,141,3.20">H200 SXM (FP8 · 1,979 TF · $3.20/hr)</option>
+              <option value="2250,192,4.50">B200 SXM (BF16 · 2,250 TF · $4.50/hr)</option>
+              <option value="4500,192,4.50">B200 SXM (FP8 · 4,500 TF · $4.50/hr)</option>
+              <option value="9000,192,4.50">B200 SXM (FP4 · 9,000 TF · $4.50/hr)</option>
+              <option value="330,24,0.45">RTX 4090 (BF16 · 330 TF · $0.45/hr)</option>
+              <option value="25,128,0.05">Apple M4 Max (Local · ~25 TF)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <div class="control-head"><label for="optSelect">Optimizer</label></div>
+            <select id="optSelect">
+              <option value="adamw">AdamW (16 B/param)</option>
+              <option value="muon" selected>Muon + AdamW (~12 B/param)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="control-group">
+            <div class="control-head">
+              <label for="mfuSlider">Cluster MFU</label>
+              <span class="control-val" id="mfuVal">45%</span>
+            </div>
+            <input id="mfuSlider" type="range" min="15" max="75" step="1" value="45" />
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label for="numGpus">GPUs in Cluster</label>
+              <span class="control-val" id="numGpusVal">8</span>
+            </div>
+            <input id="numGpus" type="number" min="1" max="100000" value="8" />
+          </div>
+        </div>
+
+        <div class="control-group" style="margin-bottom:0">
+          <div class="control-head">
+            <span>Compounding Algorithmic Compute Multipliers (CMs)</span>
+            <span class="control-val" id="cmTotal" style="color:var(--accent-2)">1.0×</span>
+          </div>
+          <div class="toggle-grid">
+            <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="2.5" checked /> Data Filtering <span class="tag">2.5×</span></label>
+            <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="1.8" checked /> Muon Optimizer <span class="tag">1.8×</span></label>
+            <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="1.33" /> SuperBPE <span class="tag">1.33×</span></label>
+            <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="3.0" /> Fine-Grained MoE <span class="tag">3.0×</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Results -->
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="kpi-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:1rem;">
+            <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+              <div class="kpi-label">Total Compute</div>
+              <div class="kpi-val accent" id="outFlops" style="font-size:1.35rem;">—</div>
+              <div class="kpi-sub" id="outChinchilla">—</div>
+            </div>
+            <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+              <div class="kpi-label">Est. Cloud Cost</div>
+              <div class="kpi-val green" id="outCost" style="font-size:1.35rem;">—</div>
+              <div class="kpi-sub" id="outGpuHours">—</div>
+            </div>
+            <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+              <div class="kpi-label">Wall-Clock Time</div>
+              <div class="kpi-val" id="outWall" style="font-size:1.35rem;">—</div>
+              <div class="kpi-sub" id="outTokSec">—</div>
+            </div>
+            <div class="card" style="background:var(--surface-2); padding:0.85rem;">
+              <div class="kpi-label">Effective Equiv. Compute</div>
+              <div class="kpi-val warn" id="outEffFlops" style="font-size:1.35rem;">—</div>
+              <div class="kpi-sub" id="outEffNote">After compounding CMs</div>
+            </div>
+          </div>
+
+          <div class="kpi-label">Static Training Memory Anatomy (Total: <span id="outVramTotal" style="color:var(--text)">—</span> · Per GPU w/ FSDP: <span id="outVramPerGpu" style="color:var(--accent)">—</span>)</div>
+          <div class="vram-bar" id="vramBar">
+            <div class="vram-seg" id="segW" style="background:#38bdf8;">W</div>
+            <div class="vram-seg" id="segG" style="background:#818cf8;">G</div>
+            <div class="vram-seg" id="segM" style="background:#a78bfa;">FP32</div>
+            <div class="vram-seg" id="segO1" style="background:#34d399;">m</div>
+            <div class="vram-seg" id="segO2" style="background:#fbbf24;">v</div>
+          </div>
+          <div class="legend" id="vramLegend">
+            <span><span class="dot" style="background:#38bdf8"></span>BF16 Weights (2B)</span>
+            <span><span class="dot" style="background:#818cf8"></span>Grads (2B)</span>
+            <span><span class="dot" style="background:#a78bfa"></span>FP32 Master (4B)</span>
+            <span><span class="dot" style="background:#34d399"></span>Momentum m (4B)</span>
+            <span id="legV"><span class="dot" style="background:#fbbf24"></span>2nd Moment v (4B)</span>
+          </div>
+        </div>
+
+        <div class="callout" style="margin:1rem 0 0;">
+          <strong>Min GPUs for Static State:</strong> <span id="outMinGpus" style="font-family:var(--mono); font-weight:700;">—</span>
+          <span style="color:var(--muted);"> (reserving ~20% VRAM headroom for FlashAttention activations &amp; comms).</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Constants Table -->
+    <h2><span class="num">02</span> Numbers Every Pretraining Engineer Should Know</h2>
+    <p class="section-desc">Core physical, algorithmic, and systems constants distilled from primary literature.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Quantity</th><th>Value / Formula</th><th>Source &amp; Practical Impact</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>English text → BPE tokens</td><td class="mono">~3.8–4.2 chars / tok</td><td>1T tokens ≈ 4 TB UTF-8 text ≈ 2 TB <code>uint16</code> IDs. SuperBPE (<code>2503.13423</code>) cuts tokens up to <strong>33%</strong>.</td></tr>
+          <tr><td>Training FLOPs</td><td class="mono">6 · N<sub>active</sub> · D</td><td>2N forward + 4N backward per token (add <code>12·L·d·S·D</code> at ultra-long context).</td></tr>
+          <tr><td>Chinchilla compute-optimal</td><td class="mono">D ≈ 20 · N</td><td><code>2203.15556</code> — minimum training loss per FLOP; ignores serving economics.</td></tr>
+          <tr><td>Inference-optimal overtraining</td><td class="mono">D ≈ 200N – 6,500N</td><td><code>2401.00448</code> — SmolLM2 1.7B trained on 11T tokens (<strong>323× Chinchilla</strong>).</td></tr>
+          <tr><td>Data repetition cliff</td><td class="mono">~4 epochs</td><td><code>2305.16264</code>, <code>2605.01640</code> — ~4× repeats ≈ fresh data; diminishing returns accelerate after.</td></tr>
+          <tr><td>FlashAttention-3 (H100)</td><td class="mono">740 TF (BF16) · 1.2 PF (FP8)</td><td><code>2407.08608</code> — 75% H100 utilization via Hopper TMA asynchrony &amp; warp specialization.</td></tr>
+          <tr><td>FlashAttention-4 (B200)</td><td class="mono">1,613 TF (BF16 · 71% util)</td><td><code>2603.05451</code> — Blackwell asymmetric pipeline co-design (2.7× faster than Triton).</td></tr>
+          <tr><td>H100 arithmetic intensity ridge</td><td class="mono">~295 FLOPs / byte</td><td>989 TF/s ÷ 3.35 TB/s. GEMMs are compute-bound; norms/RoPE/softmax are memory-bound.</td></tr>
+          <tr><td>Mega-cluster hardware failures</td><td class="mono">419 / 54 days (~7.8/day)</td><td><code>2407.21783</code> — Llama 3 405B on 16K H100s: 78% hardware faults, yet &gt;90% effective uptime.</td></tr>
+          <tr><td>Muon optimizer efficiency</td><td class="mono">~1.5× – 2× vs. AdamW</td><td><code>2502.16982</code>, <code>2507.20534</code>, <code>2607.20548</code> — scaled to 1T MoE (Kimi K2) with zero loss spikes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 3: Frontier Runs Table -->
+    <h2><span class="num">03</span> Frontier &amp; Open Pretraining Runs Compared (2022–2026)</h2>
+    <p class="section-desc">Click any column header to sort. Every number verified directly against the archived arXiv PDFs.</p>
+    <div class="table-wrap">
+      <table id="runsTable">
+        <thead>
+          <tr>
+            <th data-sort="name">Model</th>
+            <th data-sort="year">Year</th>
+            <th data-sort="total">Total / Active</th>
+            <th data-sort="tokens">Tokens (T)</th>
+            <th data-sort="ratio">Tok / Active Param</th>
+            <th data-sort="notes">Key Recipe / Reported Compute</th>
+          </tr>
+        </thead>
+        <tbody id="runsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Section 4: Cost Tiers -->
+    <h2><span class="num">04</span> What Does It Actually Cost? (Laptop → Frontier)</h2>
+    <p class="section-desc">Benchmarked at $2.50/H100-hr (BF16 @ 45% MFU). FP8 + Muon typically cut costs 1.5×–3×.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Model × Tokens</th><th>FLOPs</th><th>H100-Hours</th><th>Est. Cloud Cost</th><th>What It Buys You</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Personalization</strong></td><td class="mono">8B–32B QLoRA + DPO/KTO</td><td class="mono">~10¹⁶–10¹⁸</td><td class="mono">0.5 – 6</td><td class="mono" style="color:var(--accent-2)">$1 – $20</td><td>Real daily-driver personal assistant aligned to your taste (<code>2409.20296</code>).</td></tr>
+          <tr><td><strong>Educational Nano</strong></td><td class="mono">124M × 2.5B</td><td class="mono">1.9 × 10¹⁸</td><td class="mono">~1.2</td><td class="mono" style="color:var(--accent-2)">$3 – $10</td><td>Full hands-on mastery of loss curves, Muon vs AdamW, and tokenization.</td></tr>
+          <tr><td><strong>Serious Small</strong></td><td class="mono">500M × 25B</td><td class="mono">7.5 × 10¹⁹</td><td class="mono">~47</td><td class="mono">$120 – $150</td><td>Domain specialist; tests FSDP, WSD annealing, and MTP.</td></tr>
+          <tr><td><strong>Chinchilla 1B</strong></td><td class="mono">1B × 20B</td><td class="mono">1.2 × 10²⁰</td><td class="mono">~75</td><td class="mono">$190 – $250</td><td>Classic 1B baseline (~9.4 hrs on 1× 8×H100 node).</td></tr>
+          <tr><td><strong>Overtrained 1B</strong></td><td class="mono">1B × 200B</td><td class="mono">1.2 × 10²¹</td><td class="mono">~750</td><td class="mono">$1,900 – $2,500</td><td>Strong local autocomplete / router model.</td></tr>
+          <tr><td><strong>Chinchilla 8B</strong></td><td class="mono">8B × 160B</td><td class="mono">7.7 × 10²¹</td><td class="mono">~4,800</td><td class="mono">$12,000</td><td>Solid 8B base, though behind 15T-overtrained Llama 3 8B.</td></tr>
+          <tr><td><strong>DeepSeek-V3</strong></td><td class="mono">671B/37B × 14.8T</td><td class="mono">~3.3 × 10²⁴</td><td class="mono">2.79M H800</td><td class="mono" style="color:var(--warn)">$5.58M</td><td>Final run only (FP8 + MLA + MoE + DualPipe); excludes R&amp;D.</td></tr>
+          <tr><td><strong>Llama 3 405B</strong></td><td class="mono">405B × 15.6T</td><td class="mono">3.8 × 10²⁵</td><td class="mono">~20–30M+</td><td class="mono" style="color:var(--danger)">$50M – $80M+</td><td>Dense frontier run across 16K H100s.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="series-next">
+      <span></span>
+      <a href="optimizers.html">Part 2: Optimizers by the Numbers →</a>
+    </div>
+
+    <footer>
+      <div>
+        Built from the <strong>159-paper offline arXiv archive</strong> (<code>CATALOG.md</code>) &amp; modern PyTorch stack (<code>src/</code>).
+      </div>
+      <div>
+        Licensed under <strong>NROPL v1.0 ("The NoClaude License")</strong> · See <code>LICENSE</code>.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PRESETS = {
+      nano:        { act: 0.124, tot: 0.124, tok: 0.0025, gpu: "989,80,2.50",  opt: "muon",  mfu: 45, nGpu: 1 },
+      chinchilla1b:{ act: 1.0,   tot: 1.0,   tok: 0.02,   gpu: "989,80,2.50",  opt: "muon",  mfu: 45, nGpu: 8 },
+      smollm2:     { act: 1.7,   tot: 1.7,   tok: 11.0,   gpu: "989,80,2.50",  opt: "adamw", mfu: 45, nGpu: 256 },
+      llama3_8b:   { act: 8.0,   tot: 8.0,   tok: 15.6,   gpu: "989,80,2.50",  opt: "adamw", mfu: 42, nGpu: 1024 },
+      deepseek_v3: { act: 37.0,  tot: 671.0, tok: 14.8,   gpu: "1979,80,2.00", opt: "adamw", mfu: 40, nGpu: 2048 },
+      kimi_k2:     { act: 32.0,  tot: 1000.0,tok: 15.5,   gpu: "1979,80,2.50", opt: "muon",  mfu: 40, nGpu: 2048 },
+      llama3_405b: { act: 405.0, tot: 405.0, tok: 15.6,   gpu: "989,80,2.50",  opt: "adamw", mfu: 40, nGpu: 16384 },
+    };
+
+    const RUNS = [
+      { name: "Chinchilla 70B", id: "2203.15556", year: 2022, total: 70, active: 70, tokens: 1.4, notes: "Baseline 20 tok/param compute-optimal law (~5.8×10²³ FLOPs)" },
+      { name: "Llama 3 8B", id: "2407.21783", year: 2024, total: 8, active: 8, tokens: 15.6, notes: "Dense 8B massively overtrained (~98× Chinchilla)" },
+      { name: "Llama 3 405B", id: "2407.21783", year: 2024, total: 405, active: 405, tokens: 15.6, notes: "3.8×10²⁵ FLOPs, 16K H100s, 419 unexpected faults in 54 days" },
+      { name: "DeepSeek-V3", id: "2412.19437", year: 2024, total: 671, active: 37, tokens: 14.8, notes: "FP8 + MLA + MTP + DualPipe · 2.788M H800-hrs ($5.576M)" },
+      { name: "OLMo 2 32B", id: "2501.00656", year: 2025, total: 32, active: 32, tokens: 6.0, notes: "Fully open recipe: QK-Norm + Dolmino annealing + model soup" },
+      { name: "SmolLM2 1.7B", id: "2502.02737", year: 2025, total: 1.7, active: 1.7, tokens: 11.0, notes: "Data-centric 4-stage WSD curriculum on 256 H100s (323× Chinchilla)" },
+      { name: "Gemma 3 27B", id: "2503.19786", year: 2025, total: 27, active: 27, tokens: 14.0, notes: "5:1 local/global sliding-window attention + 262k vocab" },
+      { name: "Qwen3 235B-A22B", id: "2505.09388", year: 2025, total: 235, active: 22, tokens: 36.0, notes: "36T tokens across 119 languages; unified thinking/non-thinking" },
+      { name: "Kimi K2", id: "2507.20534", year: 2025, total: 1000, active: 32, tokens: 15.5, notes: "1T MoE trained with MuonClip (QK-Clip) & zero loss spikes" },
+      { name: "Olmo 3 32B", id: "2512.13961", year: 2025, total: 32, active: 32, tokens: 6.0, notes: "5.9T Dolma 3 Mix + 100B Dolmino mid-training + Longmino + RL" },
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    function fmtParams(b) {
+      if (b >= 1000) return (b / 1000).toFixed(2) + " T";
+      if (b >= 1) return b.toFixed(b >= 10 ? 0 : 2) + " B";
+      return Math.round(b * 1000) + " M";
+    }
+    function fmtTokens(t) {
+      if (t >= 1) return t.toFixed(t >= 10 ? 1 : 2) + " T";
+      return (t * 1000).toFixed(t * 1000 >= 10 ? 0 : 1) + " B";
+    }
+    function fmtSci(x) {
+      const exp = Math.floor(Math.log10(x));
+      const mant = x / Math.pow(10, exp);
+      return `${mant.toFixed(2)} × 10<sup>${exp}</sup>`;
+    }
+    function fmtMoney(x) {
+      if (x >= 1e6) return "$" + (x / 1e6).toFixed(2) + "M";
+      if (x >= 1e3) return "$" + Math.round(x).toLocaleString();
+      return "$" + x.toFixed(2);
+    }
+    function fmtDuration(hours) {
+      if (hours < 1) return (hours * 60).toFixed(1) + " min";
+      if (hours < 48) return hours.toFixed(1) + " hrs";
+      return (hours / 24).toFixed(1) + " days";
+    }
+
+    function recalc() {
+      let actB = Math.pow(10, parseFloat($("activeParams").value));
+      let totB = Math.pow(10, parseFloat($("totalParams").value));
+      if (totB < actB) {
+        totB = actB;
+        $("totalParams").value = Math.log10(totB).toFixed(3);
+      }
+      const tokT = Math.pow(10, parseFloat($("tokensT").value));
+      const [peakTf, gpuVram, gpuUsd] = $("gpuSelect").value.split(",").map(Number);
+      const opt = $("optSelect").value;
+      const mfu = parseFloat($("mfuSlider").value) / 100;
+      const nGpus = Math.max(1, parseInt($("numGpus").value || "1", 10));
+
+      $("activeParamsVal").textContent = fmtParams(actB);
+      $("totalParamsVal").textContent = fmtParams(totB) + (totB > actB * 1.05 ? ` (${(100 * actB / totB).toFixed(1)}% active)` : " (dense)");
+      $("tokensTVal").textContent = fmtTokens(tokT);
+      $("mfuVal").textContent = Math.round(mfu * 100) + "%";
+      $("numGpusVal").textContent = nGpus.toLocaleString();
+
+      let cm = 1.0;
+      document.querySelectorAll(".cm-box:checked").forEach((el) => {
+        cm *= parseFloat(el.dataset.mult);
+      });
+      $("cmTotal").textContent = cm.toFixed(2) + "×";
+
+      const nAct = actB * 1e9;
+      const nTot = totB * 1e9;
+      const D = tokT * 1e12;
+      const flops = 6 * nAct * D;
+      const effFlops = flops * cm;
+
+      const sustainedFlops = peakTf * 1e12 * mfu;
+      const gpuHours = flops / (sustainedFlops * 3600);
+      const cost = gpuHours * gpuUsd;
+      const wallHours = gpuHours / nGpus;
+      const clusterTokSec = (D / (wallHours * 3600));
+
+      const tokPerAct = D / nAct;
+      const chinchillaX = tokPerAct / 20.0;
+
+      const bpp = opt === "adamw" ? 16 : 12;
+      const staticVramGb = (nTot * bpp) / (1024 ** 3);
+      const perGpuGb = staticVramGb / nGpus;
+      const minGpus = Math.max(1, Math.ceil(staticVramGb / (gpuVram * 0.80)));
+
+      $("outFlops").innerHTML = fmtSci(flops);
+      $("outChinchilla").textContent = `${Math.round(tokPerAct).toLocaleString()} tok/act-param (${chinchillaX.toFixed(1)}× Chinchilla)`;
+      $("outCost").textContent = fmtMoney(cost);
+      $("outGpuHours").textContent = `${gpuHours >= 1000 ? Math.round(gpuHours).toLocaleString() : gpuHours.toFixed(1)} GPU-hrs @ $${gpuUsd.toFixed(2)}/hr`;
+      $("outWall").textContent = fmtDuration(wallHours);
+      $("outTokSec").textContent = `${Math.round(clusterTokSec).toLocaleString()} tok/s cluster throughput`;
+      $("outEffFlops").innerHTML = fmtSci(effFlops);
+      $("outEffNote").textContent = `Same loss as ${cm.toFixed(1)}× larger dense BF16/AdamW run`;
+
+      $("outVramTotal").textContent = staticVramGb >= 1024 ? (staticVramGb / 1024).toFixed(2) + " TB" : staticVramGb.toFixed(1) + " GB";
+      $("outVramPerGpu").textContent = perGpuGb.toFixed(2) + " GB";
+      $("outMinGpus").textContent = `${minGpus.toLocaleString()} × ${gpuVram}GB GPU${minGpus > 1 ? "s" : ""}`;
+
+      // Update VRAM stacked bar widths
+      const segs = opt === "adamw"
+        ? [2/16, 2/16, 4/16, 4/16, 4/16]
+        : [2/12, 2/12, 4/12, 4/12, 0];
+      ["segW", "segG", "segM", "segO1", "segO2"].forEach((id, i) => {
+        $(id).style.width = (segs[i] * 100) + "%";
+        $(id).style.display = segs[i] > 0 ? "flex" : "none";
+      });
+      $("legV").style.display = opt === "adamw" ? "inline" : "none";
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      $("activeParams").value = Math.log10(p.act).toFixed(3);
+      $("totalParams").value = Math.log10(p.tot).toFixed(3);
+      $("tokensT").value = Math.log10(p.tok).toFixed(3);
+      // Match GPU option by prefix if exact cost differs
+      const sel = $("gpuSelect");
+      for (const opt of sel.options) {
+        if (opt.value.startsWith(p.gpu.split(",")[0] + ",")) {
+          sel.value = opt.value;
+          break;
+        }
+      }
+      $("optSelect").value = p.opt;
+      $("mfuSlider").value = p.mfu;
+      $("numGpus").value = p.nGpu;
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === key));
+      recalc();
+    }
+
+    let sortKey = "year", sortAsc = true;
+    function renderRuns() {
+      const enriched = RUNS.map((r) => ({ ...r, ratio: (r.tokens * 1000) / r.active }));
+      enriched.sort((a, b) => {
+        const va = a[sortKey], vb = b[sortKey];
+        if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+      const maxLog = Math.log10(7000);
+      $("runsBody").innerHTML = enriched.map((r) => {
+        const pct = Math.min(100, (Math.log10(Math.max(10, r.ratio)) / maxLog) * 100);
+        const paramStr = r.total === r.active ? `${r.total}B dense` : `${r.total}B / ${r.active}B MoE`;
+        return `<tr>
+          <td><strong>${r.name}</strong> <a href="https://arxiv.org/abs/${r.id}" target="_blank" rel="noopener"><code>${r.id}</code></a></td>
+          <td class="mono">${r.year}</td>
+          <td class="mono">${paramStr}</td>
+          <td class="mono">${r.tokens.toFixed(1)}T</td>
+          <td class="mono"><span class="bar-bg"><span class="bar-fill" style="width:${pct.toFixed(0)}%"></span></span>${Math.round(r.ratio).toLocaleString()}×</td>
+          <td>${r.notes}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", recalc));
+    document.querySelectorAll(".preset-btn").forEach((btn) => btn.addEventListener("click", () => applyPreset(btn.dataset.preset)));
+    document.querySelectorAll("#runsTable th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.sort;
+        if (sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = k === "name" || k === "year"; }
+        renderRuns();
+      });
+    });
+    const savedTheme = localStorage.getItem("op-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    $("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("op-theme", next);
+    });
+
+    applyPreset("nano");
+    renderRuns();
+  </script>
+</body>
+</html>
