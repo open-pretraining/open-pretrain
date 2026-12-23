@@ -1,6 +1,10 @@
 # Research changelog
 
-[Public guide revisions](https://openpretrain.ai/by-the-numbers/#corrections) · [Website changelog](https://github.com/open-pretraining/open-pretraining.github.io/blob/main/CHANGELOG.md) · [Commit history](https://github.com/open-pretraining/open-pretrain/commits/main/)
+[Public guide revisions](https://openpretrain.ai/guides/#corrections) · [Site map](https://openpretrain.ai/sitemap/) · [Website changelog](https://github.com/open-pretraining/open-pretraining.github.io/blob/main/CHANGELOG.md) · [Commit history](https://github.com/open-pretraining/open-pretrain/commits/main/)
+
+## 2026-12-23
+
+- Updated public website links across `README.md`, `CATALOG.md`, and generated companion bibliographies to point to the consolidated interactive [**Guides**](https://openpretrain.ai/guides/) and [**Site map**](https://openpretrain.ai/sitemap/).
 
 ## 2026-12-22
 

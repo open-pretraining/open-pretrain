@@ -153,7 +153,7 @@ Since you're still deciding on hardware/setup, here are the four realistic paths
 
 <!-- Generated bibliography -->
 <p><em>Your model may learn your preferences. It will still suggest a meeting at 8 a.m.</em></p>
-<p>Research credit belongs to the original authors linked below. Maintained by <a href="https://tryardent.com">Ardent</a>. <a href="https://openpretrain.ai/by-the-numbers/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://openpretrain.ai/manifesto/">Manifesto</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
+<p>Research credit belongs to the original authors linked below. Maintained by <a href="https://tryardent.com">Ardent</a>. <a href="https://openpretrain.ai/guides/">Interactive Guides</a> · <a href="https://openpretrain.ai/guides/#verification">Disclosure and checks</a> · <a href="https://openpretrain.ai/sitemap/">Site map</a> · <a href="https://openpretrain.ai/manifesto/">Manifesto</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (66)</summary>
 <ol>
 <li>Rico Sennrich, Barry Haddow, Alexandra Birch (2015). <a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units (arXiv 1508.07909)</a></li>

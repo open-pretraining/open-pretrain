@@ -45,7 +45,7 @@ def bibliography(path, papers):
     slug = path.stem.replace("-by-the-numbers", "")
     if slug == "index":
         slug = "pretraining"
-    base = "https://openpretrain.ai/by-the-numbers/"
+    base = "https://openpretrain.ai/guides/"
     link = base + slug + "/" if path.parent.name == "website" else base
     block = (
         "\n".join(
@@ -55,7 +55,8 @@ def bibliography(path, papers):
                 (
                     "<p>Research credit belongs to the original authors linked below. "
                     'Maintained by <a href="https://tryardent.com">Ardent</a>. '
-                    f'<a href="{link}">By the Numbers</a> · <a href="{base}#verification">Disclosure and checks</a> · '
+                    f'<a href="{link}">Interactive Guides</a> · <a href="{base}#verification">Disclosure and checks</a> · '
+                    '<a href="https://openpretrain.ai/sitemap/">Site map</a> · '
                     '<a href="https://openpretrain.ai/manifesto/">Manifesto</a> · '
                     '<a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>'
                 ),

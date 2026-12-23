@@ -14,22 +14,22 @@ Read [the manifesto for open weights and public research](https://openpretrain.a
 
 Our fallback for a blocked pretraining question is the [library](CATALOG.md). It has excellent backward compatibility.
 
-## By the Numbers
+## Interactive Guides
 
-Explore [the six-part interactive series](https://openpretrain.ai/by-the-numbers/), [disclosures](https://openpretrain.ai/by-the-numbers/#verification), and [public revisions](https://openpretrain.ai/by-the-numbers/#corrections). Open [the calculator](website/index.html) in a browser to run the standalone offline calculator edition without a build step.
+Explore [all six interactive guides](https://openpretrain.ai/guides/), [site map](https://openpretrain.ai/sitemap/), [disclosures](https://openpretrain.ai/guides/#verification), and [public revisions](https://openpretrain.ai/guides/#corrections). Open [the calculator](website/index.html) in a browser to run the standalone offline calculator edition without a build step.
 
 | Guide | What you can explore | Companion |
 |---|---|---|
-| [Pretraining](website/index.html) | Parameters, tokens, FLOPs, compute multipliers, precision, runtime and cost | [Read](website/pretraining-by-the-numbers.md) |
-| [Optimizers](website/optimizers.html) | AdamW, SOAP, Muon, scaling stability and token budgets | [Read](website/optimizers-by-the-numbers.md) |
-| [Tokenizers](website/tokenizers.html) | Vocabulary size, multilingual fertility, embedding cost and shard storage | [Read](website/tokenizers-by-the-numbers.md) |
-| [Attention and kernels](website/attention-and-kernels.html) | KV-cache memory, roofline utilization and attention variants | [Read](website/attention-and-kernels-by-the-numbers.md) |
-| [Post-training and personal LLMs](website/post-training-and-personal-llms.html) | Rollout budgets, test-time compute and personalization | [Read](website/post-training-and-personal-llms-by-the-numbers.md) |
-| [How to Pretrain Your Dragon (LLM)](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/) | End-to-end 8 GB VRAM pretraining capstone using this catalog's papers | [Trainer](scripts/dragon_train.py) |
+| [Pretraining](https://openpretrain.ai/guides/pretraining/) | Scaling contours, compute multipliers, FLOPs, precision, runtime, and cost | [Offline](website/index.html) · [Notes](website/pretraining-by-the-numbers.md) |
+| [Optimizers](https://openpretrain.ai/guides/optimizers/) | Loss-valley geometry, AdamW, SOAP, Muon, Newton-Schulz, WSD, and QK-Clip | [Offline](website/optimizers.html) · [Notes](website/optimizers-by-the-numbers.md) |
+| [Tokenizers](https://openpretrain.ai/guides/tokenizers/) | BPE compression, uint16 odometer cliff, entropy patching, and multilingual fertility | [Offline](website/tokenizers.html) · [Notes](website/tokenizers-by-the-numbers.md) |
+| [Attention and kernels](https://openpretrain.ai/guides/attention-and-kernels/) | FlashAttention SRAM tiling, RoPE rotations, KV-cache math, and roofline utilization | [Offline](website/attention-and-kernels.html) · [Notes](website/attention-and-kernels-by-the-numbers.md) |
+| [Post-training and personal LLMs](https://openpretrain.ai/guides/post-training-and-personal-llms/) | GRPO z-score advantages, pass@k odds, LoRA, test-time compute, and personalization | [Offline](website/post-training-and-personal-llms.html) · [Notes](website/post-training-and-personal-llms-by-the-numbers.md) |
+| [How to Pretrain Your Dragon (LLM)](https://openpretrain.ai/guides/how-to-pretrain-your-dragon/) | End-to-end 8 GB VRAM pretraining capstone using this catalog's papers | [Trainer](scripts/dragon_train.py) |
 
 ## Pretrain Dragon in 8 GB of VRAM
 
-[scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon (LLM)*](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
+[scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon (LLM)*](https://openpretrain.ai/guides/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
 
 ```bash
 # Quick hatchling smoke test (~4.8M params) on the bundled CC0 abstract corpus
