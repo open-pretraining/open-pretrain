@@ -158,3 +158,58 @@ arxiv_id,category,short_label,why_it_matters
 2310.08560,09-personal-llm,MemGPT,OS-inspired virtual context management giving personal LLMs persistent hierarchical memory.
 2407.17387,09-personal-llm,Persona (Pluralistic Testbed),Reproducible benchmark for pluralistic alignment across diverse simulated personas.
 2406.20094,09-personal-llm,PersonaHub (1B Personas),Synthesizing 1 billion diverse personas from web text for synthetic data & personalization.
+2504.02807,01-pretraining-data,MegaMath,"371B-token open math pretraining corpus combining Common Crawl re-extraction, math code from Stack v2, and synthetic data."
+2504.13161,01-pretraining-data,Nemotron-CLIMB,Clustering-based iterative data mixture bootstrapping using semantic clusters and proxy predictors to optimize pretraining mixes.
+2506.20920,01-pretraining-data,FineWeb2,"Scalable automated multilingual pretraining data pipeline curating 20TB across 1,000+ languages from Common Crawl."
+2407.01492,01-pretraining-data,RegMix,Formulates pretraining data mixture selection as a regression problem over small proxy runs to predict optimal mixtures at scale.
+2402.09739,01-pretraining-data,QuRating,"Distills pairwise LLM judgments of writing style, facts, and educational value into scalar ratings for pretraining data selection."
+2501.16975,02-tokenizers,Over-Tokenized Transformer,"Decouples large multi-gram input vocabularies from output heads, delivering log-linear loss gains with zero extra decoding cost."
+2605.01188,02-tokenizers,Compute Optimal Tokenization,Shows compute-optimal model size scales with raw byte volume and identifies optimal token compression rates by compute budget.
+2610.05978,02-tokenizers,Byte Language Models,Demonstrates tokenizer-free byte-level transformers scale cleanly and form emergent local abstractions via token superposition and hash embeddings.
+2404.14408,02-tokenizers,SpaceByte,Tokenizer-free byte-level decoder applying larger transformer blocks selectively at word boundaries to rival BPE compute efficiency.
+2305.07185,02-tokenizers,MEGABYTE,Multiscale byte-patch transformer architecture scaling autoregressive sequence modeling to million-byte contexts without subword tokenization.
+1808.06226,02-tokenizers,SentencePiece,"Language-independent unsupervised subword tokenizer and detokenizer underpinning Llama, Gemma, T5, and multilingual LLM suites."
+2601.18089,03-architectures,LatentMoE,Hardware-software co-designed Mixture-of-Experts architecture maximizing model accuracy per FLOP and per parameter.
+2507.07024,03-architectures,FlexOlmo,Domain-modular MoE enabling distributed training on closed datasets without data sharing and flexible opt-out inference without retraining.
+2412.09764,03-architectures,Memory Layers at Scale,"Scales trainable sparse key-value lookup memory layers to 128B parameters, outperforming dense and MoE baselines on factual tasks."
+2411.12364,03-architectures,Ultra-Sparse Memory Network (UltraMem),Ultra-sparse memory layer architecture slashing MoE inference memory-access bottlenecks while preserving favorable scaling.
+2409.19606,03-architectures,Hyper-Connections,Dynamic multi-stream residual connections resolving gradient vanishing and representation collapse — the foundation for DeepSeek's mHC.
+2509.25149,04-optimizers-and-precision,Pretraining LLMs with NVFP4,"NVIDIA's native 4-bit NVFP4 pretraining recipe combining 2D block scaling, random Hadamard transforms, and stochastic rounding."
+2505.14669,04-optimizers-and-precision,Quartet (Native FP4 Training),Demonstrates end-to-end native FP4 linear-layer training can sit on the compute-optimal frontier for Blackwell-class hardware.
+2601.22813,04-optimizers-and-precision,Quartet II (NVFP4 + MS-EDEN),"Advances NVFP4 pretraining with unbiased MS-EDEN quantization, cutting gradient quantization error below standard stochastic rounding."
+2505.16932,04-optimizers-and-precision,Polar Express,Minimax-optimal GPU-friendly matrix sign algorithm accelerating and stabilizing Muon's bf16 orthogonalization iterations.
+2504.05295,04-optimizers-and-precision,Dion,Distributed orthonormalized updates removing Muon's communication and compute bottlenecks across FSDP and tensor-parallel clusters.
+2505.01618,04-optimizers-and-precision,CompleteP,Depth- and width-transferable non-lazy parameterization yielding 12-34% compute efficiency gains in deep transformers.
+2305.14342,04-optimizers-and-precision,Sophia,Lightweight diagonal-Hessian second-order pretraining optimizer delivering ~2x step and compute speedup over AdamW.
+2403.05812,05-scaling-laws,Algorithmic Progress in Language Models,Epoch AI empirical study showing compute required for fixed LLM performance halved roughly every 8 months from 2012 to 2023.
+2511.21622,05-scaling-laws,Origin of Algorithmic Progress in AI,Follow-up pretraining study demonstrating algorithmic compute multipliers exhibit strong scale-dependent efficiency gains.
+2502.05172,05-scaling-laws,Joint MoE Scaling Laws,Unified scaling laws proving Mixture-of-Experts models can outperform dense models even under strict memory-budget constraints.
+2507.17702,05-scaling-laws,MoE Efficiency Leverage Scaling Laws,Introduces Efficiency Leverage power laws to predict MoE compute multipliers across expert activation ratios and compute budgets.
+2609.08690,05-scaling-laws,Hyperparameter Scaling Across MoE Sparsity,"Maps how optimal learning rates and batch sizes shift non-trivially across ultra-sparse MoE activation ratios over 1,800 runs."
+2510.13786,05-scaling-laws,The Art of Scaling RL Compute,400K GPU-hour empirical study fitting sigmoidal compute-performance scaling curves for LLM reinforcement learning.
+2503.19551,05-scaling-laws,Scaling Laws of Synthetic Data,"Establishes rectified scaling laws for concept-graph synthetic corpora, characterizing predictable gains and saturation ceilings."
+2401.02954,05-scaling-laws,DeepSeek LLM Scaling Laws,"Refines Chinchilla scaling laws with explicit batch-size, learning-rate, and data-quality terms guiding compute-optimal pretraining."
+2406.16858,06-kernels-and-systems,EAGLE-2,Context-aware dynamic draft trees significantly accelerating lossless speculative decoding over fixed-tree EAGLE-1.
+2503.01840,06-kernels-and-systems,EAGLE-3,Replaces feature prediction with direct token prediction and multi-layer fusion for up to 6.5x lossless speculative decoding speedup.
+2410.02367,06-kernels-and-systems,SageAttention,Plug-and-play 8-bit quantized attention kernels accelerating inference ~2x with negligible accuracy degradation.
+2505.11594,06-kernels-and-systems,SageAttention3,Microscaling FP4 attention kernels for Blackwell inference alongside an exploration of 8-bit attention training.
+2412.05496,06-kernels-and-systems,FlexAttention,PyTorch compiler programming model automatically generating fused FlashAttention-grade kernels for custom masks and score mods.
+2501.01005,06-kernels-and-systems,FlashInfer,Customizable JIT-compiled block-sparse KV-cache attention engine powering high-throughput serving in vLLM and SGLang.
+2312.07104,06-kernels-and-systems,SGLang (RadixAttention),Introduces RadixAttention for automatic prefix KV-cache reuse and compressed finite-state decoding for structured LLM programs.
+2411.15124,07-rl-and-post-training,Tulu 3 (RLVR),AI2's fully open post-training recipe formalizing Reinforcement Learning with Verifiable Rewards (RLVR) for math and code.
+2501.12599,07-rl-and-post-training,Kimi k1.5,"Scales long-context RL to 128K tokens without MCTS or explicit PRMs to achieve frontier math, coding, and multimodal reasoning."
+2503.18892,07-rl-and-post-training,SimpleRL-Zoo,Systematic open investigation of zero-RL training with verifiable rewards across diverse open base model families.
+2502.14768,07-rl-and-post-training,Logic-RL,Shows rule-based RL on synthetic logic puzzles induces emergent self-verification that transfers zero-shot to competition math.
+2505.22312,07-rl-and-post-training,Skywork-OR1,Scalable open long-CoT RL technical report diagnosing premature entropy collapse and optimizing math and coding reasoning.
+2504.21801,07-rl-and-post-training,DeepSeek-Prover-V2,Unifies informal and formal Lean 4 mathematical reasoning via RL over recursive subgoal decomposition.
+2506.13585,07-rl-and-post-training,MiniMax-M1 (CISPO RL),Open hybrid MoE reasoning model introducing the CISPO RL algorithm to scale test-time compute efficiently across 1M-token contexts.
+2509.14233,08-frontier-recipes,Apertus,"ETH Zurich and EPFL's fully open, legally compliant multilingual LLM family trained from scratch on the Alps supercomputer."
+2504.03624,08-frontier-recipes,Nemotron-H,NVIDIA's hybrid Mamba-Transformer model family cutting inference latency and memory while matching Transformer accuracy.
+2512.20856,08-frontier-recipes,NVIDIA Nemotron 3,Late-2025 open hybrid Mamba-Transformer MoE frontier recipe engineered for efficient reasoning and agentic workloads.
+2501.08313,08-frontier-recipes,MiniMax-01,456B-parameter MoE foundation model pioneering Lightning Attention to scale efficiently to multi-million-token contexts.
+2508.06471,08-frontier-recipes,GLM-4.5,"Open MoE foundation model unifying agentic tool use, reasoning, and coding with switchable thinking and direct modes."
+2402.05070,09-personal-llm,Roadmap to Pluralistic Alignment,"Defines Overton, steerable, and distributional pluralism as the foundational framework for aligning LLMs with diverse human values."
+2408.10075,09-personal-llm,Variational Preference Learning (VPL),Latent-variable RLHF framework inferring individual user preferences without requiring per-user fine-tuning.
+2402.08925,09-personal-llm,MaxMin-RLHF,Proves single-reward RLHF fails diverse populations and introduces an egalitarian MaxMin mixture alignment objective.
+2312.03732,09-personal-llm,rsLoRA (Rank-Stabilized LoRA),Replaces 1/r with 1/sqrt(r) adapter scaling to prevent gradient collapse and unlock stable high-rank LoRA fine-tuning.
+2402.12354,09-personal-llm,LoRA+,"Assigns distinct learning rates to LoRA A and B matrices, accelerating adaptation and improving quality at zero extra cost."

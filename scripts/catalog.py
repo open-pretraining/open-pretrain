@@ -71,12 +71,11 @@ def write_catalog(manifest: list[dict]) -> None:
         "# Open Pretraining research catalog",
         "",
         (
-            "**A great big thank-you to the researchers who share their work in public.** "
-            "Every time you publish a paper, release weights, explain a failed run, or answer a stranger’s question, "
-            "you give someone else a place to start. The research credit belongs to you."
+            "Every scaling law, optimizer, attention kernel, and post-training method in this catalog traces back to "
+            "researchers who published their math, code, weights, and ablations in public. Research credit belongs to the original authors."
         ),
         "",
-        "Assembled by [Evan Volgas (ashita.ai)](https://ashita.ai) · [Our manifesto](https://openpretrain.ai/manifesto/) · [Revision log](CHANGELOG.md)",
+        "[Open Pretraining](https://openpretrain.ai/) · [By the Numbers](https://openpretrain.ai/by-the-numbers/) · [Manifesto](https://openpretrain.ai/manifesto/) · [Revision log](CHANGELOG.md)",
         "",
         "Generated from [papers.csv](catalog/papers.csv) and cached arXiv metadata. [Suggest a paper](CONTRIBUTING.md) or [search by any author](https://openpretrain.ai/#papers).",
         "",

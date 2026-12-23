@@ -6,25 +6,38 @@ Estimate what it takes to train a language model, trace the assumptions to resea
 
 **Every important number should be traceable to a paper, derivable from an equation, or reproducible through an experiment.**
 
-## Thank you, researchers
+## Open research
 
-A great big thank-you to everyone who shares a paper, checkpoint, dataset, or account of a failed run in public. You give people outside your lab the chance to learn from your work, check a result, and try the next idea. The research credit belongs to the authors linked throughout this library.
+Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their math, code, weights, and ablations in public. Research credit belongs to the original authors linked throughout this catalog.
 
-Assembled by [Evan Volgas (ashita.ai)](https://ashita.ai). Read [our manifesto for open weights and public research](https://openpretrain.ai/manifesto/) and the [changelog](CHANGELOG.md).
+Read [the manifesto for open weights and public research](https://openpretrain.ai/manifesto/) and the [changelog](CHANGELOG.md).
 
 Our fallback for a blocked pretraining question is the [library](CATALOG.md). It has excellent backward compatibility.
 
 ## By the Numbers
 
-Explore [the interactive series](https://openpretrain.ai/by-the-numbers/), [disclosures](https://openpretrain.ai/by-the-numbers/#verification), and [public revisions](https://openpretrain.ai/by-the-numbers/#corrections). Open [the calculator](website/index.html) in a browser. All five pages run locally without a build step.
+Explore [the six-part interactive series](https://openpretrain.ai/by-the-numbers/), [disclosures](https://openpretrain.ai/by-the-numbers/#verification), and [public revisions](https://openpretrain.ai/by-the-numbers/#corrections). Open [the calculator](website/index.html) in a browser to run the standalone offline calculator edition without a build step.
 
-| Guide | What you can explore | Markdown |
+| Guide | What you can explore | Companion |
 |---|---|---|
-| [Pretraining](website/index.html) | Parameters, tokens, FLOPs, static memory, runtime and cost | [Read](website/pretraining-by-the-numbers.md) |
-| [Optimizers](website/optimizers.html) | AdamW, SOAP and Muon under different token budgets | [Read](website/optimizers-by-the-numbers.md) |
-| [Tokenizers](website/tokenizers.html) | Vocabulary size, embedding cost and shard storage | [Read](website/tokenizers-by-the-numbers.md) |
-| [Attention and kernels](website/attention-and-kernels.html) | KV-cache memory and attention variants | [Read](website/attention-and-kernels-by-the-numbers.md) |
-| [Post-training and personal LLMs](website/post-training-and-personal-llms.html) | Rollout budgets and personalization | [Read](website/post-training-and-personal-llms-by-the-numbers.md) |
+| [Pretraining](website/index.html) | Parameters, tokens, FLOPs, compute multipliers, precision, runtime and cost | [Read](website/pretraining-by-the-numbers.md) |
+| [Optimizers](website/optimizers.html) | AdamW, SOAP, Muon, scaling stability and token budgets | [Read](website/optimizers-by-the-numbers.md) |
+| [Tokenizers](website/tokenizers.html) | Vocabulary size, multilingual fertility, embedding cost and shard storage | [Read](website/tokenizers-by-the-numbers.md) |
+| [Attention and kernels](website/attention-and-kernels.html) | KV-cache memory, roofline utilization and attention variants | [Read](website/attention-and-kernels-by-the-numbers.md) |
+| [Post-training and personal LLMs](website/post-training-and-personal-llms.html) | Rollout budgets, test-time compute and personalization | [Read](website/post-training-and-personal-llms-by-the-numbers.md) |
+| [How to Pretrain Your Dragon](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/) | End-to-end 8 GB VRAM pretraining capstone using this catalog's papers | [Trainer](scripts/dragon_train.py) |
+
+## Pretrain Dragon in 8 GB of VRAM
+
+[scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon*](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
+
+```bash
+# Quick hatchling smoke test (~4.8M params) on the bundled CC0 abstract corpus
+python3 scripts/dragon_train.py --preset hatchling --corpus corpus/abstracts.txt --steps 200 --optimizer muon --eval-every 50 --out /tmp/dragon-hatchling
+
+# Full 85.7M-parameter 8 GB VRAM configuration (requires CUDA or Apple Silicon MPS; use --steps 10 for a quick memory check)
+python3 scripts/dragon_train.py --preset dragon-8gb --corpus corpus/abstracts.txt --steps 2 --optimizer muon --out /tmp/dragon-8gb
+```
 
 The budget calculator estimates training FLOPs as `6 × active parameters × tokens`. Its multipliers are hypothetical and start at 1×. Combining them assumes independent gains. Only a controlled experiment can establish the resulting validation loss.
 

@@ -71,7 +71,7 @@ At 64K–1M tokens, even FlashAttention-4 is still $O(S^2)$ FLOPs. Four 2025–2
 
 <!-- Generated bibliography -->
 <p><em>Attention is expensive. The cache has kept the receipts.</em></p>
-<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. <a href="https://openpretrain.ai/by-the-numbers/attention-and-kernels/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
+<p>Research credit belongs to the original authors linked below. <a href="https://openpretrain.ai/by-the-numbers/attention-and-kernels/">By the Numbers</a> · <a href="https://openpretrain.ai/by-the-numbers/#verification">Disclosure and checks</a> · <a href="https://openpretrain.ai/manifesto/">Manifesto</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (20)</summary>
 <ol>
 <li>Ashish Vaswani et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need (arXiv 1706.03762)</a></li>

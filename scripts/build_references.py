@@ -53,9 +53,9 @@ def bibliography(path, papers):
                 MARKER,
                 f"<p><em>{escape(ASIDES[slug])}</em></p>" if slug in ASIDES else "",
                 (
-                    "<p>Thank you to the researchers who made this work public. Research credit belongs to the original authors. "
-                    'Assembled by <a href="https://ashita.ai">Evan Volgas (ashita.ai)</a>. '
+                    "<p>Research credit belongs to the original authors linked below. "
                     f'<a href="{link}">By the Numbers</a> · <a href="{base}#verification">Disclosure and checks</a> · '
+                    '<a href="https://openpretrain.ai/manifesto/">Manifesto</a> · '
                     '<a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>'
                 ),
                 f"<details><summary>Sources on arXiv ({len(ids)})</summary>",
