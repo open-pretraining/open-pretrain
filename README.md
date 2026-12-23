@@ -25,11 +25,11 @@ Explore [the six-part interactive series](https://openpretrain.ai/by-the-numbers
 | [Tokenizers](website/tokenizers.html) | Vocabulary size, multilingual fertility, embedding cost and shard storage | [Read](website/tokenizers-by-the-numbers.md) |
 | [Attention and kernels](website/attention-and-kernels.html) | KV-cache memory, roofline utilization and attention variants | [Read](website/attention-and-kernels-by-the-numbers.md) |
 | [Post-training and personal LLMs](website/post-training-and-personal-llms.html) | Rollout budgets, test-time compute and personalization | [Read](website/post-training-and-personal-llms-by-the-numbers.md) |
-| [How to Pretrain Your Dragon](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/) | End-to-end 8 GB VRAM pretraining capstone using this catalog's papers | [Trainer](scripts/dragon_train.py) |
+| [How to Pretrain Your Dragon (LLM)](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/) | End-to-end 8 GB VRAM pretraining capstone using this catalog's papers | [Trainer](scripts/dragon_train.py) |
 
 ## Pretrain Dragon in 8 GB of VRAM
 
-[scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon*](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
+[scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon (LLM)*](https://openpretrain.ai/by-the-numbers/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
 
 ```bash
 # Quick hatchling smoke test (~4.8M params) on the bundled CC0 abstract corpus
