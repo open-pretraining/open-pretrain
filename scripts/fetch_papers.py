@@ -32,47 +32,38 @@ USER_AGENT = "pretraining-research-library/1.0 (personal academic archival scrip
 CATEGORIES = {
     "01-pretraining-data": {
         "title": "Pretraining Data, Filtering, Mixing & Curricula",
-        "anthropic_status": "Explicitly blocked on next Opus (all model sizes)",
         "description": "Web-scale filtering, deduplication, data mixtures, synthetic data, and annealing/mid-training corpora.",
     },
     "02-tokenizers": {
         "title": "Tokenizers, Subwords, Byte-Level & Dynamic Chunking",
-        "anthropic_status": "Explicitly blocked on next Opus (all model sizes)",
         "description": "BPE, SuperBPE, vocabulary scaling, tokenizer efficiency, Byte Latent Transformer (BLT), and H-Net.",
     },
     "03-architectures": {
         "title": "Model Architectures, Attention, MoE & State-Space Hybrids",
-        "anthropic_status": "Blocked on next Opus + degraded via training changes since Fable 5.2",
         "description": "Core transformer blocks, RoPE/YaRN, GQA/MLA, SwiGLU, RMSNorm, QK-Norm, MoE, Mamba-2, Multi-Token Prediction, and mHC.",
     },
     "04-optimizers-and-precision": {
         "title": "Optimizers, Schedules, Parameterization & Low-Precision Training",
-        "anthropic_status": "Explicitly blocked on next Opus (all model sizes)",
         "description": "AdamW, Muon, SOAP, AdEMAMix, Schedule-Free, WSD, muP, FP8/FP4 training, and large-batch stability.",
     },
     "05-scaling-laws": {
         "title": "Scaling Laws & Compute Multipliers",
-        "anthropic_status": "Explicitly blocked on next Opus (all model sizes)",
         "description": "Kaplan, Chinchilla, inference-optimal overtraining, data-constrained scaling, MoE scaling, precision scaling, and vocabulary scaling.",
     },
     "06-kernels-and-systems": {
         "title": "GPU Kernels, Attention IO-Awareness & Distributed Training",
-        "anthropic_status": "Degraded via training changes since Fable 5.2 (blocks possible later)",
         "description": "FlashAttention 1-4, Ring Attention, Megatron-LM, ZeRO, Activation Recomputation, and TorchTitan.",
     },
     "07-rl-and-post-training": {
         "title": "RL, Reasoning, Alignment & Test-Time Compute",
-        "anthropic_status": "Flagged for future blocks ('possibly including on RL work')",
         "description": "PPO, InstructGPT, DPO, SimPO, KTO, ORPO, GRPO/DeepSeekMath, DeepSeek-R1, DAPO, Dr. GRPO, and test-time compute scaling.",
     },
     "08-frontier-recipes": {
         "title": "End-to-End Frontier Pretraining Technical Reports",
-        "anthropic_status": "Crosses every blocked & degraded category",
         "description": "Complete open/semi-open pretraining blueprints with real FLOPs, GPU-hours, data mixes, and stability lessons.",
     },
     "09-personal-llm": {
         "title": "Personal LLMs, Pluralistic Alignment & Efficient Adaptation",
-        "anthropic_status": "Direct foundation for personal LLM training & adaptation",
         "description": "PersonalLLM (2409.20296), PRISM, personalized preference alignment, federated/sample-efficient personalization, LoRA, and QLoRA.",
     },
 }
@@ -344,7 +335,7 @@ def download_pdf(pdf_url: str, dest: Path, retries: int = 3) -> bool:
             return True
         except Exception as exc:
             print(f"  [retry {attempt}/{retries}] {pdf_url}: {exc}", file=sys.stderr)
-            time.sleep(2.5 * attempt)
+            time.sleep(3.5 * attempt)
     return False
 
 
@@ -373,16 +364,20 @@ def write_catalog(manifest: list[dict]) -> None:
         by_cat.setdefault(item["category"], []).append(item)
 
     total_papers = len(manifest)
-    downloaded = sum(1 for m in manifest if m.get("pdf_path"))
-    extracted = sum(1 for m in manifest if m.get("txt_path"))
-
     lines = [
-        "# LLM Pretraining, Frontier R&D & PersonalLLM Research Catalog",
+        "# Open Pretraining research catalog",
         "",
-        f"> **Library size:** {total_papers} verified arXiv papers ({downloaded} PDFs downloaded, {extracted} full-text `.txt` files extracted)  ",
-        "> **Motivation:** Local, offline, grep-able research archive covering every topic Anthropic announced blocking or training-nerfing on Dec 18, 2026 (pretraining data, tokenizers, architectures, optimizers, scaling laws, GPU kernels, RL/post-training), plus end-to-end frontier recipes and PersonalLLM (`arXiv:2409.20296`).",
+        f"{total_papers} papers across {len(CATEGORIES)} topics. Each entry links to the original arXiv record and its license.",
+        "",
+        "Descriptive metadata comes from [arXiv](https://info.arxiv.org/help/api/tou.html) under CC0. "
+        "The papers retain their individual licenses. PDFs and full-text extracts stay local.",
+        "",
+        "[Abstracts as plain text](corpus/abstracts.txt) · [Abstracts as JSON Lines](corpus/abstracts.jsonl)",
+        "",
+        "We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.",
         "",
         "## Quick Search",
+        "Use the local full-text search after fetching papers with `python3 scripts/fetch_papers.py`.",
         "```bash",
         'python3 scripts/search_corpus.py "compute multiplier"',
         'python3 scripts/search_corpus.py "MuonClip" --category 08-frontier-recipes',
@@ -401,10 +396,9 @@ def write_catalog(manifest: list[dict]) -> None:
         items = sorted(by_cat.get(cat_key, []), key=lambda x: x.get("published", ""))
         lines.extend([
             f"## {cat_key}: {meta['title']}",
-            f"- **Anthropic Dec 2026 status:** {meta['anthropic_status']}",
             f"- **Scope:** {meta['description']}",
             "",
-            "| ID | Date | Short Name | Official Title | Why It Matters | Files |",
+            "| ID | Date | Short Name | Official Title | Why It Matters | Source |",
             "|---|---|---|---|---|---|",
         ])
         for m in items:
@@ -413,12 +407,8 @@ def write_catalog(manifest: list[dict]) -> None:
             label = m.get("short_label", "")
             title = m.get("title", "").replace("|", "\\|")
             why = m.get("why_it_matters", "").replace("|", "\\|")
-            links = [f"[arXiv]({m['abs_url']})"]
-            if m.get("pdf_path"):
-                links.append(f"[PDF]({m['pdf_path']})")
-            if m.get("txt_path"):
-                links.append(f"[TXT]({m['txt_path']})")
-            lines.append(f"| `{aid}` | {date} | **{label}** | {title} | {why} | {' · '.join(links)} |")
+            source = f"[arXiv]({m['abs_url']})"
+            lines.append(f"| `{aid}` | {date} | **{label}** | {title} | {why} | {source} |")
         lines.append("")
 
     CATALOG_PATH.write_text("\n".join(lines), encoding="utf-8")
@@ -427,7 +417,7 @@ def write_catalog(manifest: list[dict]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch & index curated arXiv pretraining research library.")
     parser.add_argument("--verify-only", action="store_true", help="Only verify arXiv IDs and print titles.")
-    parser.add_argument("--delay", type=float, default=0.6, help="Delay between PDF downloads (seconds).")
+    parser.add_argument("--delay", type=float, default=3.5, help="Delay between PDF downloads in seconds (minimum 3).")
     parser.add_argument("--add", help="Add a single arXiv ID to the manifest and download it.")
     parser.add_argument("--category", default="08-frontier-recipes", choices=list(CATEGORIES.keys()))
     parser.add_argument("--label", default="", help="Short label when using --add.")
@@ -511,7 +501,7 @@ def main() -> int:
         })
         manifest.append(entry)
         if not already:
-            time.sleep(args.delay)
+            time.sleep(max(3.0, args.delay))
 
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     write_catalog(manifest)

@@ -1,13 +1,13 @@
 {
   "name": "nano-124m-modern",
-  "notes": "Modern 2026 124M educational model (RoPE + GQA + QK-Norm + SwiGLU + Muon + WSD). Chinchilla ~2.5B tokens (~1.2 H100-hrs, ~$3-$10).",
+  "notes": "123,883,776 parameters, 2,516,582,400 training tokens.",
   "model": {
     "vocab_size": 50304,
     "n_layer": 12,
     "n_head": 12,
     "n_kv_head": 4,
     "d_model": 768,
-    "d_ff": 2048,
+    "d_ff": 2400,
     "max_seq_len": 2048,
     "rope_theta": 500000.0,
     "qk_norm": true,

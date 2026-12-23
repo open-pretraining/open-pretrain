@@ -1,15 +1,15 @@
 ---
-title: "Optimizers by the Numbers: Why Muon & SOAP Are Replacing AdamW"
+title: "Optimizers by the Numbers: Comparing Muon, SOAP and AdamW"
 subtitle: "Bytes per parameter, Newton-Schulz FLOPs, 100M-token critical batch sizes, and the 2025–2026 matrix-optimizer revolution."
 series: "By the Numbers (Part 2 of 5)"
 date: 2026-12-22
 ---
 
-# Optimizers by the Numbers: Why Muon & SOAP Are Replacing AdamW
+# Optimizers by the Numbers: Comparing Muon, SOAP and AdamW
 
-For nearly a decade, **AdamW** (`arXiv:1711.05101`) was the unchallenged default of deep learning. Every serious LLM pretraining run—GPT-3, Chinchilla, Llama 1/2/3, DeepSeek-V3—used AdamW with $(\beta_1, \beta_2) = (0.9, 0.95)$.
+AdamW, Muon and SOAP differ in memory use, update cost and the number of training tokens needed to reach a target loss. The [interactive comparator](optimizers.html) starts with equal token budgets. Its gain sliders let you test assumptions about token efficiency.
 
-In 2025–2026, that monopoly broke. Matrix-aware optimizers—specifically **Muon**, **SOAP**, and **Scion**—proved they don't just win on tiny toy benchmarks: they deliver **~1.5×–2× compute efficiency** at multi-billion and trillion-parameter scale, cut optimizer memory by **25%**, and survive **100M-token batch sizes** where AdamW degrades.
+The table below gives rough ranges for different experimental settings. Measure validation loss and throughput on your own workload before applying a gain to a budget.
 
 ---
 
@@ -51,7 +51,7 @@ Plug in real numbers for an **8B model** ($m = d = 4{,}096$) with a **4M-token b
 
 $$\frac{4 \times 4{,}096}{4{,}000{,}000} \approx \mathbf{0.41\%\text{ extra FLOPs}}$$
 
-You pay **< 1% extra FLOPs** (amortized across the batch) and get **~1.5×–2× fewer total training tokens/FLOPs** to reach the same validation loss—plus **25% less optimizer VRAM**!
+This estimate depends on the matrix shape and batch size. Actual optimizer latency also depends on memory traffic and kernel efficiency. Each weight handled by Muon saves one FP32 buffer (4 bytes) relative to AdamW.
 
 ---
 
@@ -61,7 +61,7 @@ Early Muon only worked on small GPT-2 speedruns. Four concrete engineering fixes
 
 1. **Decoupled Weight Decay + Consistent RMS Update Scaling (`Moonlight`, `arXiv:2502.16982`):**
    - Scaling Muon updates by $0.2 \cdot \sqrt{\max(m, n)}$ matches AdamW's update RMS (~0.2–0.4) across rectangular matrices so hyperparameters transfer without retuning.
-   - Proven on **Moonlight** (3B active / 16B total MoE trained on **5.7T tokens**), requiring **~0.52× the FLOPs** of compute-optimal AdamW (~2× compute efficiency).
+   - The authors report **~2× compute efficiency** in compute-optimal scaling experiments. They also trained **Moonlight** (3B active / 16B total MoE) on **5.7T tokens**.
 2. **QK-Clip for Zero Loss Spikes (`Kimi K2`, `arXiv:2507.20534`):**
    - Orthogonalized updates can drive attention logits $Q K^T / \sqrt{d_k}$ to explode at massive scale.
    - Kimi K2's **MuonClip** monitors maximum attention logits per head and rescales $W_Q, W_K$ whenever logits exceed threshold $\tau$, enabling a **1-trillion-parameter MoE (32B active)** to train across **15.5T tokens with zero loss spikes**.
@@ -95,3 +95,38 @@ If you are pretraining a model today:
 
 ## Primary References (Archived in `papers/04-optimizers-and-precision/`)
 - AdamW (`1711.05101`), μP (`2203.03466`), Lion (`2302.06675`), FP8-LM (`2310.18313`), MX Formats (`2310.10537`), WSD Scaling (`2405.18392`), Schedule-Free (`2405.15682`), AdEMAMix (`2409.03137`), SOAP (`2409.11321`), Scaling FP8 to Trillion Tokens (`2409.12517`), Cautious Optimizers (`2411.16085`), Scion (`2502.07529`), Muon is Scalable (`2502.16982`), Practical Efficiency of Muon (`2505.02222`), Gluon (`2505.13416`), FP4 All the Way (`2505.19115`), Kimi K2 (`2507.20534`), DMuon (`2606.27153`), SOAP/Muon/Beyond (`2607.20548`), MeqMuon (`2609.35701`), G-Scion (`2610.17285`), MuonGS (`2610.37647`), DMuon-2 (`2611.07084`).
+
+---
+
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (25)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
+<li><a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
+<li><a href="https://arxiv.org/abs/2302.06675">Symbolic Discovery of Optimization Algorithms (arXiv 2302.06675)</a></li>
+<li><a href="https://arxiv.org/abs/2310.10537">Microscaling Data Formats for Deep Learning (arXiv 2310.10537)</a></li>
+<li><a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models (arXiv 2310.18313)</a></li>
+<li><a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
+<li><a href="https://arxiv.org/abs/2405.15682">The Road Less Scheduled (arXiv 2405.15682)</a></li>
+<li><a href="https://arxiv.org/abs/2405.18392">Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations (arXiv 2405.18392)</a></li>
+<li><a href="https://arxiv.org/abs/2409.03137">The AdEMAMix Optimizer: Better, Faster, Older (arXiv 2409.03137)</a></li>
+<li><a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
+<li><a href="https://arxiv.org/abs/2409.12517">Scaling FP8 training to trillion-token LLMs (arXiv 2409.12517)</a></li>
+<li><a href="https://arxiv.org/abs/2411.16085">Cautious Optimizers: Improving Training with One Line of Code (arXiv 2411.16085)</a></li>
+<li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
+<li><a href="https://arxiv.org/abs/2502.07529">Training Deep Learning Models with Norm-Constrained LMOs (arXiv 2502.07529)</a></li>
+<li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
+<li><a href="https://arxiv.org/abs/2505.02222">Practical Efficiency of Muon for Pretraining (arXiv 2505.02222)</a></li>
+<li><a href="https://arxiv.org/abs/2505.13416">Gluon: Making Muon &amp; Scion Great Again! (Bridging Theory and Practice of LMO-based Optimizers for LLMs) (arXiv 2505.13416)</a></li>
+<li><a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
+<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
+<li><a href="https://arxiv.org/abs/2606.27153">DMuon: Efficient Distributed Muon Training with Near-Adam Overhead (arXiv 2606.27153)</a></li>
+<li><a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
+<li><a href="https://arxiv.org/abs/2609.35701">MeqMuon: Matrix-Equilibrating Muon for LLM Pretraining (arXiv 2609.35701)</a></li>
+<li><a href="https://arxiv.org/abs/2610.17285">Which Geometry on Which Layer? Measured Sign-Spectral Assignment in Mixed-Optimizer Training (arXiv 2610.17285)</a></li>
+<li><a href="https://arxiv.org/abs/2610.37647">MuonGS: Pretraining LLMs with Relaxed Weight-Norm Control (arXiv 2610.37647)</a></li>
+<li><a href="https://arxiv.org/abs/2611.07084">DMuon-2: Scaling Matrix Optimizers in Data Parallelism with Topology-Aware Matrix Ownership and Communication (arXiv 2611.07084)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.

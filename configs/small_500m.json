@@ -1,9 +1,9 @@
 {
   "name": "small-500m-modern",
-  "notes": "500M dense model trained to 25B tokens (50 tok/param, ~47 H100-hrs, ~$120-$150).",
+  "notes": "500,272,800 parameters, 25,165,824,000 training tokens.",
   "model": {
     "vocab_size": 50304,
-    "n_layer": 24,
+    "n_layer": 25,
     "n_head": 16,
     "n_kv_head": 4,
     "d_model": 1280,

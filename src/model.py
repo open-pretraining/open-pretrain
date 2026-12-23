@@ -10,7 +10,7 @@ Gemma 3, and DeepSeek-V3:
   - SwiGLU gated feed-forward blocks (arXiv:2002.05202)
   - FlashAttention via PyTorch scaled_dot_product_attention
   - Optional Multi-Token Prediction / MTP head (arXiv:2404.19737, DeepSeek-V3)
-  - Exact parameter breakdown and per-token FLOP accounting built in
+  - Exact parameter breakdown and estimated training FLOPs per token
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ import math
 from dataclasses import dataclass
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
 
 @dataclass
@@ -174,9 +174,7 @@ class OpenLLM(nn.Module):
             nn.init.normal_(block.mlp.w_down.weight, mean=0.0, std=resid_std)
 
     def _init_weights(self, module: nn.Module) -> None:
-        if isinstance(module, nn.Linear):
-            nn.init.normal_(module.weight, mean=0.0, std=0.02)
-        elif isinstance(module, nn.Embedding):
+        if isinstance(module, (nn.Linear, nn.Embedding)):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
     def forward(
@@ -244,11 +242,16 @@ class OpenLLM(nn.Module):
         }
 
     def flops_per_token(self, seq_len: int) -> int:
-        """
-        Forward + backward training FLOPs per token:
-          6 * N_non_embedding + 12 * n_layer * n_head * head_dim * seq_len (attention)
-        """
+        """Estimate training matmuls, counting each output projection even when tied."""
         stats = self.parameter_breakdown()
-        n_non_emb = stats["non_embedding"]
-        attn_flops = 12 * self.cfg.n_layer * self.cfg.n_head * self.cfg.head_dim * seq_len
-        return 6 * n_non_emb + attn_flops
+        # The input lookup is cheap. The output projection runs once per prediction.
+        head = self.lm_head.weight.numel()
+        linear = stats["mlp"] + stats["attention"] + head
+        if self.cfg.qk_norm:
+            linear -= 2 * self.cfg.head_dim * self.cfg.n_layer
+        auxiliary = 0
+        if self.cfg.mtp_depth < seq_len:
+            for k, proj in enumerate(self.mtp_projs, 1):
+                auxiliary += (seq_len - k) * (proj.weight.numel() + head)
+        attention = 12 * self.cfg.n_layer * self.cfg.d_model * seq_len
+        return 6 * linear + 6 * auxiliary // seq_len + attention

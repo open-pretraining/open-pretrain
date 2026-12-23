@@ -2,7 +2,7 @@
 
 > **Purpose:** This guide does two things:
 > 1. Unpacks **PersonalLLM** ([arXiv:2409.20296](https://arxiv.org/abs/2409.20296), Zollo et al., ICLR 2025) from the actual paper—what it is, what it isn't, and how its findings translate to training *your* personal LLM.
-> 2. Walks end-to-end through the **modern LLM pretraining & post-training stack**—covering every layer Anthropic's Dec 2026 safeguards target (data, tokenizers, architectures, optimizers, scaling laws, kernels, and RL)—so you have the complete mental model and a concrete decision matrix for your own build.
+> 2. Traces the stages of pretraining and post-training from data preparation through personalization.
 
 ---
 
@@ -49,7 +49,7 @@ The paper simulates 10,000 users to study multi-user cold start. For **one human
 
 ## Part 2: How Modern LLM Pretraining Actually Works (End-to-End)
 
-Everything Anthropic announced blocking or training-degrading maps 1-to-1 onto the seven stages of building an LLM from raw bytes to a deployed assistant:
+The following diagram shows seven stages of building a language model.
 
 ```text
 [1. Raw Web/Code/Math/Books]
@@ -74,8 +74,8 @@ Everything Anthropic announced blocking or training-degrading maps 1-to-1 onto t
 [7. Personalization] ──► Continued pretraining on personal corpus + LoRA/QLoRA + Personal DPO/KTO + Winning-Only ICL
 ```
 
-### Stage 1: Pretraining Data (The Biggest Compute Multiplier)
-- **Raw crawl is mostly noise.** FineWeb (`2406.17557`), DCLM (`2406.11794`), Dolma (`2402.00159`), and Nemotron-CC (`2412.02595`) show that **data filtering + deduplication + quality classifiers** routinely act as a **2×–5× compute multiplier** over raw Common Crawl.
+### Stage 1: Pretraining Data
+- **Raw crawl is mostly noise.** FineWeb (`2406.17557`), DCLM (`2406.11794`), Dolma (`2402.00159`), and Nemotron-CC (`2412.02595`) describe filtering and deduplication strategies. Test each change against the same held-out data before assigning it a compute gain.
 - **The modern pipeline:** URL filtering → text extraction → language ID → heuristic filters → exact + fuzzy (MinHash LSH) deduplication → **model-based quality scoring** (e.g., FineWeb-Edu / DCLM fastText classifiers) → **synthetic rephrasing** (Nemotron-CC, Phi-1 `2306.11644`).
 - **Two-stage curriculum (Annealing / Mid-training):** Popularized by MiniCPM (`2404.06395`), Llama 3 (`2407.21783`), and OLMo 2/3 (`2501.00656`, `2512.13961`). Train most tokens at constant LR on broad web data, then during the final 5–15% of tokens, anneal LR linearly/cosine to zero while shifting the mixture to ultra-clean math, code, QA, synthetic textbooks, and long-context documents.
 - **Data mixing laws:** Use small proxy models (`DoReMi` `2305.10429`, `Data Mixing Laws` `2403.16952`) to tune domain weights before spending big compute.
@@ -101,9 +101,9 @@ Almost no one trains the 2017 vanilla Transformer anymore. The modern consensus 
 - **Multi-Token Prediction (`2404.19737`, DeepSeek-V3):** Predict $t+1, t+2, \dots$ simultaneously for denser training signal and built-in speculative decoding.
 - **Residual stream innovations (`2512.24880` mHC):** DeepSeek's late-2025 Manifold-Constrained Hyper-Connections widen the residual stream while projecting mixing matrices onto doubly stochastic manifolds (Sinkhorn-Knopp) to preserve identity-mapping stability.
 
-### Stage 4: Optimizers, Schedules & Low Precision (2025–2026's Biggest Compute Multipliers)
+### Stage 4: Optimizers, Schedules & Low Precision
 - **AdamW (`1711.05101`)** was king for a decade, storing 2 FP32 moments per parameter (12 bytes/param for master weights + $m$ + $v$).
-- **Muon (`2502.16982`, `2505.02222`, `2507.20534`, `2607.20548`) & SOAP (`2409.11321`):** The defining optimizer shift of 2025–2026. Muon applies Newton-Schulz orthogonalization to 2D weight updates, delivering **~2× compute efficiency over AdamW**, higher critical batch sizes, and lower optimizer memory. Kimi K2 (`2507.20534`) scaled it to **1T parameters / 15.5T tokens** with **MuonClip (QK-clip)** and zero loss spikes.
+- **Muon (`2502.16982`, `2505.02222`, `2507.20534`, `2607.20548`) & SOAP (`2409.11321`):** Muon applies Newton-Schulz orthogonalization to 2D weight updates. Moonlight reported **~2× compute efficiency over AdamW** in its compute-optimal scaling experiments. Measure the effect on your own training setup. Kimi K2 (`2507.20534`) scaled it to **1T parameters / 15.5T tokens** with **MuonClip (QK-clip)** and zero loss spikes.
 - **μP (`2203.03466`):** Scales initialization and per-layer learning rates with width so hyperparameters tuned on a 40M proxy model transfer zero-shot to a 10B+ run.
 - **WSD Schedule (`2404.06395`):** Warmup → Constant Stable plateau → Short Decay. Unlike Cosine decay, you don't have to guess the total token budget upfront—you can branch off checkpoints and anneal anytime.
 - **Low-Precision Training (`2310.18313`, `2412.19437`, `2505.19115`):** BF16 was 2023; **FP8** (with fine-grained tile/block scaling, as in DeepSeek-V3) became standard on H100/H800 in 2024–2025; **FP4** (`2505.19115`) is pushing Blackwell-era training to 4-bit GEMMs.
@@ -146,5 +146,81 @@ Since you're still deciding on hardware/setup, here are the four realistic paths
 ### Recommended Reading Order Inside This Library
 1. **Start here for PersonalLLM:** `papers/09-personal-llm/2409.20296_personalllm.txt` → `2404.16019_prism-alignment-dataset.txt` → `2504.07070_survey-personalized-pluralistic-alignment.txt`
 2. **Core pretraining intuition & numbers:** `05-scaling-laws/2203.15556_chinchilla-scaling-laws.txt` → `08-frontier-recipes/2502.02737_smollm2.txt` → `08-frontier-recipes/2501.00656_olmo-2.txt`
-3. **2025–2026 "compute multipliers" (what Anthropic is scared of):** `04-optimizers-and-precision/2502.16982_muon-is-scalable.txt` → `02-tokenizers/2503.13423_superbpe.txt` → `08-frontier-recipes/2412.19437_deepseek-v3.txt` → `08-frontier-recipes/2507.20534_kimi-k2.txt`
+3. **Training efficiency studies:** `04-optimizers-and-precision/2502.16982_muon-is-scalable.txt` → `02-tokenizers/2503.13423_superbpe.txt` → `08-frontier-recipes/2412.19437_deepseek-v3.txt` → `08-frontier-recipes/2507.20534_kimi-k2.txt`
 4. **Hardware reality:** `06-kernels-and-systems/2205.14135_flashattention.txt` → `06-kernels-and-systems/2410.06511_torchtitan.txt`
+
+---
+
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (66)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units (arXiv 1508.07909)</a></li>
+<li><a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
+<li><a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (arXiv 1910.02054)</a></li>
+<li><a href="https://arxiv.org/abs/1910.07467">Root Mean Square Layer Normalization (arXiv 1910.07467)</a></li>
+<li><a href="https://arxiv.org/abs/2002.05202">GLU Variants Improve Transformer (arXiv 2002.05202)</a></li>
+<li><a href="https://arxiv.org/abs/2104.04473">Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM (arXiv 2104.04473)</a></li>
+<li><a href="https://arxiv.org/abs/2104.09864">RoFormer: Enhanced Transformer with Rotary Position Embedding (arXiv 2104.09864)</a></li>
+<li><a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
+<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models (arXiv 2203.15556)</a></li>
+<li><a href="https://arxiv.org/abs/2205.05198">Reducing Activation Recomputation in Large Transformer Models (arXiv 2205.05198)</a></li>
+<li><a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
+<li><a href="https://arxiv.org/abs/2302.05442">Scaling Vision Transformers to 22 Billion Parameters (arXiv 2302.05442)</a></li>
+<li><a href="https://arxiv.org/abs/2305.10429">DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining (arXiv 2305.10429)</a></li>
+<li><a href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints (arXiv 2305.13245)</a></li>
+<li><a href="https://arxiv.org/abs/2305.16264">Scaling Data-Constrained Language Models (arXiv 2305.16264)</a></li>
+<li><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv 2305.18290)</a></li>
+<li><a href="https://arxiv.org/abs/2306.11644">Textbooks Are All You Need (arXiv 2306.11644)</a></li>
+<li><a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
+<li><a href="https://arxiv.org/abs/2309.00071">YaRN: Efficient Context Window Extension of Large Language Models (arXiv 2309.00071)</a></li>
+<li><a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context (arXiv 2310.01889)</a></li>
+<li><a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models (arXiv 2310.18313)</a></li>
+<li><a href="https://arxiv.org/abs/2401.00448">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (arXiv 2401.00448)</a></li>
+<li><a href="https://arxiv.org/abs/2401.06066">DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models (arXiv 2401.06066)</a></li>
+<li><a href="https://arxiv.org/abs/2402.00159">Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research (arXiv 2402.00159)</a></li>
+<li><a href="https://arxiv.org/abs/2402.01035">Getting the most out of your tokenizer for pre-training and domain adaptation (arXiv 2402.01035)</a></li>
+<li><a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization (arXiv 2402.01306)</a></li>
+<li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (arXiv 2402.03300)</a></li>
+<li><a href="https://arxiv.org/abs/2403.07691">ORPO: Monolithic Preference Optimization without Reference Model (arXiv 2403.07691)</a></li>
+<li><a href="https://arxiv.org/abs/2403.16952">Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance (arXiv 2403.16952)</a></li>
+<li><a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
+<li><a href="https://arxiv.org/abs/2404.19737">Better &amp; Faster Large Language Models via Multi-token Prediction (arXiv 2404.19737)</a></li>
+<li><a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (arXiv 2405.04434)</a></li>
+<li><a href="https://arxiv.org/abs/2405.14734">SimPO: Simple Preference Optimization with a Reference-Free Reward (arXiv 2405.14734)</a></li>
+<li><a href="https://arxiv.org/abs/2406.11794">DataComp-LM: In search of the next generation of training sets for language models (arXiv 2406.11794)</a></li>
+<li><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (arXiv 2406.17557)</a></li>
+<li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
+<li><a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
+<li><a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models (arXiv 2407.21783)</a></li>
+<li><a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
+<li><a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
+<li><a href="https://arxiv.org/abs/2410.06511">TorchTitan: One-stop PyTorch native solution for production ready LLM pre-training (arXiv 2410.06511)</a></li>
+<li><a href="https://arxiv.org/abs/2411.04330">Scaling Laws for Precision (arXiv 2411.04330)</a></li>
+<li><a href="https://arxiv.org/abs/2412.02595">Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595)</a></li>
+<li><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
+<li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
+<li><a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious (arXiv 2501.00656)</a></li>
+<li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv 2501.12948)</a></li>
+<li><a href="https://arxiv.org/abs/2502.02737">SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model (arXiv 2502.02737)</a></li>
+<li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
+<li><a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
+<li><a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale (arXiv 2503.14476)</a></li>
+<li><a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
+<li><a href="https://arxiv.org/abs/2503.20783">Understanding R1-Zero-Like Training: A Critical Perspective (arXiv 2503.20783)</a></li>
+<li><a href="https://arxiv.org/abs/2505.02222">Practical Efficiency of Muon for Pretraining (arXiv 2505.02222)</a></li>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report (arXiv 2505.09388)</a></li>
+<li><a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
+<li><a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
+<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
+<li><a href="https://arxiv.org/abs/2512.13961">Olmo 3 (arXiv 2512.13961)</a></li>
+<li><a href="https://arxiv.org/abs/2512.24880">mHC: Manifold-Constrained Hyper-Connections (arXiv 2512.24880)</a></li>
+<li><a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
+<li><a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
+<li><a href="https://arxiv.org/abs/2605.01640">Prescriptive Scaling Laws for Data Constrained Training (arXiv 2605.01640)</a></li>
+<li><a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
+<li><a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
+<li><a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.

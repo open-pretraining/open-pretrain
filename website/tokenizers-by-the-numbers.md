@@ -26,6 +26,8 @@ Tokenization is the quietest compute multiplier in LLM pretraining. Every 20% re
 
 ## 2. The Vocabulary Scaling Law & The Embedding Tax
 
+Zero-based token IDs fit in `uint16` through a vocabulary of 65,536 entries. The trainer defaults to `uint32` for larger vocabularies. Use the same storage type for training and validation.
+
 Every vocabulary entry costs $d_{\text{model}}$ weights in the token embedding table—and **$2 \cdot d_{\text{model}}$** weights when embeddings and the LM head are untied:
 
 $$N_{\text{emb}} = \begin{cases} V \cdot d_{\text{model}} & \text{(tied, typical at } N \le 2\text{B)} \\ 2 \cdot V \cdot d_{\text{model}} & \text{(untied, typical at } N \ge 7\text{B)} \end{cases}$$
@@ -34,7 +36,7 @@ Look at how dramatically the **embedding parameter tax** shifts with scale:
 
 | Model | $V$ | $d_{\text{model}}$ | Tied? | Embedding Params | % of Total Model |
 |---|---:|---:|---|---:|---:|
-| **Nano 124M** | 50,304 | 768 | Yes | 38.6M | **31.1%** |
+| **Nano 124M** | 50,304 | 768 | Yes | 38.6M | **31.2%** |
 | **Nano 124M w/ 256k vocab!** | 262,144 | 768 | Yes | 201.3M | **70.2%** (huge waste!) |
 | **Gemma 3 1B** | 262,144 | 1,152 | Yes | 302.0M | **30.2%** |
 | **Llama 3 8B** | 128,256 | 4,096 | No | 1.05B | **13.1%** |
@@ -70,3 +72,20 @@ Meta's **BLT** deletes the tokenizer completely:
 
 ## Primary References (Archived in `papers/02-tokenizers/`)
 - BPE (`1508.07909`), Tokenizer Choices for Pretraining (`2402.01035`), Scaling Laws with Vocabulary (`2407.13623`), Byte Latent Transformer (`2412.09871`), SuperBPE (`2503.13423`), H-Net (`2507.07955`), Fast Byte Latent Transformer (`2605.08044`).
+
+---
+
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (7)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units (arXiv 1508.07909)</a></li>
+<li><a href="https://arxiv.org/abs/2402.01035">Getting the most out of your tokenizer for pre-training and domain adaptation (arXiv 2402.01035)</a></li>
+<li><a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
+<li><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
+<li><a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
+<li><a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
+<li><a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.

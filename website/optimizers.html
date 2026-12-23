@@ -24,11 +24,10 @@
   <div class="container">
     <header class="hero">
       <div>
-        <div class="eyebrow">By the Numbers · Part 2 of 5 · Verified Against 23 Optimizer Papers</div>
-        <h1>Optimizers by the Numbers: Why Muon &amp; SOAP Are Replacing AdamW</h1>
+        <div class="eyebrow">By the Numbers · Part 2 of 5 · Optimizer research</div>
+        <h1>Optimizers by the Numbers: Comparing Muon, SOAP and AdamW</h1>
         <p class="subtitle">
-          How orthogonalized 2D matrix updates cut optimizer memory by 25%, halve compute-optimal FLOPs,
-          survive 100M-token batches, and add less than 0.5% Newton-Schulz overhead at scale.
+          Explore how optimizer state, batch size and training budget affect memory and cost.
         </p>
       </div>
     </header>
@@ -37,7 +36,7 @@
       <div class="card">
         <div class="kpi-label">Muon Compute Efficiency</div>
         <div class="kpi-val green">~2.0×</div>
-        <div class="kpi-sub">Moonlight (2502.16982): 0.519× AdamW FLOPs on 5.7T tokens</div>
+        <div class="kpi-sub">Moonlight scaling experiments (2502.16982), compute-optimal training</div>
       </div>
       <div class="card">
         <div class="kpi-label">Static VRAM Reduction</div>
@@ -58,7 +57,9 @@
 
     <h2><span class="num">01</span> Interactive AdamW vs. Muon vs. SOAP Comparator</h2>
     <p class="section-desc">
-      Compare exact static VRAM, Newton-Schulz FLOP overhead, and total cloud cost to reach the same validation loss.
+      Start with equal token budgets. Adjust the hypothetical gains to divide each token budget by the selected factor.
+      Equal validation loss requires experimental confirmation. Estimates assume 45% H100 BF16 utilization,
+      3.5% SOAP overhead and 12 bytes per Muon parameter before accounting for AdamW weights.
     </p>
 
     <div class="calc-layout">
@@ -87,10 +88,17 @@
         <div class="two-col">
           <div class="control-group" style="margin-bottom:0">
             <div class="control-head">
-              <label for="muonGain">Muon Efficiency Gain</label>
-              <span class="control-val" id="muonGainVal">1.8×</span>
+              <label for="muonGain">Assumed Muon gain</label>
+              <span class="control-val" id="muonGainVal">1.0×</span>
             </div>
-            <input id="muonGain" type="range" min="1.2" max="2.2" step="0.05" value="1.8" />
+            <input id="muonGain" type="range" min="0.5" max="2.2" step="0.05" value="1" />
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label for="soapGain">Assumed SOAP gain</label>
+              <span class="control-val" id="soapGainVal">1.0×</span>
+            </div>
+            <input id="soapGain" type="range" min="0.5" max="2.2" step="0.05" value="1" />
           </div>
           <div class="control-group" style="margin-bottom:0">
             <div class="control-head">
@@ -106,14 +114,14 @@
         <div class="table-wrap" style="margin:0;">
           <table>
             <thead>
-              <tr><th>Metric</th><th>AdamW</th><th>SOAP (1.5×)</th><th>Muon</th></tr>
+              <tr><th>Metric</th><th>AdamW</th><th>SOAP</th><th>Muon</th></tr>
             </thead>
             <tbody>
               <tr><td>Static VRAM</td><td class="mono" id="cAdamVram">—</td><td class="mono" id="cSoapVram">—</td><td class="mono" style="color:var(--accent-2)" id="cMuonVram">—</td></tr>
-              <tr><td>Tokens for Equal Loss</td><td class="mono" id="cAdamTok">—</td><td class="mono" id="cSoapTok">—</td><td class="mono" style="color:var(--accent-2)" id="cMuonTok">—</td></tr>
-              <tr><td>NS5 Overhead (% FLOPs)</td><td class="mono">0.00%</td><td class="mono">~2–5%</td><td class="mono" id="cMuonNs">—</td></tr>
+              <tr><td>Scenario tokens</td><td class="mono" id="cAdamTok">—</td><td class="mono" id="cSoapTok">—</td><td class="mono" style="color:var(--accent-2)" id="cMuonTok">—</td></tr>
+              <tr><td>Assumed step overhead</td><td class="mono">0.00%</td><td class="mono">3.5%</td><td class="mono" id="cMuonNs">—</td></tr>
               <tr><td>Est. Cloud Cost (H100 BF16)</td><td class="mono" id="cAdamCost">—</td><td class="mono" id="cSoapCost">—</td><td class="mono" style="color:var(--accent-2); font-weight:700" id="cMuonCost">—</td></tr>
-              <tr><td><strong>Dollars Saved vs. AdamW</strong></td><td class="mono">—</td><td class="mono" id="cSoapSave">—</td><td class="mono" style="color:var(--accent-2); font-weight:700" id="cMuonSave">—</td></tr>
+              <tr><td><strong>Savings vs. AdamW (− means extra cost)</strong></td><td class="mono">—</td><td class="mono" id="cSoapSave">—</td><td class="mono" style="color:var(--accent-2); font-weight:700" id="cMuonSave">—</td></tr>
             </tbody>
           </table>
         </div>
@@ -154,6 +162,25 @@
       <a href="tokenizers.html">Part 3: Tokenizers by the Numbers →</a>
     </div>
 
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (12)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
+<li><a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
+<li><a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
+<li><a href="https://arxiv.org/abs/2405.18392">Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations (arXiv 2405.18392)</a></li>
+<li><a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
+<li><a href="https://arxiv.org/abs/2409.12517">Scaling FP8 training to trillion-token LLMs (arXiv 2409.12517)</a></li>
+<li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
+<li><a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
+<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
+<li><a href="https://arxiv.org/abs/2606.27153">DMuon: Efficient Distributed Muon Training with Near-Adam Overhead (arXiv 2606.27153)</a></li>
+<li><a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
+<li><a href="https://arxiv.org/abs/2609.35701">MeqMuon: Matrix-Equilibrating Muon for LLM Pretraining (arXiv 2609.35701)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+    <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.</p>
     <footer>
       <div>Open-Pretrain · 159-Paper Offline Archive</div>
       <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
@@ -171,6 +198,7 @@
     });
 
     function fmtMoney(x) {
+      if (x < 0) return "−" + fmtMoney(-x);
       if (x >= 1e6) return "$" + (x / 1e6).toFixed(2) + "M";
       if (x >= 1e3) return "$" + Math.round(x).toLocaleString();
       return "$" + x.toFixed(2);
@@ -184,6 +212,8 @@
       const tokT = Math.pow(10, parseFloat($("optTokens").value));
       const batchTok = Math.pow(10, parseFloat($("optBatch").value));
       const gain = parseFloat($("muonGain").value);
+      const soapGain = parseFloat($("soapGain").value);
+      $("soapGainVal").textContent = soapGain.toFixed(2) + "×";
       const usdHr = parseFloat($("optCostHr").value);
 
       $("optParamsVal").textContent = nB >= 1 ? nB.toFixed(nB >= 10 ? 0 : 1) + " B" : Math.round(nB * 1000) + " M";
@@ -196,16 +226,16 @@
       const dModel = Math.round(1800 * Math.pow(nB, 0.38));
       const nsPct = (4 * dModel / batchTok) * 100;
 
-      const adamVram = (nB * 1e9 * 16) / (1024 ** 3);
-      const soapVram = (nB * 1e9 * 17) / (1024 ** 3);
-      const muonVram = (nB * 1e9 * 12) / (1024 ** 3);
+      const adamVram = (nB * 1e9 * 16) / 1e9;
+      const soapVram = (nB * 1e9 * 17) / 1e9;
+      const muonVram = (nB * 1e9 * 12) / 1e9;
 
       const sustained = 989e12 * 0.45 * 3600; // H100 BF16 @ 45% MFU
       const adamFlops = 6 * nB * 1e9 * tokT * 1e12;
       const adamCost = (adamFlops / sustained) * usdHr;
 
-      const soapTok = tokT / 1.5;
-      const soapCost = (adamCost / 1.5) * 1.035;
+      const soapTok = tokT / soapGain;
+      const soapCost = (adamCost / soapGain) * 1.035;
 
       const muonTok = tokT / gain;
       const muonCost = (adamCost / gain) * (1 + nsPct / 100);
@@ -220,8 +250,8 @@
       $("cAdamCost").textContent = fmtMoney(adamCost);
       $("cSoapCost").textContent = fmtMoney(soapCost);
       $("cMuonCost").textContent = fmtMoney(muonCost);
-      $("cSoapSave").textContent = fmtMoney(Math.max(0, adamCost - soapCost));
-      $("cMuonSave").textContent = fmtMoney(Math.max(0, adamCost - muonCost));
+      $("cSoapSave").textContent = fmtMoney(adamCost - soapCost);
+      $("cMuonSave").textContent = fmtMoney(adamCost - muonCost);
       $("cNsFormula").textContent = `4 × ${dModel.toLocaleString()} / ${(batchTok/1e6).toFixed(1)}M = ${nsPct.toFixed(2)}%`;
     }
 

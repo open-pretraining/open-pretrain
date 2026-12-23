@@ -128,7 +128,7 @@
           </div>
         </div>
         <div class="callout" style="margin:0;">
-          <strong>Rule of thumb:</strong> Once <code>V &gt; 65,535</code>, token IDs overflow <code>uint16</code> and require <code>uint32</code> (4 bytes/token on disk instead of 2) unless you bit-pack or compress shards.
+          <strong>Rule of thumb:</strong> Once <code>V &gt; 65,536</code>, token IDs overflow <code>uint16</code> and require <code>uint32</code> (4 bytes/token on disk instead of 2) unless you bit-pack or compress shards.
         </div>
       </div>
     </div>
@@ -155,6 +155,19 @@
       <a href="attention-and-kernels.html">Part 4: Attention &amp; Kernels by the Numbers →</a>
     </div>
 
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (6)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units (arXiv 1508.07909)</a></li>
+<li><a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
+<li><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
+<li><a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
+<li><a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
+<li><a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+    <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.</p>
     <footer>
       <div>Open-Pretrain · 159-Paper Offline Archive</div>
       <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
@@ -196,7 +209,7 @@
       const baseTokensT = (rawBytes / 3.8) / 1e12;
       const pctSaved = (1 - tokensT / baseTokensT) * 100;
 
-      const idBytes = V > 65535 ? 4 : 2;
+      const idBytes = V > 65536 ? 4 : 2;
       const diskTb = (tokensT * 1e12 * idBytes) / 1e12;
 
       $("tEmbParams").textContent = fmtP(emb);
@@ -205,7 +218,7 @@
       $("tCorpusTok").textContent = tokensT.toFixed(2) + " T";
       $("tCorpusSave").textContent = pctSaved > 0.5 ? `${pctSaved.toFixed(0)}% fewer tokens vs. 50k BPE` : "Baseline 50k BPE compression";
       $("tDiskSize").textContent = diskTb.toFixed(1) + " TB";
-      $("tDiskNote").textContent = idBytes === 4 ? "uint32 (4 B/tok since V > 65,535)" : "uint16 (2 B/tok since V ≤ 65,535)";
+      $("tDiskNote").textContent = idBytes === 4 ? "uint32 (4 B/tok since V > 65,536)" : "uint16 (2 B/tok since V ≤ 65,536)";
     }
 
     document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));

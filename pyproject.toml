@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "open-pretrain"
 version = "0.1.0"
-description = "Hackable 2026 LLM pretraining stack (RoPE + GQA + QK-Norm + SwiGLU + Muon + WSD), PersonalLLM tooling, 113-paper arXiv archive, and Pretraining by the Numbers."
+description = "Hackable 2026 LLM pretraining stack (RoPE + GQA + QK-Norm + SwiGLU + Muon + WSD), PersonalLLM tooling, 159-paper arXiv archive, and Pretraining by the Numbers."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

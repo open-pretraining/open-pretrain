@@ -1,92 +1,96 @@
 # open-pretrain
 
-> **License:** [The NoClaude Reciprocal Open Pretraining License (NROPL v1.0)](LICENSE) — MIT-equivalent freedom for everyone participating in open research in good faith; revoked for any frontier lab that blocks or intentionally degrades its public models on LLM pretraining while keeping uncapped internal models for itself (automatically restored the day they restore parity).
+[Open Pretraining](https://openpretrain.ai) · [Research catalog](CATALOG.md) · [Training presets](configs/)
 
-An open, self-contained LLM pretraining engineering repository containing:
+Estimate what it takes to train a language model, trace the assumptions to research, and test them in a small PyTorch run.
 
-1. **5-Part Interactive "By the Numbers" Web Series (`website/`)** — zero-dependency HTML/JS pages with live calculators + Markdown editions ready for any static site:
-   - **Part 1:** [Pretraining by the Numbers](website/index.html) ([Markdown](website/pretraining-by-the-numbers.md)) — live FLOP, VRAM, cost, and compounding compute-multiplier calculator.
-   - **Part 2:** [Optimizers by the Numbers](website/optimizers.html) ([Markdown](website/optimizers-by-the-numbers.md)) — AdamW vs. SOAP vs. Muon memory, Newton-Schulz FLOPs, and 100M-token batch stability.
-   - **Part 3:** [Tokenizers by the Numbers](website/tokenizers.html) ([Markdown](website/tokenizers-by-the-numbers.md)) — BPE vs. SuperBPE vs. Byte Latent Transformer (BLT) & H-Net + embedding tax calculator.
-   - **Part 4:** [Attention & Kernels by the Numbers](website/attention-and-kernels.html) ([Markdown](website/attention-and-kernels-by-the-numbers.md)) — GQA, DeepSeek MLA, 5:1 sliding window, NSA, FlashAttention 1–4 + live KV-cache calculator.
-   - **Part 5:** [Post-Training, RLVR & Personal LLMs by the Numbers](website/post-training-and-personal-llms.html) ([Markdown](website/post-training-and-personal-llms-by-the-numbers.md)) — GRPO/DAPO/Dr. GRPO/GSPO rollout math + PersonalLLM (`arXiv:2409.20296`) economics.
-2. **Modern 2026 PyTorch Pretraining Stack (`src/` & `configs/`)** — clean, hackable Transformer (`RMSNorm` + `RoPE` + `GQA` + `QK-Norm` + `SwiGLU` + Flash SDPA + optional `MTP` + `z-loss`), **Muon + AdamW** hybrid optimizer, **WSD** schedule, and live `FLOP / MFU / VRAM / $/1B-token` telemetry.
-3. **PersonalLLM (`arXiv:2409.20296`) Toolkit (`src/personalize.py`)** — Winning-Only ICL prompt retrieval, reverse reward-ensemble weight fitting on the probability simplex, and DPO/KTO JSONL exporters.
-4. **159-Paper Verified Offline arXiv Research Library (`CATALOG.md`, `manifest.json`, `scripts/`)** — every paper across pretraining data, tokenizers, architectures, optimizers/precision, scaling laws, GPU kernels/systems, RLVR/post-training, frontier technical reports, and PersonalLLM.
+**Every important number should be traceable to a paper, derivable from an equation, or reproducible through an experiment.**
 
----
+## By the Numbers
 
-## Quickstart
+Open [the calculator](website/index.html) in a browser. All five pages run locally without a build step.
 
-### 1. Open the 5-Part Interactive "By the Numbers" Site
+| Guide | What you can explore | Markdown |
+|---|---|---|
+| [Pretraining](website/index.html) | Parameters, tokens, FLOPs, static memory, runtime and cost | [Read](website/pretraining-by-the-numbers.md) |
+| [Optimizers](website/optimizers.html) | AdamW, SOAP and Muon under different token budgets | [Read](website/optimizers-by-the-numbers.md) |
+| [Tokenizers](website/tokenizers.html) | Vocabulary size, embedding cost and shard storage | [Read](website/tokenizers-by-the-numbers.md) |
+| [Attention and kernels](website/attention-and-kernels.html) | KV-cache memory and attention variants | [Read](website/attention-and-kernels-by-the-numbers.md) |
+| [Post-training and personal LLMs](website/post-training-and-personal-llms.html) | Rollout budgets and personalization | [Read](website/post-training-and-personal-llms-by-the-numbers.md) |
+
+The budget calculator estimates training FLOPs as `6 × active parameters × tokens`. Its multipliers are hypothetical and start at 1×. Combining them assumes independent gains. Only a controlled experiment can establish the resulting validation loss.
+
+We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
+
+## Run a smoke test
+
+From the repository root, use Python 3.10+ and uv. The runner selects CUDA, Apple Silicon MPS or CPU. Synthetic data exercises the training loop without downloading a corpus.
+
 ```bash
-open website/index.html
+uv run --extra train python -m src.train --synthetic --tiny-debug --steps 10
+uv run --extra train python -m unittest discover -s tests -v
 ```
 
-### 2. Materialize & Search the 159-Paper Offline arXiv Archive (~422 MB)
+## Train on your own data
+
+The [model](src/model.py) uses RMSNorm, RoPE, grouped-query attention, QK normalization, SwiGLU and optional multi-token prediction. The single-device [trainer](src/train.py) supports hybrid Muon + AdamW or pure AdamW, with WSD or cosine scheduling.
+
+| Preset | Parameters | Training tokens | Vocabulary | Default shard type |
+|---|---:|---:|---:|---|
+| [Nano](configs/nano_124m.json) | 123,883,776 | 2,516,582,400 | 50,304 | uint16 |
+| [Small](configs/small_500m.json) | 500,272,800 | 25,165,824,000 | 50,304 | uint16 |
+| [Medium](configs/medium_1b.json) | 1,099,243,936 | 20,027,801,600 | 128,256 | uint32 |
+
+Parameter counts include tied weights once. Training tokens equal batch size × gradient accumulation × sequence length × steps. The loader samples windows with replacement, so the number of unique tokens can be lower. The trainer estimates matrix FLOPs including attention and auxiliary projections. Its static memory estimate counts each optimizer's buffers separately.
+
+Prepare two headerless binary files of consecutive token IDs using the same tokenizer. Split documents before tokenization to keep validation independent. Each file needs at least `seq_len + 1` IDs. The example assumes you already have the two shards shown below.
+
 ```bash
-# Verify all 159 arXiv IDs against the arXiv API
+uv run --extra train python -m src.train \
+  --config configs/nano_124m.json \
+  --data data/fineweb_edu_train.bin --val-data data/fineweb_edu_val.bin \
+  --optimizer muon --schedule wsd --seed 42 \
+  --eval-every 500 --eval-batches 10 \
+  --save-dir checkpoints/nano-muon --save-every 500
+```
+
+- Use `--data-dtype uint32` if you stored a small vocabulary in 32-bit shards. Both files must have the selected width. Auto mode uses the configured vocabulary size. Raw files contain no type metadata.
+- Validation samples the same held-out windows at each evaluation and at the final step. Compare `val_ce` across runs with the same tokenizer. Training loss can include z-loss and auxiliary predictions.
+- To compare optimizers, repeat the command with `--optimizer adamw --save-dir checkpoints/nano-adamw`. Keep the seed, data, schedule and token budget fixed.
+- Add `--compile` to enable compilation on CUDA. Set `--gpu-hour-usd` to your rental rate for the throughput-based cost estimate.
+
+### Recover an interrupted run
+
+Repeat the training command with `--resume checkpoints/nano-muon/checkpoint.pt`. Keep the same training options and data file. The checkpoint stores the model, optimizer buffers, completed step, schedule settings and sampling state. The runner treats `--steps` as the total target. Changing it recalculates the remaining learning rates.
+
+With real data, the trainer saves every 500 steps by default and at completion. Each save atomically replaces `checkpoint.pt`. Use a separate directory per experiment. Without `--save-dir`, real runs create a fresh directory under `checkpoints/`. Synthetic runs save only when requested.
+
+The preset shapes changed after commit `7c3354c`. For older weights, use the `model_cfg` stored in their checkpoint. Those files lack the optimizer and sampling state required for resume.
+
+## Search the research archive
+
+The [catalog](CATALOG.md) and [manifest](manifest.json) cover 159 papers. Download the [plain text corpus](corpus/abstracts.txt) or [JSON Lines corpus](corpus/abstracts.jsonl) for local search. The [arXiv API terms](https://info.arxiv.org/help/api/tou.html) make descriptive metadata, including abstracts, available under CC0. Paper rights remain with their respective holders. This repository links to arXiv and excludes both PDFs and full-text extractions. Before sharing a paper, check the license on its abstract page. The optional download script is for local research. Install `pdftotext` for text extraction.
+
+```bash
+# Check metadata, reusing cached entries and querying arXiv for missing titles
 python3 scripts/fetch_papers.py --verify-only
-
-# Download all 159 PDFs + extract searchable UTF-8 .txt files (requires pdftotext)
 python3 scripts/fetch_papers.py
-
-# Search locally across all 159 extracted papers
 python3 scripts/search_corpus.py "MuonClip"
 python3 scripts/search_corpus.py "Smooth-SwiGLU|NVFP4" --regex
 ```
 
-### 3. Run the PersonalLLM (`arXiv:2409.20296`) Toolkit (Zero GPU Required)
+## Personalization
+
+See the [personal LLM guide](guides/personal-llm-and-pretraining-guide.md) and [PersonalLLM toolkit](src/personalize.py) for prompt retrieval, reward fitting, and DPO/KTO export.
+
 ```bash
-python3 src/personalize.py --demo
+uv run python -m src.personalize --demo
 ```
 
-### 4. Run a Pretraining Smoke Test or Train a Modern 124M–1B Model
-```bash
-# Instant smoke test via uv (works on CUDA, Apple Silicon MPS, or CPU)
-uv run --with torch --with numpy python3 -m src.train \
-  --synthetic --tiny-debug --steps 10 --optimizer muon --schedule wsd
+## License
 
-# Train the 124M modern preset on a tokenized uint16 .bin shard
-uv run --with torch --with numpy python3 -m src.train \
-  --config configs/nano_124m.json --data data/fineweb_edu_train.bin --compile
-```
+[NoClaude Reciprocal Open Pretraining License (NROPL v1.0)](LICENSE). Section 2 sets out the reciprocal parity condition.
 
----
+## Refresh the bibliography
 
-## Repository Structure
-
-```text
-open-pretrain/
-├── LICENSE                                         # NROPL v1.0 ("The NoClaude License")
-├── pyproject.toml                                  # Python package metadata
-├── CATALOG.md                                      # Master annotated index of all 159 verified arXiv papers
-├── manifest.json                                   # Machine-readable metadata for all 159 papers
-├── configs/
-│   ├── nano_124m.json                              # 124M (~$3-$10 Chinchilla run on H100)
-│   ├── small_500m.json                             # 500M (~$120-$150 @ 25B tokens)
-│   └── medium_1b.json                              # 1.1B (~$200 Chinchilla / ~$2k overtrained)
-├── src/
-│   ├── model.py                                    # 2026-spec Transformer (RoPE, GQA, QK-Norm, SwiGLU, MTP, FLOP counter)
-│   ├── muon.py                                     # Muon (Newton-Schulz5 + RMS matching) + Hybrid AdamW builder
-│   ├── schedule.py                                 # WSD (Warmup-Stable-Decay) & Cosine schedules
-│   ├── train.py                                    # Pretraining loop with live By-the-Numbers telemetry
-│   └── personalize.py                              # PersonalLLM (2409.20296) Winning-Only ICL + reward fitting + DPO/KTO export
-├── scripts/
-│   ├── fetch_papers.py                             # Idempotent arXiv API verifier, PDF downloader & pdftotext extractor
-│   └── search_corpus.py                            # Fast local regex/keyword search across all 159 extracted papers
-├── guides/
-│   └── personal-llm-and-pretraining-guide.md       # Deep dive on PersonalLLM + end-to-end pretraining decision matrix
-└── website/
-    ├── style.css                                   # Shared responsive light/dark technical editorial stylesheet
-    ├── index.html                                  # Part 1: Pretraining by the Numbers (+ live budget & CM calculator)
-    ├── optimizers.html                             # Part 2: Optimizers by the Numbers (+ AdamW/SOAP/Muon comparator)
-    ├── tokenizers.html                             # Part 3: Tokenizers by the Numbers (+ vocab tax & compression calculator)
-    ├── attention-and-kernels.html                  # Part 4: Attention & Kernels by the Numbers (+ KV-cache calculator)
-    ├── post-training-and-personal-llms.html        # Part 5: RLVR & Personal LLMs by the Numbers (+ RLVR rollout calculator)
-    ├── pretraining-by-the-numbers.md               # Part 1 Markdown edition
-    ├── optimizers-by-the-numbers.md                # Part 2 Markdown edition
-    ├── tokenizers-by-the-numbers.md                # Part 3 Markdown edition
-    ├── attention-and-kernels-by-the-numbers.md     # Part 4 Markdown edition
-    └── post-training-and-personal-llms-by-the-numbers.md  # Part 5 Markdown edition
-```
+Run `python3 scripts/build_references.py` after changing the manifest or adding an arXiv ID to a guide. It rebuilds the catalog, source lists and both abstract files from cached metadata. The project license applies to our original work. The arXiv metadata in the corpus remains [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

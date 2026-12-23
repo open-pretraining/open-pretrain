@@ -1,6 +1,6 @@
 ---
 title: "LLM Pretraining by the Numbers"
-subtitle: "Every FLOP, byte, token, watt, and dollar between raw text and a frontier model—verified from primary papers (2020–2026)."
+subtitle: "Estimate training budgets with equations, worked examples and published runs."
 date: 2026-12-22
 ---
 
@@ -8,7 +8,7 @@ date: 2026-12-22
 
 Modern large language models feel mysterious until you put them on a spreadsheet. Underneath the hype, pretraining an LLM is governed by a surprisingly small set of physical and mathematical laws: how many floating-point operations a matrix multiply takes, how many bytes an optimizer keeps in HBM, how fast a GPU moves bits across NVLink, and how many unique tokens exist on the public internet.
 
-This is a concrete, equation-first field guide to **pretraining by the numbers**—covering everything from a **$10 weekend run** on a single GPU to **trillion-parameter frontier runs**. Every benchmark figure below is pulled directly from primary arXiv technical reports (Chinchilla, Llama 3, DeepSeek-V3, OLMo 2/3, SmolLM2, Gemma 3, Qwen3, Kimi K2, Muon, SuperBPE, and FlashAttention-3/4).
+This guide combines reported results with back-of-the-envelope estimates. The [interactive budget calculator](index.html) uses the same 6ND approximation as the examples below. Estimates depend on hardware utilization, context length and the training recipe.
 
 ---
 
@@ -22,7 +22,7 @@ This is a concrete, equation-first field guide to **pretraining by the numbers**
 | **Chinchilla compute-optimal ratio** | **$D \approx 20 N$** tokens | Minimum training loss per FLOP; almost nobody stops here anymore. |
 | **2025–2026 overtraining ratio** | **$D \approx 200 N \text{ to } 6{,}500 N$** | Small models are aggressively overtrained to slash inference cost (SmolLM2 1.7B: 6,470 tok/param). |
 | **Static training VRAM (AdamW + BF16)** | **~16 bytes / parameter** | 2B weights + 2B grads + 4B FP32 master + 8B AdamW states ($m, v$), *before* activations. |
-| **Static training VRAM (Muon + BF16)** | **~12 bytes / parameter** | Drops AdamW's second moment ($v$) on 2D matrices—25% less optimizer memory + ~2× compute efficiency. |
+| **Static training VRAM (Muon + BF16)** | **~12 bytes / parameter** | Removing the second moment saves 4 bytes per Muon weight. AdamW weights still use 16 bytes each. |
 | **H100 SXM peak dense compute** | **989 TFLOPs/s** (BF16) / **1,979 TFLOPs/s** (FP8) | 80 GB HBM3 @ 3.35 TB/s; 700 W TDP; ~$2–$3/hr rented. |
 | **B200 SXM peak dense compute** | **~2,250 TFLOPs/s** (BF16) / **~4,500 TFLOPs/s** (FP8) | 192 GB HBM3e @ 8 TB/s; ~1,000 W TDP; FP4 tensor cores unlock ~9 PFLOPs/s. |
 | **Realistic cluster MFU** | **35% – 55%** | Model FLOPs Utilization: real useful FLOPs / hardware peak. |
@@ -47,7 +47,7 @@ Before a single matrix multiply happens, raw internet text is filtered, deduplic
 
 ### How Much Data Is Enough?
 - **The public web is noisy:** Raw Common Crawl contains hundreds of trillions of tokens (*DCLM* `2406.11794` starts from 240T), but aggressive heuristic + MinHash deduplication + model-based quality filtering (*FineWeb* `2406.17557`, *Nemotron-CC* `2412.02595`) typically leaves **10T–30T high-value unique tokens**.
-- **Quality beats raw volume:** Training on classifier-filtered web text (e.g., FineWeb-Edu, DCLM-baseline) routinely acts as a **2×–5× compute multiplier** compared to unfiltered crawl.
+- **Quality beats raw volume:** Compare filtered and unfiltered text at the same budget on held-out data. The benefit depends on the domains and quality of the starting corpus.
 - **The 4-epoch rule (`arXiv:2305.16264`, `2605.01640`):** Repeating clean data up to **4 epochs** behaves almost identically to fresh data; past ~4 epochs, extra copies contribute rapidly decaying value unless diversified with synthetic rewrites.
 - **Two-stage curriculum (Annealing / Mid-training):** Modern runs don't use one static dataset. Using a **Warmup-Stable-Decay (WSD)** schedule (*MiniCPM* `2404.06395`):
   - **90–95% of tokens:** Constant learning rate on broad web + code + books.
@@ -73,7 +73,7 @@ With $d_{\text{ff}} = \frac{8}{3}d$ and standard GQA ($g = 4$):
 
 | Model Scale | $L$ | $d$ | $V$ | Embeddings | Transformer Layers | Active / Total Params |
 |---|---:|---:|---:|---:|---:|---|
-| **Nano (124M)** | 12 | 768 | 50k (tied) | 38M (31%) | 85M (69%) | **124M / 124M** |
+| **Nano (124M)** | 12 | 768 | 50k (tied) | 38.6M (31%) | 85.3M (69%) | **124M / 124M** |
 | **Small (1.7B, SmolLM2)** | 24 | 2,048 | 49k (tied) | 100M (6%) | 1.6B (94%) | **1.7B / 1.7B** |
 | **Mid (8B, Llama 3)** | 32 | 4,096 | 128k (untied) | 1.05B (13%) | 7.0B (87%) | **8.0B / 8.0B** |
 | **Large (70B, Llama 3)** | 80 | 8,192 | 128k (untied) | 2.1B (3%) | 68.5B (97%) | **70.6B / 70.6B** |
@@ -108,18 +108,18 @@ $$C \approx 6 \cdot N_{\text{active}} \cdot D$$
 | **DeepSeek-V3 (671B MoE)** | 37B | 14.8T | $\sim 3.3 \times 10^{24}$ | 440,000× |
 | **Llama 3 405B (Dense)** | 405B | 15.6T | **$3.8 \times 10^{25}$** | 5,000,000× |
 
-### The Real Secret: Compute Multipliers Compound
-Raw FLOPs are only half the story. An **algorithmic compute multiplier (CM)** achieves the same validation loss with fewer FLOPs—and independent multipliers **multiply**:
+### How to interpret hypothetical gains
 
-| Lever | Typical Compute Multiplier | Primary Paper |
-|---|---:|---|
-| **Data filtering + deduplication** (FineWeb-Edu / DCLM vs raw crawl) | **2× – 5×** | `2406.17557`, `2406.11794` |
-| **Fine-grained MoE** (active vs dense equivalent quality) | **3× – 6×** | `2401.06066`, `2402.07871` |
-| **Muon / SOAP optimizers** (vs tuned AdamW) | **~1.5× – 2×** | `2502.16982`, `2607.20548` |
-| **FP8 / FP4 training throughput** (vs BF16 on Hopper/Blackwell) | **1.5× – 2×** | `2412.19437`, `2505.19115` |
-| **SuperBPE / better tokenization** (fewer tokens per byte) | **~1.3× – 1.5×** | `2503.13423` |
+The calculator starts at **1×**. For example, selecting 2.5× for filtering and 1.8× for Muon gives a hypothetical 4.5× baseline compute budget if both gains transfer independently. Neither training cost nor predicted runtime changes when you select these options.
 
-Stack even three conservative $2\times$ multipliers and you get an **$8\times$ reduction in chips required** to reach the same loss. That's why DeepSeek-V3 matched dense 400B-class models with **~10× fewer FLOPs** than Llama 3 405B—and why frontier labs treat algorithmic efficiency as their crown jewel.
+The [Moonlight paper](https://arxiv.org/abs/2502.16982) reports roughly 2× compute efficiency versus AdamW in its compute-optimal scaling experiments. A different training budget, optimizer tuning or dataset can change that result. To test the combined effect, measure held-out loss for four runs with the same architecture and token budget.
+
+| Data | AdamW | Muon |
+|---|---|---|
+| Original | Baseline | Optimizer change |
+| Filtered | Data change | Both changes |
+
+Compare FLOPs to reach a common loss on an identical evaluation set. Track throughput separately. Changing tokenizers also changes the unit of loss, so compare bits per byte on the same text in that case.
 
 ---
 
@@ -215,12 +215,12 @@ From DeepSeek-V3's exact cost table (`2412.19437`, assuming $2/H800-hr):
 
 ## 8. What Does It Actually Cost? (From Weekend Project to Frontier)
 
-Assuming rented H100 SXM @ **~$2.50/GPU-hr** (BF16 @ 45% MFU ≈ 445 TFLOPs/s; FP8/Muon cuts costs roughly ~1.5×–3×):
+Illustrative estimates assume an H100 SXM at **$2.50/GPU-hour** and 45% BF16 utilization (about 445 TFLOPs/s). Your measured throughput may differ.
 
 | Tier | Model & Tokens | Total FLOPs | H100-Hours (BF16) | Approx. Cloud Cost | What You Get |
 |---|---|---:|---:|---:|---|
-| **1. Educational Nano** | 124M × 2.5B (Chinchilla) | $1.9 \times 10^{18}$ | ~1.2 hrs | **~$3 – $10** | Working miniature LLM; full intuition for loss curves, AdamW vs Muon, tokenization. |
-| **2. Serious Small** | 500M × 25B (50 tok/param) | $7.5 \times 10^{19}$ | ~47 hrs | **~$120 – $150** | Coherent domain specialist; tests FSDP & WSD annealing. |
+| **1. Educational Nano** | 124M × 2.5B (Chinchilla) | $1.9 \times 10^{18}$ | ~1.2 hrs | **~$2.92** | Working miniature LLM; full intuition for loss curves, AdamW vs Muon, tokenization. |
+| **2. Serious Small** | 500M × 25B (50 tok/param) | $7.5 \times 10^{19}$ | ~47 hrs | **~$118** | Explore WSD annealing and auxiliary predictions. |
 | **3. Chinchilla 1B** | 1B × 20B | $1.2 \times 10^{20}$ | ~75 hrs | **~$190 – $250** | Classic 1B baseline; ~9 hours on an 8×H100 box. |
 | **4. Overtrained 1B** | 1B × 200B | $1.2 \times 10^{21}$ | ~750 hrs | **~$1,900 – $2,500** | Strong small model (good local autocomplete / router). |
 | **5. Chinchilla 8B** | 8B × 160B | $7.7 \times 10^{21}$ | ~4,800 hrs | **~$12,000** | Solid 8B base, though well behind 15T-overtrained Llama 3 8B. |
@@ -233,9 +233,11 @@ Assuming rented H100 SXM @ **~$2.50/GPU-hr** (BF16 @ 45% MFU ≈ 445 TFLOPs/s; F
 
 ## 9. Copy-Paste Pretraining Calculator (Python)
 
-Drop this into a terminal—or port it into an interactive JS widget on your site—to sanity-check any pretraining run:
+The examples use decimal GB and reserve 20% of each 80 GB GPU. The Muon memory estimate is a lower bound for a hybrid optimizer.
 
 ```python
+import math
+
 def pretraining_budget(
     active_params_b: float,     # Active parameters in billions (e.g., 1.0 or 37.0)
     total_params_b: float,      # Total parameters in billions (same as active if dense)
@@ -255,7 +257,7 @@ def pretraining_budget(
     cost_usd = gpu_hours * gpu_hour_usd
 
     bytes_per_param = 16 if optimizer == "adamw" else 12
-    static_vram_gb = (N_tot * bytes_per_param) / (1024**3)
+    static_vram_gb = (N_tot * bytes_per_param) / 1e9
     tok_per_active_param = D / N_act
 
     return {
@@ -265,12 +267,12 @@ def pretraining_budget(
         "gpu_hours": round(gpu_hours, 1),
         "est_cost_usd": round(cost_usd, 2),
         "static_vram_gb_no_activations": round(static_vram_gb, 1),
-        "min_80gb_gpus_for_static_state": int(static_vram_gb // 65) + 1,
+        "min_80gb_gpus_for_static_state": math.ceil(static_vram_gb / 64),
     }
 
 # Examples:
 # 124M Nano on 2.5B tokens:
-print("Nano 124M:", pretraining_budget(0.124, 0.124, 0.0025))
+print("Nano 124M:", pretraining_budget(0.123883776, 0.123883776, 0.0025165824))
 # 1B Chinchilla on 20B tokens:
 print("Chinchilla 1B:", pretraining_budget(1.0, 1.0, 0.02))
 # 8B Overtrained on 1T tokens (H100 FP8):
@@ -287,3 +289,62 @@ print("8B x 1T (FP8):", pretraining_budget(8.0, 8.0, 1.0, peak_tflops=1979.0, mf
 - **Kernels & Systems:** FlashAttention 1–4 (`2205.14135`, `2307.08691`, `2407.08608`, `2603.05451`), Megatron-LM (`1909.08053`, `2104.04473`, `2205.05198`), ZeRO (`1910.02054`), TorchTitan (`2410.06511`), Ring Attention (`2310.01889`).
 - **Frontier Recipes:** MiniCPM (`2404.06395`), Llama 3 (`2407.21783`), DeepSeek-V3 (`2412.19437`), OLMo 2 (`2501.00656`), SmolLM2 (`2502.02737`), Gemma 3 (`2503.19786`), Qwen3 (`2505.09388`), Kimi K2 (`2507.20534`), Olmo 3 (`2512.13961`).
 - **Personalization:** PersonalLLM (`2409.20296`), PRISM (`2404.16019`), LoRA (`2106.09685`), QLoRA (`2305.14314`), GAP-DPO (`2610.00061`), Personalized GRPO (`2603.10009`).
+
+---
+
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (49)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (arXiv 1711.05101)</a></li>
+<li><a href="https://arxiv.org/abs/1909.08053">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (arXiv 1909.08053)</a></li>
+<li><a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (arXiv 1910.02054)</a></li>
+<li><a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models (arXiv 2001.08361)</a></li>
+<li><a href="https://arxiv.org/abs/2104.04473">Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM (arXiv 2104.04473)</a></li>
+<li><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models (arXiv 2106.09685)</a></li>
+<li><a href="https://arxiv.org/abs/2203.03466">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (arXiv 2203.03466)</a></li>
+<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models (arXiv 2203.15556)</a></li>
+<li><a href="https://arxiv.org/abs/2205.05198">Reducing Activation Recomputation in Large Transformer Models (arXiv 2205.05198)</a></li>
+<li><a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
+<li><a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)</a></li>
+<li><a href="https://arxiv.org/abs/2305.16264">Scaling Data-Constrained Language Models (arXiv 2305.16264)</a></li>
+<li><a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
+<li><a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context (arXiv 2310.01889)</a></li>
+<li><a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models (arXiv 2310.18313)</a></li>
+<li><a href="https://arxiv.org/abs/2401.00448">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (arXiv 2401.00448)</a></li>
+<li><a href="https://arxiv.org/abs/2402.00159">Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research (arXiv 2402.00159)</a></li>
+<li><a href="https://arxiv.org/abs/2402.07871">Scaling Laws for Fine-Grained Mixture of Experts (arXiv 2402.07871)</a></li>
+<li><a href="https://arxiv.org/abs/2404.06395">MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (arXiv 2404.06395)</a></li>
+<li><a href="https://arxiv.org/abs/2404.16019">The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models (arXiv 2404.16019)</a></li>
+<li><a href="https://arxiv.org/abs/2406.11794">DataComp-LM: In search of the next generation of training sets for language models (arXiv 2406.11794)</a></li>
+<li><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (arXiv 2406.17557)</a></li>
+<li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
+<li><a href="https://arxiv.org/abs/2407.13623">Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (arXiv 2407.13623)</a></li>
+<li><a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models (arXiv 2407.21783)</a></li>
+<li><a href="https://arxiv.org/abs/2409.11321">SOAP: Improving and Stabilizing Shampoo using Adam (arXiv 2409.11321)</a></li>
+<li><a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
+<li><a href="https://arxiv.org/abs/2410.06511">TorchTitan: One-stop PyTorch native solution for production ready LLM pre-training (arXiv 2410.06511)</a></li>
+<li><a href="https://arxiv.org/abs/2411.04330">Scaling Laws for Precision (arXiv 2411.04330)</a></li>
+<li><a href="https://arxiv.org/abs/2412.02595">Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595)</a></li>
+<li><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer: Patches Scale Better Than Tokens (arXiv 2412.09871)</a></li>
+<li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
+<li><a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious (arXiv 2501.00656)</a></li>
+<li><a href="https://arxiv.org/abs/2502.02737">SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model (arXiv 2502.02737)</a></li>
+<li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
+<li><a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
+<li><a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
+<li><a href="https://arxiv.org/abs/2505.02222">Practical Efficiency of Muon for Pretraining (arXiv 2505.02222)</a></li>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report (arXiv 2505.09388)</a></li>
+<li><a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs (arXiv 2505.19115)</a></li>
+<li><a href="https://arxiv.org/abs/2507.07955">Dynamic Chunking for End-to-End Hierarchical Sequence Modeling (arXiv 2507.07955)</a></li>
+<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
+<li><a href="https://arxiv.org/abs/2512.13961">Olmo 3 (arXiv 2512.13961)</a></li>
+<li><a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
+<li><a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
+<li><a href="https://arxiv.org/abs/2605.01640">Prescriptive Scaling Laws for Data Constrained Training (arXiv 2605.01640)</a></li>
+<li><a href="https://arxiv.org/abs/2605.08044">Fast Byte Latent Transformer (arXiv 2605.08044)</a></li>
+<li><a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales (arXiv 2607.20548)</a></li>
+<li><a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.

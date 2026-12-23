@@ -3,7 +3,7 @@ Muon Optimizer (MomentUm Orthogonalized by Newton-Schulz) + Hybrid AdamW Builder
 
 Grounded in:
   - Muon is Scalable for LLM Training (arXiv:2502.16982): decoupled weight decay +
-    consistent RMS update scaling sqrt(max(rows, cols)) / 0.2 so Muon transfers cleanly.
+    consistent RMS update scaling 0.2 * sqrt(max(rows, cols)) so Muon transfers cleanly.
   - Kimi K2 (arXiv:2507.20534): optional weight/QK-norm stability guardrails.
   - Practical Efficiency of Muon (arXiv:2505.02222): apply Muon to 2D hidden weight
     matrices, and AdamW to embeddings, LM head, norms, and 1D vectors.
@@ -12,7 +12,7 @@ Grounded in:
 from __future__ import annotations
 
 import math
-from typing import Iterable
+from collections.abc import Iterable
 
 import torch
 from torch.optim import AdamW, Optimizer
@@ -44,8 +44,7 @@ def zeropower_via_newtonschulz5(G: torch.Tensor, steps: int = 5) -> torch.Tensor
 class Muon(Optimizer):
     """
     Muon optimizer for 2D hidden linear weight matrices.
-    Uses ~25% less optimizer state memory than AdamW (1 momentum buffer instead of m + v)
-    and delivers ~1.5-2x compute efficiency at scale (arXiv:2502.16982).
+    Stores one momentum buffer per matrix. See arXiv:2502.16982 for scaling experiments.
     """
 
     def __init__(
@@ -58,14 +57,14 @@ class Muon(Optimizer):
         ns_steps: int = 5,
         rms_match: bool = True,
     ) -> None:
-        defaults = dict(
-            lr=lr,
-            momentum=momentum,
-            nesterov=nesterov,
-            weight_decay=weight_decay,
-            ns_steps=ns_steps,
-            rms_match=rms_match,
-        )
+        defaults = {
+            "lr": lr,
+            "momentum": momentum,
+            "nesterov": nesterov,
+            "weight_decay": weight_decay,
+            "ns_steps": ns_steps,
+            "rms_match": rms_match,
+        }
         super().__init__(params, defaults)
 
     @torch.no_grad()
@@ -156,8 +155,8 @@ def build_optimizer(
     """
     Build either pure AdamW or Hybrid Muon+AdamW.
     In 'muon' mode:
-      - 2D weights inside transformer blocks -> Muon
-      - Embeddings, LM head, MTP heads, and 1D norm/bias params -> AdamW
+      - 2D weights inside transformer blocks and MTP projections -> Muon
+      - Embeddings, LM head, and 1D norm/bias params -> AdamW
     """
     seen: set[int] = set()
     muon_params: list[torch.nn.Parameter] = []

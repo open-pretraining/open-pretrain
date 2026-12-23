@@ -23,7 +23,7 @@
   <div class="container">
     <header class="hero">
       <div>
-        <div class="eyebrow">By the Numbers · Part 1 of 5 · Verified Against 159 Archived arXiv Papers</div>
+        <div class="eyebrow">By the Numbers · Part 1 of 5 · 159 archived papers</div>
         <h1>LLM Pretraining by the Numbers</h1>
         <p class="subtitle">
           Every FLOP, byte, token, watt, and dollar between raw text and a frontier model—grounded in
@@ -59,11 +59,14 @@
     <!-- Section 1: Interactive Budget & Compute Multiplier Calculator -->
     <h2><span class="num">01</span> Interactive Pretraining Budget &amp; Compute Multiplier Calculator</h2>
     <p class="section-desc">
-      Pick a real historical preset or dial in your own architecture, token horizon, hardware, and compounding algorithmic multipliers.
+      Choose a model and adjust its token budget, hardware and utilization. Cost uses 6ND and assumes perfect parallel scaling.
+      Attention, auxiliary heads, validation and checkpoint I/O can increase actual runtime.
     </p>
 
     <div class="preset-row" id="presetRow">
-      <button class="preset-btn active" data-preset="nano">Nano 124M ($3–$10)</button>
+      <button class="preset-btn active" data-preset="nano">Nano 124M</button>
+      <button class="preset-btn" data-preset="small">Small 500M</button>
+      <button class="preset-btn" data-preset="medium">Medium 1.1B</button>
       <button class="preset-btn" data-preset="chinchilla1b">Chinchilla 1B</button>
       <button class="preset-btn" data-preset="smollm2">SmolLM2 1.7B (11T)</button>
       <button class="preset-btn" data-preset="llama3_8b">Llama 3 8B (15.6T)</button>
@@ -80,7 +83,7 @@
             <label for="activeParams">Active Parameters (N<sub>active</sub>)</label>
             <span class="control-val" id="activeParamsVal">0.124 B</span>
           </div>
-          <input id="activeParams" type="range" min="-1.0" max="2.65" step="0.01" value="-0.906" />
+          <input id="activeParams" type="range" min="-1.0" max="2.65" step="any" value="-0.906" />
         </div>
 
         <div class="control-group">
@@ -88,7 +91,7 @@
             <label for="totalParams">Total Parameters (N<sub>total</sub> — raise for MoE)</label>
             <span class="control-val" id="totalParamsVal">0.124 B</span>
           </div>
-          <input id="totalParams" type="range" min="-1.0" max="3.0" step="0.01" value="-0.906" />
+          <input id="totalParams" type="range" min="-1.0" max="3.0" step="any" value="-0.906" />
         </div>
 
         <div class="control-group">
@@ -96,7 +99,7 @@
             <label for="tokensT">Training Tokens (D)</label>
             <span class="control-val" id="tokensTVal">2.5 B</span>
           </div>
-          <input id="tokensT" type="range" min="-3.0" max="1.6" step="0.01" value="-2.602" />
+          <input id="tokensT" type="range" min="-3.0" max="1.6" step="any" value="-2.602" />
         </div>
 
         <div class="two-col">
@@ -117,7 +120,7 @@
             <div class="control-head"><label for="optSelect">Optimizer</label></div>
             <select id="optSelect">
               <option value="adamw">AdamW (16 B/param)</option>
-              <option value="muon" selected>Muon + AdamW (~12 B/param)</option>
+              <option value="muon" selected>Muon (12 B/hidden param)</option>
             </select>
           </div>
         </div>
@@ -141,12 +144,14 @@
 
         <div class="control-group" style="margin-bottom:0">
           <div class="control-head">
-            <span>Compounding Algorithmic Compute Multipliers (CMs)</span>
+            <span>Hypothetical compute multipliers</span>
             <span class="control-val" id="cmTotal" style="color:var(--accent-2)">1.0×</span>
           </div>
+          <p class="kpi-sub">These examples assume independent gains. Effects can overlap or disappear.
+            Multipliers only change the scenario below. They cannot predict validation loss.</p>
           <div class="toggle-grid">
-            <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="2.5" checked /> Data Filtering <span class="tag">2.5×</span></label>
-            <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="1.8" checked /> Muon Optimizer <span class="tag">1.8×</span></label>
+            <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="2.5" /> Data Filtering <span class="tag">2.5×</span></label>
+            <label class="mult-pill"><input type="checkbox" id="muonScenario" class="cm-box" data-mult="1.8" /> Muon Optimizer <span class="tag">1.8×</span></label>
             <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="1.33" /> SuperBPE <span class="tag">1.33×</span></label>
             <label class="mult-pill"><input type="checkbox" class="cm-box" data-mult="3.0" /> Fine-Grained MoE <span class="tag">3.0×</span></label>
           </div>
@@ -173,9 +178,9 @@
               <div class="kpi-sub" id="outTokSec">—</div>
             </div>
             <div class="card" style="background:var(--surface-2); padding:0.85rem;">
-              <div class="kpi-label">Effective Equiv. Compute</div>
+              <div class="kpi-label">Hypothetical baseline FLOPs</div>
               <div class="kpi-val warn" id="outEffFlops" style="font-size:1.35rem;">—</div>
-              <div class="kpi-sub" id="outEffNote">After compounding CMs</div>
+              <div class="kpi-sub" id="outEffNote">No assumed gains</div>
             </div>
           </div>
 
@@ -198,7 +203,8 @@
 
         <div class="callout" style="margin:1rem 0 0;">
           <strong>Min GPUs for Static State:</strong> <span id="outMinGpus" style="font-family:var(--mono); font-weight:700;">—</span>
-          <span style="color:var(--muted);"> (reserving ~20% VRAM headroom for FlashAttention activations &amp; comms).</span>
+          <span style="color:var(--muted);"> (20% headroom). Muon figures are a lower bound.
+            The trainer also uses AdamW for embeddings, output weights and norms at 16 bytes per parameter.</span>
         </div>
       </div>
     </div>
@@ -221,14 +227,14 @@
           <tr><td>FlashAttention-4 (B200)</td><td class="mono">1,613 TF (BF16 · 71% util)</td><td><code>2603.05451</code> — Blackwell asymmetric pipeline co-design (2.7× faster than Triton).</td></tr>
           <tr><td>H100 arithmetic intensity ridge</td><td class="mono">~295 FLOPs / byte</td><td>989 TF/s ÷ 3.35 TB/s. GEMMs are compute-bound; norms/RoPE/softmax are memory-bound.</td></tr>
           <tr><td>Mega-cluster hardware failures</td><td class="mono">419 / 54 days (~7.8/day)</td><td><code>2407.21783</code> — Llama 3 405B on 16K H100s: 78% hardware faults, yet &gt;90% effective uptime.</td></tr>
-          <tr><td>Muon optimizer efficiency</td><td class="mono">~1.5× – 2× vs. AdamW</td><td><code>2502.16982</code>, <code>2507.20534</code>, <code>2607.20548</code> — scaled to 1T MoE (Kimi K2) with zero loss spikes.</td></tr>
+          <tr><td>Muon optimizer efficiency</td><td class="mono">~2× vs. AdamW</td><td><a href="https://arxiv.org/abs/2502.16982">Moonlight scaling experiments</a> under compute-optimal training. Gains depend on the setup.</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- Section 3: Frontier Runs Table -->
     <h2><span class="num">03</span> Frontier &amp; Open Pretraining Runs Compared (2022–2026)</h2>
-    <p class="section-desc">Click any column header to sort. Every number verified directly against the archived arXiv PDFs.</p>
+    <p class="section-desc">Click a column header to sort. Each row links to the paper. Ratios use the rounded counts shown here.</p>
     <div class="table-wrap">
       <table id="runsTable">
         <thead>
@@ -247,7 +253,7 @@
 
     <!-- Section 4: Cost Tiers -->
     <h2><span class="num">04</span> What Does It Actually Cost? (Laptop → Frontier)</h2>
-    <p class="section-desc">Benchmarked at $2.50/H100-hr (BF16 @ 45% MFU). FP8 + Muon typically cut costs 1.5×–3×.</p>
+    <p class="section-desc">Illustrative budgets assume $2.50 per H100-hour at 45% BF16 utilization. Measure throughput on your hardware before budgeting.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -255,8 +261,8 @@
         </thead>
         <tbody>
           <tr><td><strong>Personalization</strong></td><td class="mono">8B–32B QLoRA + DPO/KTO</td><td class="mono">~10¹⁶–10¹⁸</td><td class="mono">0.5 – 6</td><td class="mono" style="color:var(--accent-2)">$1 – $20</td><td>Real daily-driver personal assistant aligned to your taste (<code>2409.20296</code>).</td></tr>
-          <tr><td><strong>Educational Nano</strong></td><td class="mono">124M × 2.5B</td><td class="mono">1.9 × 10¹⁸</td><td class="mono">~1.2</td><td class="mono" style="color:var(--accent-2)">$3 – $10</td><td>Full hands-on mastery of loss curves, Muon vs AdamW, and tokenization.</td></tr>
-          <tr><td><strong>Serious Small</strong></td><td class="mono">500M × 25B</td><td class="mono">7.5 × 10¹⁹</td><td class="mono">~47</td><td class="mono">$120 – $150</td><td>Domain specialist; tests FSDP, WSD annealing, and MTP.</td></tr>
+          <tr><td><strong>Educational Nano</strong></td><td class="mono">124M × 2.5B</td><td class="mono">1.9 × 10¹⁸</td><td class="mono">~1.2</td><td class="mono" style="color:var(--accent-2)">~$2.92</td><td>Full hands-on mastery of loss curves, Muon vs AdamW, and tokenization.</td></tr>
+          <tr><td><strong>Serious Small</strong></td><td class="mono">500M × 25B</td><td class="mono">7.5 × 10¹⁹</td><td class="mono">~47</td><td class="mono">~$118</td><td>Explore WSD annealing and auxiliary predictions.</td></tr>
           <tr><td><strong>Chinchilla 1B</strong></td><td class="mono">1B × 20B</td><td class="mono">1.2 × 10²⁰</td><td class="mono">~75</td><td class="mono">$190 – $250</td><td>Classic 1B baseline (~9.4 hrs on 1× 8×H100 node).</td></tr>
           <tr><td><strong>Overtrained 1B</strong></td><td class="mono">1B × 200B</td><td class="mono">1.2 × 10²¹</td><td class="mono">~750</td><td class="mono">$1,900 – $2,500</td><td>Strong local autocomplete / router model.</td></tr>
           <tr><td><strong>Chinchilla 8B</strong></td><td class="mono">8B × 160B</td><td class="mono">7.7 × 10²¹</td><td class="mono">~4,800</td><td class="mono">$12,000</td><td>Solid 8B base, though behind 15T-overtrained Llama 3 8B.</td></tr>
@@ -271,6 +277,30 @@
       <a href="optimizers.html">Part 2: Optimizers by the Numbers →</a>
     </div>
 
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (17)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models (arXiv 2203.15556)</a></li>
+<li><a href="https://arxiv.org/abs/2305.16264">Scaling Data-Constrained Language Models (arXiv 2305.16264)</a></li>
+<li><a href="https://arxiv.org/abs/2401.00448">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (arXiv 2401.00448)</a></li>
+<li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
+<li><a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models (arXiv 2407.21783)</a></li>
+<li><a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
+<li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report (arXiv 2412.19437)</a></li>
+<li><a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious (arXiv 2501.00656)</a></li>
+<li><a href="https://arxiv.org/abs/2502.02737">SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model (arXiv 2502.02737)</a></li>
+<li><a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training (arXiv 2502.16982)</a></li>
+<li><a href="https://arxiv.org/abs/2503.13423">SuperBPE: Space Travel for Language Models (arXiv 2503.13423)</a></li>
+<li><a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
+<li><a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report (arXiv 2505.09388)</a></li>
+<li><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence (arXiv 2507.20534)</a></li>
+<li><a href="https://arxiv.org/abs/2512.13961">Olmo 3 (arXiv 2512.13961)</a></li>
+<li><a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
+<li><a href="https://arxiv.org/abs/2605.01640">Prescriptive Scaling Laws for Data Constrained Training (arXiv 2605.01640)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+    <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.</p>
     <footer>
       <div>
         Built from the <strong>159-paper offline arXiv archive</strong> (<code>CATALOG.md</code>) &amp; modern PyTorch stack (<code>src/</code>).
@@ -283,11 +313,13 @@
 
   <script>
     const PRESETS = {
-      nano:        { act: 0.124, tot: 0.124, tok: 0.0025, gpu: "989,80,2.50",  opt: "muon",  mfu: 45, nGpu: 1 },
+      nano:        { act: 0.123883776, tot: 0.123883776, tok: 0.0025165824, gpu: "989,80,2.50", opt: "muon", mfu: 45, nGpu: 1 },
+      small:       { act: 0.5002728, tot: 0.5002728, tok: 0.025165824, gpu: "989,80,2.50", opt: "muon", mfu: 45, nGpu: 1 },
+      medium:      { act: 1.099243936, tot: 1.099243936, tok: 0.0200278016, gpu: "989,80,2.50", opt: "muon", mfu: 45, nGpu: 1 },
       chinchilla1b:{ act: 1.0,   tot: 1.0,   tok: 0.02,   gpu: "989,80,2.50",  opt: "muon",  mfu: 45, nGpu: 8 },
       smollm2:     { act: 1.7,   tot: 1.7,   tok: 11.0,   gpu: "989,80,2.50",  opt: "adamw", mfu: 45, nGpu: 256 },
       llama3_8b:   { act: 8.0,   tot: 8.0,   tok: 15.6,   gpu: "989,80,2.50",  opt: "adamw", mfu: 42, nGpu: 1024 },
-      deepseek_v3: { act: 37.0,  tot: 671.0, tok: 14.8,   gpu: "1979,80,2.00", opt: "adamw", mfu: 40, nGpu: 2048 },
+      deepseek_v3: { act: 37.0,  tot: 671.0, tok: 14.8,   gpu: "1979,80,2.50", opt: "adamw", mfu: 40, nGpu: 2048 },
       kimi_k2:     { act: 32.0,  tot: 1000.0,tok: 15.5,   gpu: "1979,80,2.50", opt: "muon",  mfu: 40, nGpu: 2048 },
       llama3_405b: { act: 405.0, tot: 405.0, tok: 15.6,   gpu: "989,80,2.50",  opt: "adamw", mfu: 40, nGpu: 16384 },
     };
@@ -337,7 +369,7 @@
       let totB = Math.pow(10, parseFloat($("totalParams").value));
       if (totB < actB) {
         totB = actB;
-        $("totalParams").value = Math.log10(totB).toFixed(3);
+        $("totalParams").value = Math.log10(totB);
       }
       const tokT = Math.pow(10, parseFloat($("tokensT").value));
       const [peakTf, gpuVram, gpuUsd] = $("gpuSelect").value.split(",").map(Number);
@@ -351,6 +383,9 @@
       $("mfuVal").textContent = Math.round(mfu * 100) + "%";
       $("numGpusVal").textContent = nGpus.toLocaleString();
 
+      const muonScenario = $("muonScenario");
+      muonScenario.disabled = opt !== "muon";
+      if (muonScenario.disabled) muonScenario.checked = false;
       let cm = 1.0;
       document.querySelectorAll(".cm-box:checked").forEach((el) => {
         cm *= parseFloat(el.dataset.mult);
@@ -373,7 +408,7 @@
       const chinchillaX = tokPerAct / 20.0;
 
       const bpp = opt === "adamw" ? 16 : 12;
-      const staticVramGb = (nTot * bpp) / (1024 ** 3);
+      const staticVramGb = (nTot * bpp) / 1e9;
       const perGpuGb = staticVramGb / nGpus;
       const minGpus = Math.max(1, Math.ceil(staticVramGb / (gpuVram * 0.80)));
 
@@ -384,9 +419,9 @@
       $("outWall").textContent = fmtDuration(wallHours);
       $("outTokSec").textContent = `${Math.round(clusterTokSec).toLocaleString()} tok/s cluster throughput`;
       $("outEffFlops").innerHTML = fmtSci(effFlops);
-      $("outEffNote").textContent = `Same loss as ${cm.toFixed(1)}× larger dense BF16/AdamW run`;
+      $("outEffNote").textContent = cm === 1 ? "No assumed gains" : `6ND × ${cm.toFixed(2)} (hypothetical)`;
 
-      $("outVramTotal").textContent = staticVramGb >= 1024 ? (staticVramGb / 1024).toFixed(2) + " TB" : staticVramGb.toFixed(1) + " GB";
+      $("outVramTotal").textContent = staticVramGb >= 1000 ? (staticVramGb / 1000).toFixed(2) + " TB" : staticVramGb.toFixed(1) + " GB";
       $("outVramPerGpu").textContent = perGpuGb.toFixed(2) + " GB";
       $("outMinGpus").textContent = `${minGpus.toLocaleString()} × ${gpuVram}GB GPU${minGpus > 1 ? "s" : ""}`;
 
@@ -404,17 +439,11 @@
     function applyPreset(key) {
       const p = PRESETS[key];
       if (!p) return;
-      $("activeParams").value = Math.log10(p.act).toFixed(3);
-      $("totalParams").value = Math.log10(p.tot).toFixed(3);
-      $("tokensT").value = Math.log10(p.tok).toFixed(3);
-      // Match GPU option by prefix if exact cost differs
-      const sel = $("gpuSelect");
-      for (const opt of sel.options) {
-        if (opt.value.startsWith(p.gpu.split(",")[0] + ",")) {
-          sel.value = opt.value;
-          break;
-        }
-      }
+      $("activeParams").value = Math.log10(p.act);
+      $("totalParams").value = Math.log10(p.tot);
+      $("tokensT").value = Math.log10(p.tok);
+      $("gpuSelect").value = p.gpu;
+      document.querySelectorAll(".cm-box").forEach(el => { el.checked = false; });
       $("optSelect").value = p.opt;
       $("mfuSlider").value = p.mfu;
       $("numGpus").value = p.nGpu;

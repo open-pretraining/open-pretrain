@@ -65,3 +65,37 @@ Columbia's ICLR 2025 paper **PersonalLLM** quantified why monolithic alignment a
 
 ## Primary References (Archived in `papers/07-rl-and-post-training/` & `papers/09-personal-llm/`)
 - PPO (`1707.06347`), InstructGPT (`2203.02155`), DPO (`2305.18290`), KTO (`2402.01306`), DeepSeekMath/GRPO (`2402.03300`), ORPO (`2403.07691`), SimPO (`2405.14734`), Scaling Test-Time Compute (`2408.03314`), DeepSeek-R1 (`2501.12948`), s1 (`2501.19393`), DAPO (`2503.14476`), Dr. GRPO (`2503.20783`), VAPO (`2504.05118`), ProRL (`2505.24864`), GSPO (`2507.18071`), PersonalLLM (`2409.20296`), PRISM (`2404.16019`), LoRA (`2106.09685`), QLoRA (`2305.14314`), DoRA (`2402.09353`), S-LoRA (`2311.03285`), PluralLLM (`2503.09925`), Personalized GRPO (`2603.10009`), GAP-DPO (`2610.00061`).
+
+---
+
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (24)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms (arXiv 1707.06347)</a></li>
+<li><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models (arXiv 2106.09685)</a></li>
+<li><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback (arXiv 2203.02155)</a></li>
+<li><a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)</a></li>
+<li><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv 2305.18290)</a></li>
+<li><a href="https://arxiv.org/abs/2311.03285">S-LoRA: Serving Thousands of Concurrent LoRA Adapters (arXiv 2311.03285)</a></li>
+<li><a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization (arXiv 2402.01306)</a></li>
+<li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (arXiv 2402.03300)</a></li>
+<li><a href="https://arxiv.org/abs/2402.09353">DoRA: Weight-Decomposed Low-Rank Adaptation (arXiv 2402.09353)</a></li>
+<li><a href="https://arxiv.org/abs/2403.07691">ORPO: Monolithic Preference Optimization without Reference Model (arXiv 2403.07691)</a></li>
+<li><a href="https://arxiv.org/abs/2404.16019">The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models (arXiv 2404.16019)</a></li>
+<li><a href="https://arxiv.org/abs/2405.14734">SimPO: Simple Preference Optimization with a Reference-Free Reward (arXiv 2405.14734)</a></li>
+<li><a href="https://arxiv.org/abs/2408.03314">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (arXiv 2408.03314)</a></li>
+<li><a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
+<li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv 2501.12948)</a></li>
+<li><a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling (arXiv 2501.19393)</a></li>
+<li><a href="https://arxiv.org/abs/2503.09925">PluralLLM: Pluralistic Alignment in LLMs via Federated Learning (arXiv 2503.09925)</a></li>
+<li><a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale (arXiv 2503.14476)</a></li>
+<li><a href="https://arxiv.org/abs/2503.20783">Understanding R1-Zero-Like Training: A Critical Perspective (arXiv 2503.20783)</a></li>
+<li><a href="https://arxiv.org/abs/2504.05118">VAPO: Efficient and Reliable Reinforcement Learning for Advanced Reasoning Tasks (arXiv 2504.05118)</a></li>
+<li><a href="https://arxiv.org/abs/2505.24864">ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models (arXiv 2505.24864)</a></li>
+<li><a href="https://arxiv.org/abs/2507.18071">Group Sequence Policy Optimization (arXiv 2507.18071)</a></li>
+<li><a href="https://arxiv.org/abs/2603.10009">Personalized Group Relative Policy Optimization for Heterogenous Preference Alignment (arXiv 2603.10009)</a></li>
+<li><a href="https://arxiv.org/abs/2610.00061">Gradient-Aligned Pair Selection for Personalized Preference Optimization (arXiv 2610.00061)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.

@@ -64,3 +64,33 @@ At 64K–1M tokens, even FlashAttention-4 is still $O(S^2)$ FLOPs. Four 2025–2
 
 ## Primary References (Archived in `papers/03-architectures/` & `papers/06-kernels-and-systems/`)
 - GQA (`2305.13245`), DeepSeek-V2 MLA (`2405.04434`), Gemma 3 (`2503.19786`), NSA (`2502.11089`), MoBA (`2502.13189`), Mamba-2 (`2405.21060`), Gated DeltaNet (`2412.06464`), Titans (`2501.00663`), RWKV-7 (`2503.14456`), FlashAttention 1–4 (`2205.14135`, `2307.08691`, `2407.08608`, `2603.05451`), Ring Attention (`2310.01889`), DeepSpeed-Ulysses (`2309.14509`), Liger Kernel (`2410.10989`), ThunderKittens (`2410.20399`), MegaBlocks (`2211.15841`), PagedAttention (`2309.06180`).
+
+---
+
+<!-- Generated bibliography -->
+<details><summary>Sources on arXiv (20)</summary>
+<ol>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need (arXiv 1706.03762)</a></li>
+<li><a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (arXiv 2205.14135)</a></li>
+<li><a href="https://arxiv.org/abs/2211.15841">MegaBlocks: Efficient Sparse Training with Mixture-of-Experts (arXiv 2211.15841)</a></li>
+<li><a href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints (arXiv 2305.13245)</a></li>
+<li><a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning (arXiv 2307.08691)</a></li>
+<li><a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention (arXiv 2309.06180)</a></li>
+<li><a href="https://arxiv.org/abs/2309.14509">DeepSpeed Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models (arXiv 2309.14509)</a></li>
+<li><a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context (arXiv 2310.01889)</a></li>
+<li><a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (arXiv 2405.04434)</a></li>
+<li><a href="https://arxiv.org/abs/2405.21060">Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (arXiv 2405.21060)</a></li>
+<li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (arXiv 2407.08608)</a></li>
+<li><a href="https://arxiv.org/abs/2410.10989">Liger Kernel: Efficient Triton Kernels for LLM Training (arXiv 2410.10989)</a></li>
+<li><a href="https://arxiv.org/abs/2410.20399">ThunderKittens: Simple, Fast, and Adorable AI Kernels (arXiv 2410.20399)</a></li>
+<li><a href="https://arxiv.org/abs/2412.06464">Gated Delta Networks: Improving Mamba2 with Delta Rule (arXiv 2412.06464)</a></li>
+<li><a href="https://arxiv.org/abs/2501.00663">Titans: Learning to Memorize at Test Time (arXiv 2501.00663)</a></li>
+<li><a href="https://arxiv.org/abs/2502.11089">Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention (arXiv 2502.11089)</a></li>
+<li><a href="https://arxiv.org/abs/2502.13189">MoBA: Mixture of Block Attention for Long-Context LLMs (arXiv 2502.13189)</a></li>
+<li><a href="https://arxiv.org/abs/2503.14456">RWKV-7 &quot;Goose&quot; with Expressive Dynamic State Evolution (arXiv 2503.14456)</a></li>
+<li><a href="https://arxiv.org/abs/2503.19786">Gemma 3 Technical Report (arXiv 2503.19786)</a></li>
+<li><a href="https://arxiv.org/abs/2603.05451">FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling (arXiv 2603.05451)</a></li>
+</ol>
+</details>
+<!-- Generated bibliography -->
+We used Antigravity, Codex, and Kimi with OpenCode to help write and build these guides.
