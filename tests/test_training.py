@@ -253,6 +253,158 @@ class DragonEstimatorTests(unittest.TestCase):
         )
         self.assertAlmostEqual(fp32["activations_gb"], 2.0 * bf16["activations_gb"], places=3)
 
+        # Overrides let callers compare checkpointed vs uncheckpointed and chunked vs unchunked CE
+        no_ckpt = dragon_train.estimate_vram_gb(model, 4, 1024, "muon", precision="bf16", grad_checkpoint=False)
+        no_chunk = dragon_train.estimate_vram_gb(model, 4, 1024, "muon", precision="bf16", ce_chunk_size=0)
+        self.assertGreater(no_ckpt["activations_gb"], bf16["activations_gb"])
+        self.assertGreater(no_chunk["logits_ce_gb"], bf16["logits_ce_gb"])
+        self.assertEqual(no_ckpt["runtime_overhead_gb"], 0.80)
+
+    def test_newton_schulz5_singular_value_compression(self):
+        from scripts import dragon_train
+
+        g = torch.diag(torch.tensor([1.0, 0.05], dtype=torch.float32))
+        out = dragon_train.newton_schulz5(g, steps=5)
+        s_in = torch.linalg.svdvals(g).tolist()
+        s_out = torch.linalg.svdvals(out).tolist()
+        self.assertAlmostEqual(s_out[0], 0.758, delta=0.02)
+        self.assertAlmostEqual(s_out[1], 0.698, delta=0.02)
+        compression = (s_in[0] / s_in[1]) / (s_out[0] / s_out[1])
+        self.assertGreater(compression, 15.0)
+
+    def test_export_dragon_specs_matches_committed_json(self):
+        from scripts import export_dragon_specs
+
+        specs_path = ROOT / "runs" / "dragon_specs.json"
+        self.assertTrue(specs_path.exists(), "runs/dragon_specs.json must be committed")
+        committed = json.loads(specs_path.read_text(encoding="utf-8"))
+        fresh = export_dragon_specs.build_specs()
+        self.assertEqual(committed, fresh)
+        for preset in ("hatchling", "hatchling-42m", "dragon-8gb", "elder-124m", "trap-250m"):
+            self.assertIn(preset, committed["presets"])
+            self.assertEqual(committed["presets"][preset]["chinchilla_projected"]["status"], "projected")
+
+    def test_dragon_resume_two_stage_wsd_and_corpus_change(self):
+        from scripts import dragon_train
+
+        tiny_preset = {
+            "model": dict(vocab_size=320, n_layer=1, n_q=2, n_kv=1, d_model=32, d_ff=64, max_seq_len=32, grad_checkpoint=False, ce_chunk_size=0),
+            "train": dict(batch_size=2, grad_accum=1, seq_len=16, steps=4, warmup=1, muon_lr=0.02, adam_lr=1e-3, wd=0.1),
+        }
+        doc_a = "Language modeling with pretraining corpora and rotary embeddings improves scaling.\n" * 6
+        doc_b = "High quality curated mathematics and code cooldown mixtures sharpen reasoning.\n" * 6
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.dict(dragon_train.PRESETS, {"hatchling": tiny_preset}),
+            patch.object(dragon_train, "select_device", return_value=CPU),
+        ):
+            root = Path(tmp)
+            corpus_a = root / "stage1.txt"
+            corpus_b = root / "stage2.txt"
+            corpus_a.write_text("\n\n".join([f"Paper {i}\n{doc_a}" for i in range(6)]), encoding="utf-8")
+            corpus_b.write_text("\n\n".join([f"Cooldown {i}\n{doc_b}" for i in range(6)]), encoding="utf-8")
+
+            def run_cli(argv):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                    dragon_train.main(argv)
+                return buf.getvalue()
+
+            full_dir, staged_dir, s2_dir = root / "full", root / "staged", root / "stage2"
+            run_cli([
+                "--preset", "hatchling", "--corpus", str(corpus_a),
+                "--steps", "4", "--eval-every", "2", "--seed", "7",
+                "--out-dir", str(full_dir),
+            ])
+            run_cli([
+                "--preset", "hatchling", "--corpus", str(corpus_a),
+                "--steps", "4", "--stop-at", "2", "--eval-every", "2", "--seed", "7",
+                "--out-dir", str(staged_dir),
+            ])
+            ckpt_path = staged_dir / "checkpoint.pt"
+            stage1_ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+            self.assertEqual(stage1_ckpt["step"], 2)
+
+            # Resuming on same corpus matches uninterrupted 4-step run bit-for-bit
+            run_cli([
+                "--preset", "hatchling", "--corpus", str(corpus_a),
+                "--steps", "4", "--resume", str(ckpt_path), "--eval-every", "2", "--seed", "7",
+                "--out-dir", str(staged_dir),
+            ])
+            full_ckpt = torch.load(full_dir / "checkpoint.pt", map_location="cpu", weights_only=False)
+            resumed_ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+            self.assertEqual(resumed_ckpt["step"], 4)
+            self.assertEqual(resumed_ckpt["rng_np"], full_ckpt["rng_np"])
+            for k, v in full_ckpt["model"].items():
+                torch.testing.assert_close(resumed_ckpt["model"][k], v, rtol=0, atol=0)
+
+            # Re-save stage1 checkpoint at step 2 for corpus-change test
+            torch.save(stage1_ckpt, ckpt_path)
+            s2_base = [
+                "--preset", "hatchling", "--corpus", str(corpus_b),
+                "--steps", "4", "--resume", str(ckpt_path), "--eval-every", "2", "--seed", "7",
+                "--out-dir", str(s2_dir), "--manifest-out", str(s2_dir / "manifest.json"),
+            ]
+            with self.assertRaises(SystemExit):
+                run_cli(s2_base)
+
+            out = run_cli(s2_base + ["--allow-corpus-change"])
+            self.assertIn("--allow-corpus-change", out)
+            s2_ckpt = torch.load(s2_dir / "checkpoint.pt", map_location="cpu", weights_only=False)
+            self.assertEqual(s2_ckpt["step"], 4)
+            self.assertEqual(s2_ckpt["tokenizer_sha256"], stage1_ckpt["tokenizer_sha256"])
+            manifest = json.loads((s2_dir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertTrue(manifest["shard_stats"]["reused_tokenizer"])
+            self.assertTrue(manifest["train_config"]["allow_corpus_change"])
+            self.assertEqual(manifest["final_metrics"]["steps_completed"], 4)
+
+    def test_committed_manifests_schema_and_signals(self):
+        required_keys = {
+            "schema_version", "command", "git_commit", "timestamp_utc", "environment",
+            "seed", "preset", "model_config", "train_config", "param_counts",
+            "corpus_sha256", "tokenizer_sha256", "shard_stats", "vram_estimate_active",
+            "vram_estimate_bf16", "peak_memory", "history", "samples", "final_metrics",
+        }
+        names = [
+            "dragon_8gb_dryrun.json",
+            "hatchling_baseline.json",
+            "hatchling_lr_explosion.json",
+            "hatchling_memorization.json",
+        ]
+        loaded = {}
+        for name in names:
+            path = ROOT / "runs" / name
+            self.assertTrue(path.exists(), f"Missing committed manifest {name}")
+            raw = path.read_text(encoding="utf-8")
+            self.assertNotIn("/Users/", raw)
+            self.assertNotIn("/home/", raw)
+            data = json.loads(raw)
+            self.assertTrue(required_keys.issubset(data.keys()), f"{name} missing keys")
+            self.assertEqual(len(data["corpus_sha256"]), 64)
+            self.assertGreaterEqual(len(data["git_commit"]), 7)
+            for env_key in ("python", "torch", "numpy", "platform", "device", "active_precision"):
+                self.assertIn(env_key, data["environment"])
+            if not data["train_config"]["dry_run"]:
+                self.assertEqual(len(data["tokenizer_sha256"]), 64)
+                self.assertGreaterEqual(len(data["history"]), 3)
+                self.assertGreaterEqual(len(data["samples"]), 2)
+                for h in data["history"]:
+                    self.assertTrue({"step", "train_loss", "val_loss", "val_bpb", "lr_mult", "elapsed_s"}.issubset(h.keys()))
+                for s in data["samples"]:
+                    self.assertTrue({"step", "prompt", "text"}.issubset(s.keys()))
+            loaded[name] = data
+
+        base = loaded["hatchling_baseline.json"]["final_metrics"]
+        self.assertLess(base["val_bpb_end"], base["val_bpb_start"] - 1.0)
+
+        lrexp_max_bpb = max(h["val_bpb"] for h in loaded["hatchling_lr_explosion.json"]["history"] if h["val_bpb"] is not None)
+        self.assertGreater(lrexp_max_bpb, base["val_bpb_start"] + 1.0)
+
+        mem = loaded["hatchling_memorization.json"]["final_metrics"]
+        self.assertLess(mem["train_loss_end"], 0.5)
+        self.assertGreater(mem["val_bpb_end"], mem["val_bpb_min"])
+
 
 if __name__ == "__main__":
     unittest.main()

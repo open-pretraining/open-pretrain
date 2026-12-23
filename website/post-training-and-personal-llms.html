@@ -22,6 +22,9 @@
   </nav>
 
   <div class="container">
+    <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
+      <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a> (including the standalone <a href="https://openpretrain.ai/guides/personalization/">Personalization</a> guide).
+    </div>
     <header class="hero">
       <div>
         <div class="eyebrow">By the Numbers · Part 5 of 5</div>
@@ -35,9 +38,9 @@
 
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">Personal QLoRA + DPO Cost</div>
-        <div class="kpi-val green">$1 – $20</div>
-        <div class="kpi-sub">8B–32B base + 200–2,000 personal preference pairs</div>
+        <div class="kpi-label">Personal QLoRA + DPO (Modeled)</div>
+        <div class="kpi-val green">~$0.12 – $1.40</div>
+        <div class="kpi-sub">Illustrative cost model: 8B QLoRA rank-16, 200–1,000 pairs, 3 epochs (excl. setup)</div>
       </div>
       <div class="card">
         <div class="kpi-label">Per-User LoRA Footprint</div>
@@ -96,7 +99,7 @@
           <div class="control-group" style="margin-bottom:0">
             <div class="control-head"><label for="rlModel">Model Size</label></div>
             <select id="rlModel">
-              <option value="7">7B / 8B Dense</option>
+              <option value="8">8B Dense</option>
               <option value="32" selected>32B Dense (Qwen / OLMo)</option>
               <option value="70">70B Dense</option>
             </select>
@@ -129,12 +132,29 @@
           </div>
         </div>
         <div class="callout" style="margin:0;">
-          <strong>PersonalLLM (<a href="https://arxiv.org/abs/2409.20296">2409.20296</a>) takeaway:</strong> Use <em>Winning-Only ICL</em> at inference time for zero-cost style matching, and save negative pairs for gradient updates (DPO/KTO/GAP-DPO). Try it locally: <code>python3 src/personalize.py --demo</code>.
+          <strong>PersonalLLM (<a href="https://arxiv.org/abs/2409.20296">2409.20296</a>) note:</strong> In the paper's <code>Llama-3-8B-Instruct</code> experiments, <em>Winning-Only ICL</em> outperformed Winning + Losing ICL and requires <strong>no additional training</strong>—though retrieval and extra prompt tokens still incur inference latency and token cost. As a single-user workflow worth testing, keep negative pairs for gradient updates (DPO/KTO/GAP-DPO) and evaluate on held-out blind A/B prompts. Try the local demo: <code>python3 src/personalize.py --demo</code>.
         </div>
       </div>
     </div>
 
-    <h2><span class="num">02</span> Key RLVR &amp; Personalization Papers in the Archive</h2>
+    <h2><span class="num">02</span> Illustrative Cost Model: Single-User QLoRA + DPO</h2>
+    <p class="section-desc">
+      Modeled single-GPU estimates (not measured benchmarks) for an <strong>8B dense base</strong> using 4-bit NF4 QLoRA (<a href="https://arxiv.org/abs/2305.14314">2305.14314</a>) + BF16 LoRA rank <code>r = 16</code> (~42M trainable params, ~84 MB adapter), DPO (<a href="https://arxiv.org/abs/2305.18290">2305.18290</a>), <strong>3 epochs</strong>, and <strong><code>seq_len = 2,048</code></strong> combined tokens per preference pair (chosen + rejected), at ~<code>8N</code> FLOPs/token (policy fwd+bwd + frozen ref fwd) and conservative QLoRA MFU: <strong>1× RTX 4090</strong> (330 TF, 25% MFU, $0.45/hr), <strong>1× A100-40GB</strong> (312 TF, 30% MFU, $1.20/hr), and <strong>1× H100-80GB</strong> (989 TF, 30% MFU, $2.50/hr). Add 5–15 min for startup, download, checkpointing, and eval.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Pair Count</th><th>Total Tokens (3 × 2,048)</th><th>Modeled FLOPs (8ND)</th><th>1× RTX 4090 ($0.45/hr)</th><th>1× A100-40GB ($1.20/hr)</th><th>1× H100-80GB ($2.50/hr)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>200 pairs</strong></td><td class="mono">1.23M</td><td class="mono">7.86 × 10¹⁶</td><td class="mono">~16 min ($0.12)</td><td class="mono">~14 min ($0.28)</td><td class="mono">~4.4 min ($0.18)</td></tr>
+          <tr><td><strong>500 pairs</strong></td><td class="mono">3.07M</td><td class="mono">1.97 × 10¹⁷</td><td class="mono">~40 min ($0.30)</td><td class="mono">~35 min ($0.70)</td><td class="mono">~11 min ($0.46)</td></tr>
+          <tr><td><strong>1,000 pairs</strong></td><td class="mono">6.14M</td><td class="mono">3.93 × 10¹⁷</td><td class="mono">~79 min ($0.60)</td><td class="mono">~70 min ($1.40)</td><td class="mono">~22 min ($0.92)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2><span class="num">03</span> Key RLVR &amp; Personalization Papers in the Archive</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -159,10 +179,11 @@
     </div>
 
 <!-- Generated bibliography -->
-<p><em>We asked for eight answers and received nine opinions.</em></p>
+<p><em>The verifier passed eight rollouts. Seven of them had the right answer for the wrong reason.</em></p>
 <p>Research credit belongs to the original authors linked below. Maintained by <a href="https://tryardent.com">Ardent</a>. <a href="https://openpretrain.ai/guides/post-training-and-personal-llms/">Interactive Guides</a> · <a href="https://openpretrain.ai/guides/#verification">Disclosure and checks</a> · <a href="https://openpretrain.ai/sitemap/">Site map</a> · <a href="https://openpretrain.ai/manifesto/">Manifesto</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
-<details><summary>Sources on arXiv (10)</summary>
+<details><summary>Sources on arXiv (11)</summary>
 <ol>
+<li>Tim Dettmers et al. (2023). <a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)</a></li>
 <li>Rafael Rafailov et al. (2023). <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv 2305.18290)</a></li>
 <li>Kawin Ethayarajh et al. (2024). <a href="https://arxiv.org/abs/2402.01306">KTO: Model Alignment as Prospect Theoretic Optimization (arXiv 2402.01306)</a></li>
 <li>Thomas P. Zollo et al. (2024). <a href="https://arxiv.org/abs/2409.20296">PersonalLLM: Tailoring LLMs to Individual Preferences (arXiv 2409.20296)</a></li>
@@ -178,7 +199,7 @@
 <!-- Generated bibliography -->
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
     <footer>
-      <div>Open-Pretrain · 214-Paper Offline Archive</div>
+      <div>Open-Pretrain · 214 metadata-checked papers</div>
       <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
     </footer>
   </div>
@@ -220,11 +241,11 @@
       const totalGpuHrs = decodeGpuHrs + trainGpuHrs;
       const rlUsd = totalGpuHrs * 2.50;
 
-      // Personal QLoRA + DPO on 1,000 preference pairs (~1.5M tokens, 3 epochs, ~2x ref fwd + bwd)
-      const pTok = 4.5e6;
-      const pGpuHrs = Math.max(0.25, (8 * nB * 1e9 * pTok) / (989e12 * 0.30 * 3600));
+      // Personal QLoRA + DPO on 1,000 preference pairs (seq_len=2,048 tokens/pair, 3 epochs => 6.144M tokens, ~8N FLOPs/tok @ 30% H100 MFU)
+      const pTok = 1000 * 2048 * 3;
+      const pGpuHrs = (8 * nB * 1e9 * pTok) / (989e12 * 0.30 * 3600);
       const pUsd = pGpuHrs * 2.50;
-      const loraMb = Math.round(nB * 5.2); // ~42 MB for 8B rank-16 BF16
+      const loraMb = Math.round(nB * 10.5); // ~84 MB for 8B rank-16 BF16 (~42M params)
 
       $("rlTokStep").textContent = (tokPerStep / 1e6).toFixed(1) + " M";
       $("rlTokTotal").textContent = totalTok >= 1e9 ? (totalTok / 1e9).toFixed(1) + " B" : (totalTok / 1e6).toFixed(0) + " M";

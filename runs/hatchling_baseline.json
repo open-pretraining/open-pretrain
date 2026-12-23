@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "command": [
+    "scripts/dragon_train.py",
+    "--preset",
+    "hatchling",
+    "--corpus",
+    "corpus/abstracts.txt",
+    "--steps",
+    "200",
+    "--eval-every",
+    "50",
+    "--optimizer",
+    "muon",
+    "--seed",
+    "42",
+    "--manifest-out",
+    "runs/hatchling_baseline.json",
+    "--out-dir",
+    "/tmp/dragon-baseline"
+  ],
+  "git_commit": "3c6a7cfa607c72d8dc46c54d693028c86502f9f1",
+  "timestamp_utc": "2026-12-23T14:08:27Z",
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.16.0",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "device": "mps",
+    "active_precision": "fp32"
+  },
+  "seed": 42,
+  "preset": "hatchling",
+  "model_config": {
+    "vocab_size": 2048,
+    "n_layer": 6,
+    "n_q": 8,
+    "n_kv": 2,
+    "d_model": 256,
+    "d_ff": 704,
+    "max_seq_len": 256,
+    "rope_theta": 500000.0,
+    "norm_eps": 1e-06,
+    "grad_checkpoint": false,
+    "ce_chunk_size": 0
+  },
+  "train_config": {
+    "optimizer": "muon",
+    "batch_size": 8,
+    "grad_accum": 2,
+    "seq_len": 256,
+    "tokens_per_step": 4096,
+    "steps": 200,
+    "stop_at": 200,
+    "warmup": 15,
+    "muon_lr": 0.02,
+    "adam_lr": 0.001,
+    "wd": 0.1,
+    "max_docs": null,
+    "eval_every": 50,
+    "save_every": null,
+    "dry_run": false,
+    "resumed_from": null,
+    "allow_corpus_change": false
+  },
+  "param_counts": {
+    "total": 4755072,
+    "embeddings": 524288,
+    "muon_2d": 4227072,
+    "adam_1d_and_emb": 528000
+  },
+  "corpus_sha256": "b0ba09259f88361ab2f646fb9361240cd93ecd97b8b14b88f13b8d0ad147e5cd",
+  "tokenizer_sha256": "cd02fef78bcf8f9515c894966d91893c6515a4973d53a21784ae547ef69fd7ab",
+  "shard_stats": {
+    "n_docs_total": 214,
+    "n_docs_train": 193,
+    "n_docs_val": 21,
+    "max_docs": null,
+    "reused_tokenizer": false,
+    "trained_vocab": 2048,
+    "padded_vocab": 2048,
+    "train_tokens": 106052,
+    "val_tokens": 11262,
+    "train_bytes_per_token": 3.1569,
+    "val_bytes_per_token": 3.1541,
+    "bpe_train_sec": 2.15
+  },
+  "vram_estimate_active": {
+    "precision": "fp32",
+    "grad_checkpoint": false,
+    "ce_chunk_size": 0,
+    "weights_gb": 0.019,
+    "grads_gb": 0.019,
+    "fp32_master_gb": 0.0,
+    "optimizer_states_gb": 0.0211,
+    "activations_gb": 0.2296,
+    "logits_ce_gb": 0.0336,
+    "runtime_overhead_gb": 0.8,
+    "total_est_gb": 1.1224,
+    "ceiling_gb": 8.0,
+    "headroom_gb": 6.8776
+  },
+  "vram_estimate_bf16": {
+    "precision": "bf16",
+    "grad_checkpoint": false,
+    "ce_chunk_size": 0,
+    "weights_gb": 0.0095,
+    "grads_gb": 0.0095,
+    "fp32_master_gb": 0.019,
+    "optimizer_states_gb": 0.0211,
+    "activations_gb": 0.1148,
+    "logits_ce_gb": 0.0336,
+    "runtime_overhead_gb": 0.8,
+    "total_est_gb": 1.0075,
+    "ceiling_gb": 8.0,
+    "headroom_gb": 6.9925
+  },
+  "peak_memory": {
+    "rss_peak_mb": 555.06,
+    "tracemalloc_peak_mb": 77.26,
+    "mps_current_mb": 76.01,
+    "mps_driver_mb": 1493.91,
+    "mps_peak_mb": 408.91,
+    "mps_driver_peak_mb": 1493.91,
+    "mps_peak_note": "max sampled across forward, backward, and optimizer step (MPS has no hardware watermark)"
+  },
+  "history": [
+    {
+      "step": 0,
+      "train_loss": null,
+      "val_loss": 7.674,
+      "val_bpb": 3.5344,
+      "lr_mult": 0.0,
+      "elapsed_s": 0.0
+    },
+    {
+      "step": 1,
+      "train_loss": 7.6728,
+      "val_loss": 7.5961,
+      "val_bpb": 3.4985,
+      "lr_mult": 0.0667,
+      "elapsed_s": 0.982
+    },
+    {
+      "step": 50,
+      "train_loss": 5.1001,
+      "val_loss": 5.2198,
+      "val_bpb": 2.404,
+      "lr_mult": 1.0,
+      "elapsed_s": 6.426
+    },
+    {
+      "step": 100,
+      "train_loss": 4.3475,
+      "val_loss": 4.5954,
+      "val_bpb": 2.1165,
+      "lr_mult": 1.0,
+      "elapsed_s": 12.255
+    },
+    {
+      "step": 150,
+      "train_loss": 3.8576,
+      "val_loss": 4.3374,
+      "val_bpb": 1.9977,
+      "lr_mult": 1.0,
+      "elapsed_s": 18.076
+    },
+    {
+      "step": 200,
+      "train_loss": 3.5138,
+      "val_loss": 4.1758,
+      "val_bpb": 1.9232,
+      "lr_mult": 0.05,
+      "elapsed_s": 23.862
+    }
+  ],
+  "samples": [
+    {
+      "step": 0,
+      "prompt": "We introduce ",
+      "text": "We introduce  sizes sizes tok tokach -% --aptey transform trillion141414 previousey Schith??\ufffdagingith singlewordwordword improveievaptaptithraining act Modelsoughough between12ptimatch Kai bestapt SO SOatch single St St sizeseses12 without14 bestinitokentokentoken Jan minimatch there previous\ufffduct experts optimizer trillion trillion imivenirstatch Kai bestiao"
+    },
+    {
+      "step": 50,
+      "prompt": "We introduce ",
+      "text": "We introduce ces, and training, such asing\n2024-03-D \u00b7 https://arxiv.org/abs/2501.244\nFLcu in fived to more to 1.\n\nLoker performance, we show that and to a new language models (arter and our an this of a ta: the the optimal for a wide mcer"
+    },
+    {
+      "step": 100,
+      "prompt": "We introduce ",
+      "text": "We introduce geurating, and find that may to 1.\n\nRIASLDV-AGLTraining Jayy--RV-DPO\nInah, Mata Sro Mah, Shelard Cu, Ala Ay, Nea Baro Saren, Jelzen Xu, Ahad Chan,"
+    },
+    {
+      "step": 150,
+      "prompt": "We introduce ",
+      "text": "We introduce rapancing futing the durate compute-liery information.\n\nAmatively Accurs and Catively and Catical Ach.\n\nTraining\nPean Chin Zhang, Chaton Srel, Yoss Houdh, Iravas Ca Bak, Kirkas Saa"
+    },
+    {
+      "step": 200,
+      "prompt": "We introduce ",
+      "text": "We introduce ju-scale language model, and training tokens in the position, we investigate the user-stage. In this paper, we provide a cored for the machescaps of these meanuse the past and pre-training. These method is available at https://github.com/devantimble-more.\n\nFLOPs/"
+    }
+  ],
+  "final_metrics": {
+    "steps_completed": 200,
+    "steps_this_run": 200,
+    "total_tokens": 819200,
+    "elapsed_s": 24.137,
+    "avg_tokens_per_sec": 33939.3,
+    "train_loss_start": 7.6728,
+    "train_loss_end": 3.5138,
+    "train_loss_min": 3.2394,
+    "val_loss_start": 7.674,
+    "val_loss_end": 4.1758,
+    "val_loss_min": 4.1758,
+    "val_bpb_start": 3.5344,
+    "val_bpb_end": 1.9232,
+    "val_bpb_min": 1.9232,
+    "nonfinite_steps": 0,
+    "checkpoint_mb": 40.24
+  }
+}

@@ -26,7 +26,7 @@ ASIDES = {
     "optimizers": "Adam remembers two moments. The lab notebook should remember the learning rate.",
     "tokenizers": "The tokenizer has divided the committee. It started with the word “committee.”",
     "attention-and-kernels": "Attention is expensive. The cache has kept the receipts.",
-    "post-training-and-personal-llms": "We asked for eight answers and received nine opinions.",
+    "post-training-and-personal-llms": "The verifier passed eight rollouts. Seven of them had the right answer for the wrong reason.",
     "personal-llm-and-pretraining-guide": "Your model may learn your preferences. It will still suggest a meeting at 8 a.m.",
 }
 

@@ -1,45 +1,86 @@
 # open-pretrain
 
-[Open Pretraining](https://openpretrain.ai) · [Research catalog](CATALOG.md) · [Training presets](configs/)
+[Open Pretraining](https://openpretrain.ai) · [Research catalog (214 metadata-checked papers)](CATALOG.md) · [Training presets](configs/)
+
+![Open Pretraining interactive guides](assets/open-pretrain-github.png)
 
 Estimate what it takes to train a language model, trace the assumptions to research, and test them in a small PyTorch run.
 
-**Every important number should be traceable to a paper, derivable from an equation, or reproducible through an experiment.**
+**Every important number should be traceable to a paper, derivable from an equation, or reproducible through an experiment.** Across the guides and notes, quantitative claims fall into four evidence labels: **`reported`** (published in a cited paper), **`derived`** (calculated directly from a formula or architecture spec), **`modeled`** (estimated under explicit hardware, MFU, or pricing assumptions), and **`measured`** (recorded from an actual run in this repository).
+
+## Quickstart: Train a Hatchling in Minutes
+
+[scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon (an LLM)*](https://openpretrain.ai/guides/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
+
+Run the tiny **Hatchling** preset (`4.76M` parameters, `L=6, d=256, d_ff=704, V=2,048`) on the bundled CC0 arXiv abstract corpus (CPU, Apple Silicon MPS, or CUDA):
+
+```bash
+# Quick hatchling run (~4.76M params, 819K training tokens) on the bundled CC0 abstracts
+uv run --extra train python scripts/dragon_train.py \
+  --preset hatchling --corpus corpus/abstracts.txt \
+  --steps 200 --optimizer muon --out-dir /tmp/dragon-hatchling
+
+# Or with system Python if PyTorch + NumPy are already installed:
+python3 scripts/dragon_train.py \
+  --preset hatchling --corpus corpus/abstracts.txt \
+  --steps 200 --optimizer muon --out-dir /tmp/dragon-hatchling
+```
+
+Expected output shape:
+
+```text
+==========================================================================
+DRAGON PRETRAIN | preset=hatchling | opt=MUON | device=mps | precision=FP32
+Params: 4,755,072 (4.76M) | Muon 2D: 4,227,072 | AdamW: 528,000
+Arch:   L=6 d=256 d_ff=704 GQA=8/2 V=2048 S=256 ckpt=False chunkCE=0
+...
+Shards: train=... tok (~3.5 B/tok) | val=... tok | BPE=2048/2048
+step    0/200 | val_ce ~7.6 | val_bpb ~3.1
+...
+step  200/200 | train_ce ... | val_ce ... | val_bpb ... | lr_x 0.000 | ... tok/s
+Done | ckpt: dragon_hatchling_muon.pt | Sample ('We introduce '): ...
+```
+
+**What you just did:** You trained a byte-level BPE tokenizer from scratch on the train split, packed headerless `uint16` shards, ran 200 steps of a modern decoder-only Transformer with Hybrid Muon (5-step quintic Newton-Schulz on 2D weights) + AdamW (embeddings and norms) under a Warmup-Stable-Decay schedule, evaluated tokenizer-invariant `val_bpb`, saved a checkpoint, and sampled a continuation.
+
+Compare your telemetry against the committed reference and failure-mode manifests in `runs/`:
+- `runs/hatchling_baseline.json` — healthy Hatchling reference run
+- `runs/hatchling_lr_explosion.json` — learning-rate explosion failure mode
+- `runs/hatchling_memorization.json` — small-corpus memorization / overfitting failure mode
+- `runs/dragon_8gb_dryrun.json` — analytical 8 GB VRAM dry-run budget for the 85.7M `dragon-8gb` preset
+
+```bash
+# Full 85.7M-parameter 8 GB VRAM dry-run budget check (or drop --dry-run with --steps 2 on CUDA/MPS)
+uv run --extra train python scripts/dragon_train.py \
+  --preset dragon-8gb --corpus corpus/abstracts.txt --dry-run
+```
+
+## Two Editions: Canonical Interactive Guides vs. Offline Standalone Edition
+
+This project ships in two complementary formats backed by the same **214 metadata-checked papers** in [CATALOG.md](CATALOG.md):
+
+1. **Canonical interactive web guides (7 guides)** at [openpretrain.ai/guides/](https://openpretrain.ai/guides/) — full interactive SVG labs, architecture blueprints, quizzes, [disclosures](https://openpretrain.ai/guides/#verification), [site map](https://openpretrain.ai/sitemap/), and [public revisions](https://openpretrain.ai/guides/#corrections), including the standalone [Personalization](https://openpretrain.ai/guides/personalization/) guide.
+2. **Offline standalone edition (`website/` and `guides/`)** — zero-build HTML calculators and Markdown notes you can open directly from disk (`website/index.html`, `website/*-by-the-numbers.md`), plus the companion PersonalLLM research note in [guides/personal-llm-and-pretraining-guide.md](guides/personal-llm-and-pretraining-guide.md).
+
+| Canonical Guide (openpretrain.ai) | What you can explore | Offline / Repo Companion |
+|---|---|---|
+| [Pretraining](https://openpretrain.ai/guides/pretraining/) | Scaling contours, compute multipliers, FLOPs, precision, runtime, and cost | [Offline HTML](website/index.html) · [Notes](website/pretraining-by-the-numbers.md) |
+| [Optimizers](https://openpretrain.ai/guides/optimizers/) | Loss-valley geometry, AdamW, SOAP, Muon, Newton-Schulz, WSD, and QK-Clip | [Offline HTML](website/optimizers.html) · [Notes](website/optimizers-by-the-numbers.md) |
+| [Tokenizers](https://openpretrain.ai/guides/tokenizers/) | BPE compression, uint16 odometer cliff, entropy patching, and multilingual fertility | [Offline HTML](website/tokenizers.html) · [Notes](website/tokenizers-by-the-numbers.md) |
+| [Attention and kernels](https://openpretrain.ai/guides/attention-and-kernels/) | FlashAttention SRAM tiling, RoPE rotations, KV-cache math, and roofline utilization | [Offline HTML](website/attention-and-kernels.html) · [Notes](website/attention-and-kernels-by-the-numbers.md) |
+| [Post-training & Reasoning](https://openpretrain.ai/guides/post-training-and-personal-llms/) | GRPO z-score advantages, pass@k odds, LoRA, test-time compute, and RLVR budgets | [Offline HTML](website/post-training-and-personal-llms.html) · [Notes](website/post-training-and-personal-llms-by-the-numbers.md) |
+| [Personalizing Your Model](https://openpretrain.ai/guides/personalization/) | Interactive Taste Studio, PersonalLLM findings, single-user evaluation protocols, LoRA/QLoRA cost models, and ICL vs. DPO/KTO | [Companion Note](guides/personal-llm-and-pretraining-guide.md) · [Toolkit](src/personalize.py) |
+| [How to Pretrain Your Dragon (an LLM)](https://openpretrain.ai/guides/how-to-pretrain-your-dragon/) | End-to-end 8 GB VRAM pretraining capstone using this catalog's papers | [Trainer](scripts/dragon_train.py) |
+
+The budget calculator estimates training FLOPs as `6 × active parameters × tokens`. Its multipliers are hypothetical and start at 1×. Combining them assumes independent gains. Only a controlled experiment can establish the resulting validation loss.
 
 ## Open research
 
-Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their methods, math, and empirical results in public—with many also releasing code, weights, datasets, or ablations. Research credit belongs to the original authors linked throughout this catalog. Maintained by [Ardent](https://tryardent.com).
+Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their methods, math, and empirical results in public—with many also releasing code, weights, datasets, or ablations. Research credit belongs to the original authors linked throughout this catalog of **214 metadata-checked papers**. Maintained by [Ardent](https://tryardent.com).
 
 Read [the manifesto for open weights and public research](https://openpretrain.ai/manifesto/) and the [changelog](CHANGELOG.md).
 
 Our fallback for a blocked pretraining question is the [library](CATALOG.md). It has excellent backward compatibility.
-
-## Interactive Guides
-
-Explore [all six interactive guides](https://openpretrain.ai/guides/), [site map](https://openpretrain.ai/sitemap/), [disclosures](https://openpretrain.ai/guides/#verification), and [public revisions](https://openpretrain.ai/guides/#corrections). Open [the calculator](website/index.html) in a browser to run the standalone offline calculator edition without a build step.
-
-| Guide | What you can explore | Companion |
-|---|---|---|
-| [Pretraining](https://openpretrain.ai/guides/pretraining/) | Scaling contours, compute multipliers, FLOPs, precision, runtime, and cost | [Offline](website/index.html) · [Notes](website/pretraining-by-the-numbers.md) |
-| [Optimizers](https://openpretrain.ai/guides/optimizers/) | Loss-valley geometry, AdamW, SOAP, Muon, Newton-Schulz, WSD, and QK-Clip | [Offline](website/optimizers.html) · [Notes](website/optimizers-by-the-numbers.md) |
-| [Tokenizers](https://openpretrain.ai/guides/tokenizers/) | BPE compression, uint16 odometer cliff, entropy patching, and multilingual fertility | [Offline](website/tokenizers.html) · [Notes](website/tokenizers-by-the-numbers.md) |
-| [Attention and kernels](https://openpretrain.ai/guides/attention-and-kernels/) | FlashAttention SRAM tiling, RoPE rotations, KV-cache math, and roofline utilization | [Offline](website/attention-and-kernels.html) · [Notes](website/attention-and-kernels-by-the-numbers.md) |
-| [Post-training and personal LLMs](https://openpretrain.ai/guides/post-training-and-personal-llms/) | GRPO z-score advantages, pass@k odds, LoRA, test-time compute, and personalization | [Offline](website/post-training-and-personal-llms.html) · [Notes](website/post-training-and-personal-llms-by-the-numbers.md) |
-| [How to Pretrain Your Dragon (LLM)](https://openpretrain.ai/guides/how-to-pretrain-your-dragon/) | End-to-end 8 GB VRAM pretraining capstone using this catalog's papers | [Trainer](scripts/dragon_train.py) |
-
-## Pretrain Dragon in 8 GB of VRAM
-
-[scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon (LLM)*](https://openpretrain.ai/guides/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
-
-```bash
-# Quick hatchling smoke test (~4.8M params) on the bundled CC0 abstract corpus
-python3 scripts/dragon_train.py --preset hatchling --corpus corpus/abstracts.txt --steps 200 --optimizer muon --out-dir /tmp/dragon-hatchling
-
-# Full 85.7M-parameter 8 GB VRAM configuration (requires CUDA or Apple Silicon MPS; use --steps 2 for a quick memory check)
-python3 scripts/dragon_train.py --preset dragon-8gb --corpus corpus/abstracts.txt --steps 2 --optimizer muon --out-dir /tmp/dragon-8gb
-```
-
-The budget calculator estimates training FLOPs as `6 × active parameters × tokens`. Its multipliers are hypothetical and start at 1×. Combining them assumes independent gains. Only a controlled experiment can establish the resulting validation loss.
 
 We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.
 

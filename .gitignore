@@ -12,7 +12,8 @@ uv.lock
 dist/
 build/
 checkpoints/
-runs/
+runs/*
+!runs/*.json
 data/
 *.pt
 *.bin

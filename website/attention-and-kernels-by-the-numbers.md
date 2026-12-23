@@ -7,6 +7,8 @@ date: 2026-12-22
 
 # Attention & Kernels by the Numbers: GQA, MLA, NSA & FlashAttention 1–4
 
+> *Offline standalone edition — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at [openpretrain.ai/guides/](https://openpretrain.ai/guides/).*
+
 Standard self-attention has two notorious walls:
 1. **Training wall ($O(S^2)$ HBM traffic):** Materializing the $S \times S$ attention score matrix in HBM kills GPU utilization long before compute runs out.
 2. **Inference wall (KV-cache bloat):** At 128K context, the cached Keys and Values for a 70B MHA model are larger than the model weights themselves.

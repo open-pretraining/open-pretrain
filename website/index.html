@@ -21,6 +21,9 @@
     </div>
   </nav>
   <div class="container">
+    <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
+      <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a>.
+    </div>
     <header class="hero">
       <div>
         <div class="eyebrow">By the Numbers · Part 1 of 5</div>
@@ -261,11 +264,11 @@
         </thead>
         <tbody>
           <tr><td><strong>Personalization</strong></td><td class="mono">8B–32B QLoRA + DPO/KTO</td><td class="mono">~10¹⁶–10¹⁸</td><td class="mono">0.5 – 6</td><td class="mono" style="color:var(--accent-2)">$1 – $20</td><td>Real daily-driver personal assistant aligned to your taste (<code>2409.20296</code>).</td></tr>
-          <tr><td><strong>Educational Nano</strong></td><td class="mono">124M × 2.5B</td><td class="mono">1.9 × 10¹⁸</td><td class="mono">~1.2</td><td class="mono" style="color:var(--accent-2)">~$2.92</td><td>Full hands-on mastery of loss curves, Muon vs AdamW, and tokenization.</td></tr>
+          <tr><td><strong>Educational Nano</strong></td><td class="mono">124M × 2.5B</td><td class="mono">1.9 × 10¹⁸</td><td class="mono">~1.2</td><td class="mono" style="color:var(--accent-2)">~$2.92</td><td>Hands-on practice with the core training loop, loss curves, Muon vs. AdamW, and tokenization.</td></tr>
           <tr><td><strong>Serious Small</strong></td><td class="mono">500M × 25B</td><td class="mono">7.5 × 10¹⁹</td><td class="mono">~47</td><td class="mono">~$118</td><td>Explore WSD annealing and auxiliary predictions.</td></tr>
           <tr><td><strong>Chinchilla 1B</strong></td><td class="mono">1B × 20B</td><td class="mono">1.2 × 10²⁰</td><td class="mono">~75</td><td class="mono">$190 – $250</td><td>Classic 1B baseline (~9.4 hrs on 1× 8×H100 node).</td></tr>
           <tr><td><strong>Overtrained 1B</strong></td><td class="mono">1B × 200B</td><td class="mono">1.2 × 10²¹</td><td class="mono">~750</td><td class="mono">$1,900 – $2,500</td><td>Strong local autocomplete / router model.</td></tr>
-          <tr><td><strong>Chinchilla 8B</strong></td><td class="mono">8B × 160B</td><td class="mono">7.7 × 10²¹</td><td class="mono">~4,800</td><td class="mono">$12,000</td><td>Solid 8B base, though behind 15T-overtrained Llama 3 8B.</td></tr>
+          <tr><td><strong>Chinchilla 8B</strong></td><td class="mono">8B × 160B</td><td class="mono">7.7 × 10²¹</td><td class="mono">~4,800</td><td class="mono">$12,000</td><td>Solid 8B base, though behind Llama 3 8B (15.6T tokens = 1,950 tok/param, ~97.5× the 20-token Chinchilla baseline).</td></tr>
           <tr><td><strong>DeepSeek-V3</strong></td><td class="mono">671B/37B × 14.8T</td><td class="mono">~3.3 × 10²⁴</td><td class="mono">2.79M H800</td><td class="mono" style="color:var(--warn)">$5.58M</td><td>Final run only (FP8 + MLA + MoE + DualPipe); excludes R&amp;D.</td></tr>
           <tr><td><strong>Llama 3 405B</strong></td><td class="mono">405B × 15.6T</td><td class="mono">3.8 × 10²⁵</td><td class="mono">~20–30M+</td><td class="mono" style="color:var(--danger)">$50M – $80M+</td><td>Dense frontier run across 16K H100s.</td></tr>
         </tbody>
@@ -305,7 +308,7 @@
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
     <footer>
       <div>
-        Built from the <strong>214-paper offline arXiv archive</strong> (<code>CATALOG.md</code>) &amp; modern PyTorch stack (<code>src/</code>).
+        Built from <strong>214 metadata-checked papers</strong> (<code>CATALOG.md</code>) &amp; modern PyTorch stack (<code>src/</code>).
       </div>
       <div>
         Licensed under <strong>NROPL v1.0 ("The NoClaude License")</strong> · See <code>LICENSE</code>.
@@ -328,7 +331,7 @@
 
     const RUNS = [
       { name: "Chinchilla 70B", id: "2203.15556", year: 2022, total: 70, active: 70, tokens: 1.4, notes: "Baseline 20 tok/param compute-optimal law (~5.8×10²³ FLOPs)" },
-      { name: "Llama 3 8B", id: "2407.21783", year: 2024, total: 8, active: 8, tokens: 15.6, notes: "Dense 8B massively overtrained (~98× Chinchilla)" },
+      { name: "Llama 3 8B", id: "2407.21783", year: 2024, total: 8, active: 8, tokens: 15.6, notes: "Dense 8B on 15.6T tokens: 1,950 tok/param (~97.5× the 20-token Chinchilla baseline; 1,875 tok/param or ~93.8× using the rounded 15T figure)" },
       { name: "Llama 3 405B", id: "2407.21783", year: 2024, total: 405, active: 405, tokens: 15.6, notes: "3.8×10²⁵ FLOPs, 16K H100s, 419 unexpected faults in 54 days" },
       { name: "DeepSeek-V3", id: "2412.19437", year: 2024, total: 671, active: 37, tokens: 14.8, notes: "FP8 + MLA + MTP + DualPipe · 2.788M H800-hrs ($5.576M)" },
       { name: "OLMo 2 32B", id: "2501.00656", year: 2025, total: 32, active: 32, tokens: 6.0, notes: "Fully open recipe: QK-Norm + Dolmino annealing + model soup" },

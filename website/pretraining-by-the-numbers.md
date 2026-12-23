@@ -6,6 +6,8 @@ date: 2026-12-22
 
 # LLM Pretraining by the Numbers
 
+> *Offline standalone edition — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at [openpretrain.ai/guides/](https://openpretrain.ai/guides/).*
+
 Modern large language models feel mysterious until you put them on a spreadsheet. Underneath the hype, pretraining an LLM is governed by a surprisingly small set of physical and mathematical laws: how many floating-point operations a matrix multiply takes, how many bytes an optimizer keeps in HBM, how fast a GPU moves bits across NVLink, and how many unique tokens exist on the public internet.
 
 This guide combines reported results with back-of-the-envelope estimates. The [interactive budget calculator](index.html) uses the same 6ND approximation as the examples below. Estimates depend on hardware utilization, context length and the training recipe.
@@ -198,7 +200,7 @@ Look how far modern pretraining has moved beyond Chinchilla's $20N$ rule:
 | **Gemma 3 (1B–27B)** (`2503.19786`) | 1B / 4B / 12B / 27B | 2T / 4T / 12T / 14T | **519× – 2,000×** | 5:1 local/global attn | TPUv4/v5p |
 | **OLMo 2 (7B–32B)** (`2501.00656`) | 7B / 13B / 32B | up to 6T | **188× – 570×** | AdamW + QK-Norm + Dolmino | Fully open recipe |
 | **Olmo 3 (7B / 32B)** (`2512.13961`) | 7B / 32B | 5.9T + 100B mid | **188× – 857×** | Dolma 3 + Longmino + RL | Fully open lifecycle |
-| **Llama 3 8B / 405B** (`2407.21783`) | 8B / 405B (dense) | 15.6T | **1,950×** (8B) / **38.5×** (405B) | AdamW, BF16 | 405B: **3.8×10²⁵ FLOPs**, 16K H100s |
+| **Llama 3 8B / 405B** (`2407.21783`) | 8B / 405B (dense) | 15.6T | **1,950 tok/param (~97.5× Chinchilla)** (8B; 1,875 tok/param or ~93.8× using rounded 15T) / **38.5×** (405B) | AdamW, BF16 | 405B: **3.8×10²⁵ FLOPs**, 16K H100s |
 | **Qwen3 (0.6B–235B)** (`2505.09388`) | up to 235B / 22B MoE | **36T** | **1,636×** (A22B) | 119 langs, 3-stage | Dense + MoE |
 | **DeepSeek-V3** (`2412.19437`) | 671B / 37B MoE | 14.8T | **400×** | AdamW, **FP8**, MLA, MTP | **2.788M H800-hrs ($5.576M)** |
 | **Kimi K2** (`2507.20534`) | 1,000B / 32B MoE | 15.5T | **484×** | **MuonClip (QK-Clip)** | Zero loss spikes across 15.5T |
@@ -219,11 +221,11 @@ Illustrative estimates assume an H100 SXM at **$2.50/GPU-hour** and 45% BF16 uti
 
 | Tier | Model & Tokens | Total FLOPs | H100-Hours (BF16) | Approx. Cloud Cost | What You Get |
 |---|---|---:|---:|---:|---|
-| **1. Educational Nano** | 124M × 2.5B (Chinchilla) | $1.9 \times 10^{18}$ | ~1.2 hrs | **~$2.92** | Working miniature LLM; full intuition for loss curves, AdamW vs Muon, tokenization. |
+| **1. Educational Nano** | 124M × 2.5B (Chinchilla) | $1.9 \times 10^{18}$ | ~1.2 hrs | **~$2.92** | Working miniature LLM; hands-on practice with the core training loop, loss curves, AdamW vs. Muon, and tokenization. |
 | **2. Serious Small** | 500M × 25B (50 tok/param) | $7.5 \times 10^{19}$ | ~47 hrs | **~$118** | Explore WSD annealing and auxiliary predictions. |
 | **3. Chinchilla 1B** | 1B × 20B | $1.2 \times 10^{20}$ | ~75 hrs | **~$190 – $250** | Classic 1B baseline; ~9 hours on an 8×H100 box. |
 | **4. Overtrained 1B** | 1B × 200B | $1.2 \times 10^{21}$ | ~750 hrs | **~$1,900 – $2,500** | Strong small model (good local autocomplete / router). |
-| **5. Chinchilla 8B** | 8B × 160B | $7.7 \times 10^{21}$ | ~4,800 hrs | **~$12,000** | Solid 8B base, though well behind 15T-overtrained Llama 3 8B. |
+| **5. Chinchilla 8B** | 8B × 160B | $7.7 \times 10^{21}$ | ~4,800 hrs | **~$12,000** | Solid 8B base, though well behind Llama 3 8B (15.6T tokens = 1,950 tok/param, ~97.5× the 20-token Chinchilla baseline). |
 | **6. Overtrained 8B** | 8B × 5T | $2.4 \times 10^{23}$ | ~150,000 hrs | **~$375,000** | Competitive general 8B base model. |
 | **7. Frontier MoE (DeepSeek-V3)** | 671B (37B active) × 14.8T | $\sim 3.3 \times 10^{24}$ | 2.79M H800-hrs | **$5.58M** (final run only) | Frontier open-weight model (excludes R&D, ablations, & failed runs). |
 | **8. Frontier Dense (Llama 3 405B)** | 405B × 15.6T | $3.8 \times 10^{25}$ | ~20–30M+ H100-hrs | **$50M – $80M+** | Massive dense frontier run (amortized infra + power). |

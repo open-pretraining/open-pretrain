@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "command": [
+    "scripts/dragon_train.py",
+    "--preset",
+    "dragon-8gb",
+    "--corpus",
+    "corpus/abstracts.txt",
+    "--dry-run",
+    "--manifest-out",
+    "runs/dragon_8gb_dryrun.json",
+    "--out-dir",
+    "/tmp/dragon-dryrun"
+  ],
+  "git_commit": "3c6a7cfa607c72d8dc46c54d693028c86502f9f1",
+  "timestamp_utc": "2026-12-23T14:08:26Z",
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.16.0",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "device": "mps",
+    "active_precision": "fp32"
+  },
+  "seed": 42,
+  "preset": "dragon-8gb",
+  "model_config": {
+    "vocab_size": 16384,
+    "n_layer": 12,
+    "n_q": 10,
+    "n_kv": 2,
+    "d_model": 640,
+    "d_ff": 2752,
+    "max_seq_len": 1024,
+    "rope_theta": 500000.0,
+    "norm_eps": 1e-06,
+    "grad_checkpoint": true,
+    "ce_chunk_size": 256
+  },
+  "train_config": {
+    "optimizer": "muon",
+    "batch_size": 4,
+    "grad_accum": 16,
+    "seq_len": 1024,
+    "tokens_per_step": 65536,
+    "steps": 1000,
+    "stop_at": 1000,
+    "warmup": 50,
+    "muon_lr": 0.02,
+    "adam_lr": 0.0006,
+    "wd": 0.1,
+    "max_docs": null,
+    "eval_every": 250,
+    "save_every": null,
+    "dry_run": true,
+    "resumed_from": null,
+    "allow_corpus_change": false
+  },
+  "param_counts": {
+    "total": 85705856,
+    "embeddings": 10485760,
+    "muon_2d": 75202560,
+    "adam_1d_and_emb": 10503296
+  },
+  "corpus_sha256": "b0ba09259f88361ab2f646fb9361240cd93ecd97b8b14b88f13b8d0ad147e5cd",
+  "tokenizer_sha256": null,
+  "shard_stats": null,
+  "vram_estimate_active": {
+    "precision": "fp32",
+    "grad_checkpoint": true,
+    "ce_chunk_size": 256,
+    "weights_gb": 0.3428,
+    "grads_gb": 0.3428,
+    "fp32_master_gb": 0.0,
+    "optimizer_states_gb": 0.3848,
+    "activations_gb": 0.366,
+    "logits_ce_gb": 0.0336,
+    "runtime_overhead_gb": 0.8,
+    "total_est_gb": 2.27,
+    "ceiling_gb": 8.0,
+    "headroom_gb": 5.73
+  },
+  "vram_estimate_bf16": {
+    "precision": "bf16",
+    "grad_checkpoint": true,
+    "ce_chunk_size": 256,
+    "weights_gb": 0.1714,
+    "grads_gb": 0.1714,
+    "fp32_master_gb": 0.3428,
+    "optimizer_states_gb": 0.3848,
+    "activations_gb": 0.183,
+    "logits_ce_gb": 0.0336,
+    "runtime_overhead_gb": 0.8,
+    "total_est_gb": 2.087,
+    "ceiling_gb": 8.0,
+    "headroom_gb": 5.913
+  },
+  "peak_memory": {
+    "rss_peak_mb": 588.28,
+    "tracemalloc_peak_mb": 0.85,
+    "mps_current_mb": 344.27,
+    "mps_driver_mb": 1082.62
+  },
+  "history": [],
+  "samples": [],
+  "final_metrics": {
+    "dry_run": true,
+    "fits_8gb_active": true,
+    "fits_8gb_bf16": true
+  }
+}

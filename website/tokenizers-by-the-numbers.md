@@ -7,6 +7,8 @@ date: 2026-12-22
 
 # Tokenizers by the Numbers: BPE vs. SuperBPE vs. Raw Bytes (BLT & H-Net)
 
+> *Offline standalone edition — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at [openpretrain.ai/guides/](https://openpretrain.ai/guides/).*
+
 Tokenization is the quietest compute multiplier in LLM pretraining. Every 20% reduction in tokens per megabyte directly shortens sequences, cuts quadratic attention FLOPs by ~36%, shrinks KV caches, and accelerates inference—without changing a single layer of your Transformer.
 
 ---

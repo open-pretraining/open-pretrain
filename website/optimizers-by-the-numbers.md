@@ -7,6 +7,8 @@ date: 2026-12-22
 
 # Optimizers by the Numbers: Comparing Muon, SOAP and AdamW
 
+> *Offline standalone edition — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at [openpretrain.ai/guides/](https://openpretrain.ai/guides/).*
+
 AdamW, Muon and SOAP differ in memory use, update cost and the number of training tokens needed to reach a target loss. The [interactive comparator](optimizers.html) starts with equal token budgets. Its gain sliders let you test assumptions about token efficiency.
 
 The table below gives rough ranges for different experimental settings. Measure validation loss and throughput on your own workload before applying a gain to a budget.
@@ -33,12 +35,14 @@ Why does an optimizer matter so much at scale? Because in standard BF16 mixed-pr
 
 AdamW treats a weight matrix $W \in \mathbb{R}^{m \times n}$ as $m \times n$ independent scalar numbers. It normalizes every coordinate separately by $\sqrt{v_{ij}}$.
 
-**Muon** (`arXiv:2502.16982`, `2505.13416`) treats $W$ as a **linear operator**. Instead of elementwise normalization, it takes the Nesterov momentum matrix $M$ and replaces it with its nearest **orthogonal matrix** (the polar factor $U V^T$ from SVD $M = U \Sigma V^T$)—equalizing all singular values to 1 so rare-but-important gradient directions aren't drowned out by a few dominant singular vectors.
+**Muon** (`arXiv:2502.16982`, `2505.13416`) treats $W$ as a **linear operator**. Its theoretical target is the nearest **orthogonal matrix** to the Nesterov momentum matrix $M$—the **ideal polar factor** $U V^\top$ from the SVD $M = U \Sigma V^\top$, which would equalize every nonzero singular value strictly to 1 so rare-but-important gradient directions aren't drowned out by a few dominant singular vectors.
 
-### The Newton-Schulz FLOP Budget
-Computing a full SVD every step would be prohibitively slow. Instead, Muon runs **5 iterations of a quintic Newton-Schulz polynomial** in BF16 on Tensor Cores:
+### The 5-Step Quintic Newton-Schulz Approximation & FLOP Budget
+Computing an exact SVD every step would be prohibitively slow. Instead, Muon approximates $U V^\top$ by normalizing $X_0 = M / \|M\|_F$ and running **5 iterations of a quintic Newton-Schulz polynomial** in BF16 on Tensor Cores:
 
-$$X_{k+1} = a X_k + (b X_k X_k^T + c (X_k X_k^T)^2) X_k, \quad (a, b, c) = (3.4445,\; -4.7750,\; 2.0315)$$
+$$X_{k+1} = a X_k + (b X_k X_k^\top + c (X_k X_k^\top)^2) X_k, \quad (a, b, c) = (3.4445,\; -4.7750,\; 2.0315)$$
+
+Note the distinction between the ideal polar factor $U V^\top$ and this 5-step polynomial approximation: 5 iterations do **not** literally snap every singular value to 1. For example, on $\text{diag}(1.0, 0.05)$ (a **20:1** singular-value spread), 5 quintic iterations yield **$\approx 0.698$** and **$\approx 0.758$**—compressing the 20:1 spread down to **~1.09:1** without paying for an exact SVD.
 
 How much extra compute does that cost per training step?
 - One matrix multiply of size $(m \times n)$ with $m \le n$ in Newton-Schulz costs $O(m^2 n)$ FLOPs, done **once per optimizer step** (NOT per token!).

@@ -4,6 +4,10 @@
 
 ## 2026-12-23
 
+- Unified Dragon around [scripts/dragon_train.py](scripts/dragon_train.py) with all five canonical presets (`hatchling`, `hatchling-42m`, `dragon-8gb`, `elder-124m`, `trap-250m`), two-stage WSD `--resume` / `--stop-at` / `--allow-corpus-change`, reproducible `--manifest-out` JSON manifests, and [scripts/export_dragon_specs.py](scripts/export_dragon_specs.py).
+- Committed reproducible JSON run manifests in `runs/` (`dragon_specs.json`, `dragon_8gb_dryrun.json`, `hatchling_baseline.json`, `hatchling_lr_explosion.json`, `hatchling_memorization.json`) and verified the 5-step Newton-Schulz check on `diag(1.0, 0.05)` (`[0.7578, 0.6978]`) in `tests/test_training.py`.
+- Tightened evidence discipline across [guides/personal-llm-and-pretraining-guide.md](guides/personal-llm-and-pretraining-guide.md), `website/*`, and [README.md](README.md): separated PersonalLLM (`2409.20296`) reported findings from proposed single-user workflows with a unified illustrative cost model, removed `"zero-cost"` and learning-guarantee wording, added offline standalone edition banners, distinguished ideal polar factor vs. 5-step Newton-Schulz and Llama 3 8B `1,950 tokens/param (~97.5× Chinchilla)`, and renamed catalog phrasing to `214 metadata-checked papers`.
+- Updated [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) so authorship disclosure stays mandatory while the PR poem is optional for small factual corrections, and retired the wedding/daughter reference.
 - Updated public website links across `README.md`, `CATALOG.md`, and generated companion bibliographies to point to the consolidated interactive [**Guides**](https://openpretrain.ai/guides/) and [**Site map**](https://openpretrain.ai/sitemap/).
 
 ## 2026-12-22

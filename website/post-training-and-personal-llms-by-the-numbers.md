@@ -1,11 +1,13 @@
 ---
 title: "Post-Training, RLVR & Personal LLMs by the Numbers"
-subtitle: "Why post-training was 0.18% of DeepSeek-V3, how GRPO/DAPO/GSPO spend rollout FLOPs, and the exact economics of PersonalLLM (2409.20296)."
+subtitle: "Why post-training was 0.18% of DeepSeek-V3, how GRPO/DAPO/GSPO spend rollout FLOPs, and an illustrative cost model for PersonalLLM-inspired personalization (2409.20296)."
 series: "By the Numbers (Part 5 of 5)"
 date: 2026-12-22
 ---
 
 # Post-Training, RLVR & Personal LLMs by the Numbers
+
+> *Offline standalone edition — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at [openpretrain.ai/guides/](https://openpretrain.ai/guides/) (including the standalone [Personalization](https://openpretrain.ai/guides/personalization/) guide).*
 
 Pretraining gives a model world knowledge and language fluency—and costs millions. Post-training and personalization determine **how the model thinks, speaks, and serves you**—and for an individual human, cost **less than lunch**.
 
@@ -18,7 +20,7 @@ Pretraining gives a model world knowledge and language fluency—and costs milli
 | **SFT (Supervised Fine-Tuning)** | `2203.02155`, `2501.19393` (s1K: 1,000 rows!) | 1K – 1M examples | **$2 – $200** | Teaches chat format, tool use, reasoning style. |
 | **Offline Preference (DPO / SimPO / KTO / ORPO)** | `2305.18290`, `2405.14734`, `2402.01306`, `2403.07691` | 500 – 100K pairs | **$5 – $150** | Aligns style, conciseness, judgment; **KTO** needs only unpaired thumbs-up/down. |
 | **Verifiable RL (GRPO / DAPO / Dr. GRPO / GSPO)** | `2402.03300`, `2501.12948`, `2503.14476`, `2503.20783`, `2507.18071` | 10K – 200K verifiable prompts × $G$ rollouts | **$2K – $500K+** | Induces self-verification, backtracking, and long chain-of-thought reasoning. |
-| **Personalization (QLoRA / DoRA + PersonalLLM)** | `2409.20296`, `2305.14314`, `2402.09353`, `2610.00061` | **200 – 2,000 personal choices** | **$1 – $20** | Adapts an open 8B–32B model to *your* idiosyncratic taste and corpus. |
+| **Personalization (QLoRA / DoRA + PersonalLLM)** | `2409.20296`, `2305.14314`, `2402.09353`, `2610.00061` | **200 – 1,000+ personal pairs** *(test range)* | **~$0.12 – $1.40** *(8B modeled compute; see Section 3)* | Adapts an open 8B–32B model to *your* idiosyncratic taste and corpus. |
 
 ---
 
@@ -44,18 +46,30 @@ Where do the GPU hours go in RLVR? Start with the generated token count. The com
 
 ## 3. PersonalLLM (`arXiv:2409.20296`) by the Numbers
 
-Columbia's ICLR 2025 paper **PersonalLLM** quantified why monolithic alignment and demographic persona prompting fall short for individual users:
+Columbia's ICLR 2025 paper **PersonalLLM** quantified why monolithic alignment and demographic persona prompting fall short in a simulated multi-user benchmark (the table separates **reported** paper metrics from single-user practitioner proposals):
 
-| Metric in `2409.20296` | Exact Value | Takeaway for Your Personal LLM |
+| Metric Reported in `2409.20296` | Reported Value | Single-User Interpretation / Proposal |
 |---|---:|---|
 | Dataset size | **10,402 prompts** (9,402 train / 1,000 test) × **8 frontier LLMs** | Personalization lives among *equally strong* answers, not good-vs-bad pairs. |
-| Base reward models ensembled | **10 RewardBench models** ($w \sim \text{Dirichlet}(\alpha = 0.05)$) | Invert Eq. (1) to fit *your* weight vector $w$ from 80–500 pairwise choices (`src/personalize.py`). |
-| Top-answer majority collapse | **~50%** (PersonalLLM) vs. **~90%** (PersonaHub prompting) | Demographic persona prompts are ~2× too homogeneous. |
-| Prompts with ≥5 winning models | **~60%** (PersonalLLM) vs. **~30%** (Persona prompting) | Real individual taste spans styles no single prompt template captures. |
+| Base reward models ensembled | **10 RewardBench models** ($w \sim \text{Dirichlet}(\alpha = 0.05)$) | *Proposal:* test fitting a personal weight vector $w$ on your own pairwise choices (`src/personalize.py`) and verify held-out ranking accuracy. |
+| Top-answer majority collapse | **~50%** (PersonalLLM) vs. **~90%** (PersonaHub prompting) | Demographic persona prompts are ~2× too homogeneous in the benchmark. |
+| Prompts with ≥5 winning models | **~60%** (PersonalLLM) vs. **~30%** (Persona prompting) | Individual taste spans styles no single prompt template captures. |
 | OpinionQA representativeness | **0.839** (beats baselines on **59/60** demographic groups) | Weighted reward ensembles model genuine human pluralism without stereotyping. |
-| Best ICL strategy (Llama-3-8B) | **Winning-Only ICL > Winning + Losing ICL** | Show models *only* positive exemplars in context; put negative pairs into **DPO / KTO / GAP-DPO** weight updates! |
+| Best ICL strategy (`Llama-3-8B-Instruct`) | **Winning-Only ICL > Winning + Losing ICL** | Winning-Only ICL requires **no additional training**, though retrieval and extra prompt tokens still incur inference latency and token cost. *Proposal:* test negative pairs in weight space (**DPO / KTO / GAP-DPO**) and evaluate via blind A/B win rate on held-out prompts. |
 
-### Per-User Adapter Economics (LoRA / QLoRA / DoRA / S-LoRA)
+### Illustrative Cost Model: Single-User QLoRA + DPO (`modeled`)
+
+The table below gives an **illustrative cost model** (not measured benchmarks) for fine-tuning an **8B dense base model** with **4-bit NF4 QLoRA (`2305.14314`) + BF16 LoRA rank $r=16$** (~42M trainable params, ~84 MB BF16 adapter on disk) using **DPO (`2305.18290`)** for **3 epochs** at **`seq_len = 2,048`** combined tokens per preference pair (chosen + rejected). Compute is modeled at ~$8N$ FLOPs/token (policy forward + backward + frozen reference forward) with conservative QLoRA utilization: **1× RTX 4090** (330 TF BF16, 25% MFU, **$0.45/hr**), **1× A100-40GB** (312 TF BF16, 30% MFU, **$1.20/hr**), and **1× H100-80GB** (989 TF BF16, 30% MFU, **$2.50/hr**).
+
+| Pair Count | Total Tokens (3 epochs × 2,048) | Modeled FLOPs ($8ND$) | 1× RTX 4090 ($0.45/hr) | 1× A100-40GB ($1.20/hr) | 1× H100-80GB ($2.50/hr) |
+|---:|---:|---:|---:|---:|---:|
+| **200 pairs** | 1.23M | $7.86 \times 10^{16}$ | ~16 min (**$0.12**) | ~14 min (**$0.28**) | ~4.4 min (**$0.18**) |
+| **500 pairs** | 3.07M | $1.97 \times 10^{17}$ | ~40 min (**$0.30**) | ~35 min (**$0.70**) | ~11 min (**$0.46**) |
+| **1,000 pairs** | 6.14M | $3.93 \times 10^{17}$ | ~79 min (**$0.60**) | ~70 min (**$1.40**) | ~22 min (**$0.92**) |
+
+*Add 5–15 minutes of fixed startup, model-download, checkpointing, and held-out evaluation overhead per run (typically $0.10–$0.75 on a rented single GPU). Real wall-clock time varies with gradient checkpointing, sequence packing, and framework kernels; measure throughput on your own machine before budgeting larger sweeps.*
+
+### Per-User Adapter Footprint & 2026 Personalization Papers (LoRA / QLoRA / DoRA / S-LoRA)
 - A **rank-16 LoRA/DoRA adapter** on an **8B model** trains only **~20M–42M parameters** (~0.3%–0.5% of weights) = **~40–84 MB on disk**!
 - **QLoRA (`2305.14314`)** drops 8B training VRAM from **128 GB+ → ~8–10 GB** (fits on a single consumer RTX 4090 or Apple Silicon Mac).
 - **S-LoRA (`2311.03285`)** serves **thousands of per-user adapters concurrently** on a single GPU via unified paging.
@@ -69,7 +83,7 @@ Columbia's ICLR 2025 paper **PersonalLLM** quantified why monolithic alignment a
 ---
 
 <!-- Generated bibliography -->
-<p><em>We asked for eight answers and received nine opinions.</em></p>
+<p><em>The verifier passed eight rollouts. Seven of them had the right answer for the wrong reason.</em></p>
 <p>Research credit belongs to the original authors linked below. Maintained by <a href="https://tryardent.com">Ardent</a>. <a href="https://openpretrain.ai/guides/post-training-and-personal-llms/">Interactive Guides</a> · <a href="https://openpretrain.ai/guides/#verification">Disclosure and checks</a> · <a href="https://openpretrain.ai/sitemap/">Site map</a> · <a href="https://openpretrain.ai/manifesto/">Manifesto</a> · <a href="https://github.com/open-pretraining/open-pretrain/blob/main/CHANGELOG.md">Revision log</a></p>
 <details><summary>Sources on arXiv (24)</summary>
 <ol>

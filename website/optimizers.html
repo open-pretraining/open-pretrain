@@ -22,6 +22,9 @@
   </nav>
 
   <div class="container">
+    <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
+      <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a>.
+    </div>
     <header class="hero">
       <div>
         <div class="eyebrow">By the Numbers · Part 2 of 5</div>
@@ -143,7 +146,7 @@
           <tr><td><strong>AdamW</strong></td><td class="mono"><a href="https://arxiv.org/abs/1711.05101">1711.05101</a></td><td class="mono">16 B/p</td><td>Decoupled weight decay; 10-year baseline.</td></tr>
           <tr><td><strong>μP (Tensor Programs V)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2203.03466">2203.03466</a></td><td class="mono">—</td><td>Zero-shot LR &amp; init transfer from 40M proxy → 10B+ target.</td></tr>
           <tr><td><strong>SOAP</strong></td><td class="mono"><a href="https://arxiv.org/abs/2409.11321">2409.11321</a></td><td class="mono">16+ B/p (shape-dep.)</td><td>Runs Adam inside Shampoo's eigenbasis; adds shape-dependent Kronecker preconditioners &amp; eigenbases (<code>L, Q_L, R, Q_R</code>) on top of Adam's 16 B/p; 2026 NVIDIA fix adds per-step QR.</td></tr>
-          <tr><td><strong>Muon (Moonlight)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2502.16982">2502.16982</a></td><td class="mono">~12 B/p</td><td>5-step Newton-Schulz + RMS matching (<code>0.2√max(m,n)</code>) → ~2× efficiency.</td></tr>
+          <tr><td><strong>Muon (Moonlight)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2502.16982">2502.16982</a></td><td class="mono">~12 B/p</td><td>5-step quintic Newton-Schulz approximation to the ideal polar factor <code>UVᵀ</code> (on <code>diag(1.0, 0.05)</code>, 5 steps yield ~0.698 and ~0.758, compressing a 20:1 spread to ~1.09:1 rather than snapping strictly to 1) + RMS matching (<code>0.2√max(m,n)</code>) → ~2× efficiency.</td></tr>
           <tr><td><strong>MuonClip (Kimi K2)</strong></td><td class="mono"><a href="https://arxiv.org/abs/2507.20534">2507.20534</a></td><td class="mono">~12 B/p</td><td>QK-Clip tames attention logit spikes across 1T MoE / 15.5T tokens.</td></tr>
           <tr><td><strong>DMuon / DMuon-2</strong></td><td class="mono"><a href="https://arxiv.org/abs/2606.27153">2606.27153</a></td><td class="mono">~12 B/p</td><td>Topology-aware distributed Muon with near-AdamW wall-clock step time.</td></tr>
           <tr><td><strong>MeqMuon / MuonGS</strong></td><td class="mono"><a href="https://arxiv.org/abs/2609.35701">2609.35701</a></td><td class="mono">~12 B/p</td><td>Row/col matrix equilibration &amp; Gram-Schmidt weight-norm control for long runs.</td></tr>
@@ -186,7 +189,7 @@
 <!-- Generated bibliography -->
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
     <footer>
-      <div>Open-Pretrain · 214-Paper Offline Archive</div>
+      <div>Open-Pretrain · 214 metadata-checked papers</div>
       <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
     </footer>
   </div>
