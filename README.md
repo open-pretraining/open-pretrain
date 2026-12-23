@@ -8,7 +8,7 @@ Estimate what it takes to train a language model, trace the assumptions to resea
 
 ## Open research
 
-Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their math, code, weights, and ablations in public. Research credit belongs to the original authors linked throughout this catalog.
+Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their math, code, weights, and ablations in public. Research credit belongs to the original authors linked throughout this catalog. Maintained by [Ardent](https://tryardent.com).
 
 Read [the manifesto for open weights and public research](https://openpretrain.ai/manifesto/) and the [changelog](CHANGELOG.md).
 

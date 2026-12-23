@@ -75,7 +75,7 @@ def write_catalog(manifest: list[dict]) -> None:
             "researchers who published their math, code, weights, and ablations in public. Research credit belongs to the original authors."
         ),
         "",
-        "[Open Pretraining](https://openpretrain.ai/) · [By the Numbers](https://openpretrain.ai/by-the-numbers/) · [Manifesto](https://openpretrain.ai/manifesto/) · [Revision log](CHANGELOG.md)",
+        "[Open Pretraining](https://openpretrain.ai/) · [By the Numbers](https://openpretrain.ai/by-the-numbers/) · [Manifesto](https://openpretrain.ai/manifesto/) · [Revision log](CHANGELOG.md) · Maintained by [Ardent](https://tryardent.com)",
         "",
         "Generated from [papers.csv](catalog/papers.csv) and cached arXiv metadata. [Suggest a paper](CONTRIBUTING.md) or [search by any author](https://openpretrain.ai/#papers).",
         "",
