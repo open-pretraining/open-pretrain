@@ -162,4 +162,4 @@ We welcome contributions to the guides, research catalog, and abstract corpus. S
 ## Refresh the bibliography
 
 Edit [catalog/papers.csv](catalog/papers.csv) to curate papers. Keep IDs as text, including trailing zeros. Use the keys in [topics.json](catalog/topics.json). Run `python3 scripts/fetch_papers.py --metadata-only` to fetch missing records and regenerate [manifest.json](manifest.json), the catalog, source lists, and both abstract files. Use `--offline` for a network-free rebuild or `--metadata-only --refresh-id 2203.15556` to refresh a single record. The manifest no longer contains machine-specific download stats. Search discovers extracted text by ID under `papers/`.
- The project license applies to our original work. The arXiv metadata in the corpus remains [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+The project license applies to our original work. The arXiv metadata in the corpus remains [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

@@ -36,7 +36,7 @@
 
   const fmtParams = (b) => {
     if (b >= 1000) return (b / 1000).toFixed(2) + " T";
-    if (b >= 1) return b.toFixed(b >= 10 ? 0 : 2) + " B";
+    if (b >= 0.9995) return b.toFixed(b >= 10 ? 0 : 2) + " B";
     return Math.round(b * 1000) + " M";
   };
 
@@ -195,6 +195,7 @@
       if (!nav) return;
       const navBottom = nav.getBoundingClientRect().bottom;
       const rect = el.getBoundingClientRect();
+      if (el.classList.contains("table-wrap") && rect.bottom > navBottom + 40) return;
       if (rect.height > 0 && rect.top < navBottom + 8) {
         window.scrollBy({ top: rect.top - navBottom - 16, behavior: "auto" });
       }
@@ -208,7 +209,15 @@
     });
   };
 
-  /* ---------- URL Fragment (#cfg=...) State Encoding ---------- */
+  const setSelectIfValid = (el, val) => {
+    if (!el || val === undefined || val === null) return false;
+    const s = String(val);
+    if ([...el.options].some((o) => o.value === s)) {
+      el.value = s;
+      return true;
+    }
+    return false;
+  };
   const encodeConfigHash = (obj) => {
     const params = new URLSearchParams();
     for (const [k, v] of Object.entries(obj)) {
@@ -299,23 +308,24 @@
         .map((m) => {
           const prev = frozenA.metrics.find((x) => x.key === m.key);
           if (!prev) return "";
-          const diff = m.raw - prev.raw;
-          const pctStr = fmtSignedPct(prev.raw, m.raw);
-          const absStr =
-            Math.abs(diff) < 1e-12
-              ? "0"
-              : `${diff > 0 ? "+" : "−"}${m.fmtDelta ? m.fmtDelta(Math.abs(diff)) : Math.abs(diff).toFixed(2)}`;
-          const cls =
-            Math.abs(diff) < 1e-12
-              ? "delta-zero"
-              : (m.lowerIsBetter ? diff < 0 : diff > 0)
-                ? "delta-good"
-                : "delta-warn";
+          const bothFinite = Number.isFinite(m.raw) && Number.isFinite(prev.raw);
+          const diff = bothFinite ? m.raw - prev.raw : NaN;
+          const pctStr = bothFinite ? fmtSignedPct(prev.raw, m.raw) : "";
+          const diffCell = !bothFinite
+            ? "—"
+            : Math.abs(diff) < 1e-12
+              ? "0 (0.0%)"
+              : `${diff > 0 ? "+" : "−"}${m.fmtDelta ? m.fmtDelta(Math.abs(diff)) : Math.abs(diff).toFixed(2)} (${pctStr})`;
+          const cls = !bothFinite || Math.abs(diff) < 1e-12
+            ? "delta-zero"
+            : (m.lowerIsBetter ? diff < 0 : diff > 0)
+              ? "delta-good"
+              : "delta-warn";
           return `<tr>
             <td>${esc(m.label)}</td>
             <td class="mono">${esc(prev.display)}</td>
             <td class="mono">${esc(m.display)}</td>
-            <td class="mono ${cls}">${esc(absStr)} (${esc(pctStr)})</td>
+            <td class="mono ${cls}">${esc(diffCell)}</td>
           </tr>`;
         })
         .join("");
@@ -564,6 +574,7 @@
     fmtSignedPct,
     announce,
     initChrome,
+    setSelectIfValid,
     encodeConfigHash,
     readConfigFromHash,
     createWorkbench,

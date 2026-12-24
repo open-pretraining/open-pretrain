@@ -78,24 +78,24 @@
             <label for="optParams">Model Parameters (Dense)</label>
             <span class="control-val" id="optParamsVal">8 B</span>
           </div>
-          <input id="optParams" type="range" min="-0.9" max="2.0" step="0.02" value="0.903" />
+          <input id="optParams" type="range" min="-0.9" max="2.0" step="any" value="0.90309" />
         </div>
         <div class="control-group">
           <div class="control-head">
             <label for="optTokens">Baseline AdamW Token Budget</label>
             <span class="control-val" id="optTokensVal">1.0 T</span>
           </div>
-          <input id="optTokens" type="range" min="-2.5" max="1.2" step="0.02" value="0.0" />
+          <input id="optTokens" type="range" min="-2.5" max="1.2" step="any" value="0.0" />
         </div>
         <div class="control-group">
           <div class="control-head">
             <label for="optBatch">Global Batch Size (Tokens / Step)</label>
             <span class="control-val" id="optBatchVal">4.0 M</span>
           </div>
-          <input id="optBatch" type="range" min="5.5" max="8.0" step="0.05" value="6.602" />
+          <input id="optBatch" type="range" min="5.5" max="8.0" step="any" value="6.60206" />
         </div>
         <div class="two-col">
-          <div class="control-group" style="margin-bottom:0">
+          <div class="control-group">
             <div class="control-head">
               <label for="muonGain">Assumed Muon gain</label>
               <span class="control-val" id="muonGainVal">1.0×</span>
@@ -109,13 +109,13 @@
             </div>
             <input id="soapGain" type="range" min="0.5" max="2.2" step="0.05" value="1" />
           </div>
-          <div class="control-group" style="margin-bottom:0">
-            <div class="control-head">
-              <label for="optCostHr">H100 Cost ($/hr)</label>
-              <span class="control-val" id="optCostHrVal">$2.50</span>
-            </div>
-            <input id="optCostHr" type="range" min="1.0" max="5.0" step="0.25" value="2.5" />
+        </div>
+        <div class="control-group" style="margin-bottom:0">
+          <div class="control-head">
+            <label for="optCostHr">H100 Cost ($/hr)</label>
+            <span class="control-val" id="optCostHrVal">$2.50</span>
           </div>
+          <input id="optCostHr" type="range" min="1.0" max="5.0" step="0.25" value="2.5" />
         </div>
       </div>
 

@@ -198,7 +198,7 @@
 
   <script src="common.js"></script>
   <script>
-    const { $, announce, initChrome, createWorkbench, createExperiment } = window.OP;
+    const { $, announce, initChrome, setSelectIfValid, createWorkbench, createExperiment } = window.OP;
     initChrome();
 
     let lastCalc = null;
@@ -299,11 +299,11 @@
         tie: $("tokTied").value,
       }),
       applyState: (cfg) => {
-        if (cfg.d !== undefined) $("tokD").value = cfg.d;
-        if (cfg.L !== undefined) $("tokL").value = cfg.L;
-        if (cfg.bpt !== undefined) $("tokScheme").value = cfg.bpt;
-        if (cfg.tie !== undefined) $("tokTied").value = cfg.tie;
-        if (cfg.V !== undefined) setVocab(Number(cfg.V), false);
+        if (cfg.d !== undefined && Number.isFinite(Number(cfg.d))) $("tokD").value = cfg.d;
+        if (cfg.L !== undefined && Number.isFinite(Number(cfg.L))) $("tokL").value = cfg.L;
+        setSelectIfValid($("tokScheme"), cfg.bpt);
+        setSelectIfValid($("tokTied"), cfg.tie);
+        if (cfg.V !== undefined && Number.isFinite(Number(cfg.V))) setVocab(Number(cfg.V), false);
       },
       onAfterApply: () => update(false),
       getMetrics: () => {
@@ -318,11 +318,11 @@
         const c = lastCalc;
         const diskAt = (ratio) => ((10e12 / ratio) * c.idBytes) / 1e12;
         return {
-          title: "Compression sensitivity across scripts (10 TB raw UTF-8)",
+          title: "Compression sensitivity across regimes (10 TB raw UTF-8)",
           items: [
             { label: "Non-Latin / code-heavy (~2.5 B/tok)", value: `${diskAt(2.5).toFixed(1)} TB`, note: `${(10 / 2.5).toFixed(2)} T tokens` },
-            { label: `Selected (~${c.bpt.toFixed(1)} B/tok)`, value: `${c.diskTb.toFixed(1)} TB`, note: `${c.tokensT.toFixed(2)} T tokens` },
-            { label: "SuperBPE / BLT (~5.7 B/tok)", value: `${diskAt(5.7).toFixed(1)} TB`, note: `${(10 / 5.7).toFixed(2)} T tokens` },
+            { label: "Modern English BPE (~4.2 B/tok)", value: `${diskAt(4.2).toFixed(1)} TB`, note: `${(10 / 4.2).toFixed(2)} T tokens` },
+            { label: "SuperBPE / BLT patches (~6.0 B/tok)", value: `${diskAt(6.0).toFixed(1)} TB`, note: `${(10 / 6.0).toFixed(2)} T tokens` },
           ],
         };
       },

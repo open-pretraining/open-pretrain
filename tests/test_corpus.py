@@ -134,3 +134,15 @@ class CorpusTests(unittest.TestCase):
             self.assertTrue(
                 set(row).isdisjoint({"txt_lines", "pdf_bytes", "txt_path", "pdf_path"})
             )
+
+    def test_paper_notes_cover_all_papers(self):
+        notes_path = ROOT / "catalog" / "paper_notes.json"
+        self.assertTrue(notes_path.exists(), "catalog/paper_notes.json must exist")
+        notes = json.loads(notes_path.read_text(encoding="utf-8"))
+        self.assertEqual(set(notes), set(self.by_id))
+        for aid, entry in notes.items():
+            with self.subTest(arxiv_id=aid):
+                self.assertIsInstance(entry.get("tldr"), str)
+                self.assertIsInstance(entry.get("why"), str)
+                self.assertGreaterEqual(len(entry["tldr"].strip()), 20)
+                self.assertGreaterEqual(len(entry["why"].strip()), 20)

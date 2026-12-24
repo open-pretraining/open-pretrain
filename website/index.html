@@ -34,7 +34,7 @@
         <h1>LLM Pretraining by the Numbers</h1>
         <p class="subtitle">
           Every FLOP, byte, token, watt, and dollar between raw text and a frontier model—grounded in
-          Original arXiv papers and interactive math you can sanity-check in real time.
+          original arXiv papers and interactive math you can sanity-check in real time.
         </p>
       </div>
     </header>
@@ -236,7 +236,7 @@
           <tr><td>Chinchilla compute-optimal</td><td class="mono">D ≈ 20 · N</td><td><code>2203.15556</code> — minimum training loss per FLOP; ignores serving economics.</td></tr>
           <tr><td>Inference-optimal overtraining</td><td class="mono">D ≈ 200N – 6,500N</td><td><code>2401.00448</code> — SmolLM2 1.7B trained on 11T tokens (<strong>323× Chinchilla</strong>).</td></tr>
           <tr><td>Data repetition cliff</td><td class="mono">~4 epochs</td><td><code>2305.16264</code>, <code>2605.01640</code> — ~4× repeats ≈ fresh data; diminishing returns accelerate after.</td></tr>
-          <tr><td>FlashAttention-3 (H100)</td><td class="mono">740 TF (BF16) · 1.2 PF (FP8)</td><td><code>2407.08608</code> — 75% H100 utilization via Hopper TMA asynchrony &amp; warp specialization.</td></tr>
+          <tr><td>FlashAttention-3 (H100)</td><td class="mono">740 TF (FP16) · 1.2 PF (FP8)</td><td><code>2407.08608</code> — 75% H100 utilization via Hopper TMA asynchrony &amp; warp specialization.</td></tr>
           <tr><td>FlashAttention-4 (B200)</td><td class="mono">1,613 TF (BF16 · 71% util)</td><td><code>2603.05451</code> — Blackwell asymmetric pipeline co-design (2.7× faster than Triton).</td></tr>
           <tr><td>H100 arithmetic intensity ridge</td><td class="mono">~295 FLOPs / byte</td><td>989 TF/s ÷ 3.35 TB/s. GEMMs are compute-bound; norms/RoPE/softmax are memory-bound.</td></tr>
           <tr><td>Mega-cluster hardware failures</td><td class="mono">419 / 54 days (~7.8/day)</td><td><code>2407.21783</code> — Llama 3 405B on 16K H100s: 78% hardware faults, yet &gt;90% effective uptime.</td></tr>
@@ -331,7 +331,7 @@
   <script>
     const {
       $, fmtMoney, fmtParams, fmtTokens, fmtSci, fmtSciPlain, fmtDuration,
-      announce, initChrome, createWorkbench, createExperiment,
+      announce, initChrome, setSelectIfValid, createWorkbench, createExperiment,
     } = window.OP;
     initChrome();
 
@@ -612,15 +612,25 @@
         opt: $("optSelect").value,
         mfu: $("mfuSlider").value,
         nGpu: String(parseGpuCount(false)),
+        cm: [...document.querySelectorAll(".cm-box")]
+          .map((el, i) => (el.checked ? String(i) : ""))
+          .filter(Boolean)
+          .join(","),
       }),
       applyState: (cfg) => {
-        if (cfg.act !== undefined) $("activeParams").value = cfg.act;
-        if (cfg.tot !== undefined) $("totalParams").value = cfg.tot;
-        if (cfg.tok !== undefined) $("tokensT").value = cfg.tok;
-        if (cfg.gpu !== undefined) $("gpuSelect").value = cfg.gpu;
-        if (cfg.opt !== undefined) $("optSelect").value = cfg.opt;
-        if (cfg.mfu !== undefined) $("mfuSlider").value = cfg.mfu;
-        if (cfg.nGpu !== undefined) $("numGpus").value = cfg.nGpu;
+        if (cfg.act !== undefined && Number.isFinite(Number(cfg.act))) $("activeParams").value = cfg.act;
+        if (cfg.tot !== undefined && Number.isFinite(Number(cfg.tot))) $("totalParams").value = cfg.tot;
+        if (cfg.tok !== undefined && Number.isFinite(Number(cfg.tok))) $("tokensT").value = cfg.tok;
+        setSelectIfValid($("gpuSelect"), cfg.gpu);
+        setSelectIfValid($("optSelect"), cfg.opt);
+        if (cfg.mfu !== undefined && Number.isFinite(Number(cfg.mfu))) $("mfuSlider").value = cfg.mfu;
+        if (cfg.nGpu !== undefined && Number.isFinite(Number(cfg.nGpu))) $("numGpus").value = cfg.nGpu;
+        if (cfg.cm !== undefined) {
+          const idxs = new Set(String(cfg.cm).split(",").filter(Boolean));
+          document.querySelectorAll(".cm-box").forEach((el, i) => {
+            el.checked = idxs.has(String(i));
+          });
+        }
       },
       onAfterApply: () => recalc(false),
       getMetrics: () => {
@@ -628,7 +638,7 @@
         return [
           { key: "cost", label: "Est. Cloud Cost", raw: c.cost, display: fmtMoney(c.cost), fmtDelta: fmtMoney, lowerIsBetter: true },
           { key: "gpuHours", label: "Total GPU-Hours", raw: c.gpuHours, display: `${c.gpuHours.toFixed(1)} hrs`, fmtDelta: (v) => `${v.toFixed(1)} hrs`, lowerIsBetter: true },
-          { key: "wallHours", label: "Idealized Wall Time", raw: c.wallHours, display: c.exceedsPhysical ? "Infeasible (OOM)" : fmtDuration(c.wallHours), fmtDelta: fmtDuration, lowerIsBetter: true },
+          { key: "wallHours", label: "Idealized Wall Time", raw: c.exceedsPhysical ? NaN : c.wallHours, display: c.exceedsPhysical ? "Infeasible (OOM)" : fmtDuration(c.wallHours), fmtDelta: fmtDuration, lowerIsBetter: true },
           { key: "vram", label: "Static VRAM (Total)", raw: c.staticVramGb, display: `${c.staticVramGb.toFixed(1)} GB`, fmtDelta: (v) => `${v.toFixed(1)} GB`, lowerIsBetter: true },
         ];
       },

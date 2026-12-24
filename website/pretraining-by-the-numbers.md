@@ -170,7 +170,7 @@ A modern GPU is ridiculously fast at multiplying matrices and painfully slow at 
 - Large dense matrix multiplies (with big batch sizes) easily clear 295 FLOPs/byte → **compute-bound** (good!).
 - Elementwise ops (RMSNorm, RoPE, softmax, dropout) do 1–5 FLOPs/byte → **memory-bandwidth-bound** (bad—fuse them with `torch.compile` or Triton!).
 - **Why FlashAttention mattered so much:**
-  - **FlashAttention-3 (`2407.08608`)** exploits Hopper TMA asynchrony and warp specialization to reach **740 TFLOPs/s (75% utilization)** in BF16 and **1.2 PFLOPs/s** in FP8 on H100.
+  - **FlashAttention-3 (`2407.08608`)** exploits Hopper TMA asynchrony and warp specialization to reach **740 TFLOPs/s (75% utilization)** in FP16 and **1.2 PFLOPs/s** in FP8 on H100.
   - **FlashAttention-4 (`2603.05451`)** co-designs asymmetric pipelines for Blackwell, reaching **1,613 TFLOPs/s (71% utilization)** in BF16 on B200 (**2.7× faster than Triton**).
 
 ### Turning FLOPs Into Wall-Clock Time

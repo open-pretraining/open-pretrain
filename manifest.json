@@ -10882,7 +10882,7 @@
     "pdf_url": "https://arxiv.org/pdf/2611.27148.pdf",
     "category": "07-rl-and-post-training",
     "short_label": "Structure Over Scale (RLVR Adapters)",
-    "why_it_matters": "Uncovers the full fine-tuning effective-rank paradox under cold-start GRPO and shows structured adapters can beat full-parameter updates in RLVR."
+    "why_it_matters": "Uncovers LoRA rank collapse at higher ranks under cold-start GRPO and shows structured adapters (DoRA, QuanTA) match full fine-tuning while updating <0.6% of parameters."
   },
   {
     "arxiv_id": "2607.24653",

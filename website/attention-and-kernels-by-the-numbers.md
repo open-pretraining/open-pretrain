@@ -46,7 +46,7 @@ Every generation of NVIDIA GPUs scales **Tensor Core FLOPs** much faster than **
 |---|---|---|---:|---|
 | **FlashAttention-1** | `2205.14135` | A100 | ~120–140 TFLOPs/s | Tiled online softmax in SRAM; never writes $S \times S$ to HBM ($O(S)$ memory). |
 | **FlashAttention-2** | `2307.08691` | A100 | ~220 TFLOPs/s (~2× FA1) | Sequence-length parallelism + fewer non-matmul FLOPs + better warp partitioning. |
-| **FlashAttention-3** | `2407.08608` | **H100 (Hopper)** | **740 TFLOPs/s** BF16 (75% util) · **1.2 PFLOPs/s** FP8 | Warp specialization, TMA asynchronous copy, GEMM/softmax overlap, incoherent FP8 (**2.6×** lower error). |
+| **FlashAttention-3** | `2407.08608` | **H100 (Hopper)** | **740 TFLOPs/s** FP16 (75% util) · **1.2 PFLOPs/s** FP8 | Warp specialization, TMA asynchronous copy, GEMM/softmax overlap, incoherent FP8 (**2.6×** lower error). |
 | **FlashAttention-4** | `2603.05451` | **B200 (Blackwell)** | **1,613 TFLOPs/s** BF16 (**71% util**) | Fully async UMMA + Tensor Memory (TMEM) pipelines solving asymmetric softmax vs. MMA scaling (**2.7×** over Triton). |
 
 ### Beyond Attention: Fused Kernels Everywhere Else

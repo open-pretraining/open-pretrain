@@ -49,7 +49,7 @@
       <div class="card">
         <div class="kpi-label">FlashAttention-3 (H100) <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val green">740 / 1,200 TF</div>
-        <div class="kpi-sub">2407.08608: 75% BF16 util · 1.2 PFLOPs/s in FP8</div>
+        <div class="kpi-sub">2407.08608: 75% FP16 util · 1.2 PFLOPs/s in FP8</div>
       </div>
       <div class="card">
         <div class="kpi-label">DeepSeek MLA KV Savings <span class="ev-badge ev-reported">reported</span></div>
@@ -135,7 +135,7 @@
         <tbody>
           <tr><td><strong>FlashAttention-1</strong> <a href="https://arxiv.org/abs/2205.14135"><code>2205.14135</code></a></td><td>A100</td><td class="mono">~130 TF/s · O(S) VRAM</td><td>Tiled SRAM online softmax eliminating O(S²) HBM materialization.</td></tr>
           <tr><td><strong>FlashAttention-2</strong> <a href="https://arxiv.org/abs/2307.08691"><code>2307.08691</code></a></td><td>A100</td><td class="mono">~220 TF/s (~2× FA1)</td><td>Parallelizes across sequence length; cuts non-matmul overhead.</td></tr>
-          <tr><td><strong>FlashAttention-3</strong> <a href="https://arxiv.org/abs/2407.08608"><code>2407.08608</code></a></td><td>H100</td><td class="mono">740 TF (BF16) · 1.2 PF (FP8)</td><td>Hopper TMA asynchrony + warp specialization + 2.6× lower FP8 error.</td></tr>
+          <tr><td><strong>FlashAttention-3</strong> <a href="https://arxiv.org/abs/2407.08608"><code>2407.08608</code></a></td><td>H100</td><td class="mono">740 TF (FP16) · 1.2 PF (FP8)</td><td>Hopper TMA asynchrony + warp specialization + 2.6× lower FP8 error.</td></tr>
           <tr><td><strong>FlashAttention-4</strong> <a href="https://arxiv.org/abs/2603.05451"><code>2603.05451</code></a></td><td>B200</td><td class="mono">1,613 TF (BF16 · 71% util)</td><td>Blackwell async UMMA + TMEM pipelining (2.7× over Triton).</td></tr>
           <tr><td><strong>Native Sparse Attention</strong> <a href="https://arxiv.org/abs/2502.11089"><code>2502.11089</code></a></td><td>64K+ ctx</td><td class="mono">Hardware-aligned sparse</td><td>Compressed + top-k block + sliding window; faster fwd, bwd &amp; decode.</td></tr>
           <tr><td><strong>Liger Kernel</strong> <a href="https://arxiv.org/abs/2410.10989"><code>2410.10989</code></a></td><td>Triton</td><td class="mono">+20% speed · -60% VRAM</td><td>Fused Linear Cross-Entropy eliminates giant FP32 logit buffers.</td></tr>
@@ -174,7 +174,7 @@
 
   <script src="common.js"></script>
   <script>
-    const { $, fmtGb, announce, initChrome, createWorkbench, createExperiment } = window.OP;
+    const { $, fmtGb, announce, initChrome, setSelectIfValid, createWorkbench, createExperiment } = window.OP;
     initChrome();
 
     let lastCalc = null;
@@ -234,10 +234,10 @@
         p: $("kvPrec").value,
       }),
       applyState: (cfg) => {
-        if (cfg.s !== undefined) $("kvSeq").value = cfg.s;
-        if (cfg.b !== undefined) $("kvBatch").value = cfg.b;
-        if (cfg.l !== undefined) $("kvLayers").value = cfg.l;
-        if (cfg.p !== undefined) $("kvPrec").value = cfg.p;
+        if (cfg.s !== undefined && Number.isFinite(Number(cfg.s))) $("kvSeq").value = cfg.s;
+        if (cfg.b !== undefined && Number.isFinite(Number(cfg.b))) $("kvBatch").value = cfg.b;
+        if (cfg.l !== undefined && Number.isFinite(Number(cfg.l))) $("kvLayers").value = cfg.l;
+        setSelectIfValid($("kvPrec"), cfg.p);
       },
       onAfterApply: () => update(false),
       getMetrics: () => {

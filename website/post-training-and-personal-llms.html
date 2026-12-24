@@ -221,7 +221,7 @@
 
   <script src="common.js"></script>
   <script>
-    const { $, fmtMoney, announce, initChrome, createWorkbench, createExperiment } = window.OP;
+    const { $, fmtMoney, announce, initChrome, setSelectIfValid, createWorkbench, createExperiment } = window.OP;
     initChrome();
 
     let lastCalc = null;
@@ -290,12 +290,12 @@
         pm: $("personalModel").value,
       }),
       applyState: (cfg) => {
-        if (cfg.bp !== undefined) $("rlPrompts").value = cfg.bp;
-        if (cfg.g !== undefined) $("rlGroup").value = cfg.g;
-        if (cfg.len !== undefined) $("rlLen").value = cfg.len;
-        if (cfg.st !== undefined) $("rlSteps").value = cfg.st;
-        if (cfg.rlm !== undefined) $("rlModel").value = cfg.rlm;
-        if (cfg.pm !== undefined) $("personalModel").value = cfg.pm;
+        if (cfg.bp !== undefined && Number.isFinite(Number(cfg.bp))) $("rlPrompts").value = cfg.bp;
+        if (cfg.g !== undefined && Number.isFinite(Number(cfg.g))) $("rlGroup").value = cfg.g;
+        if (cfg.len !== undefined && Number.isFinite(Number(cfg.len))) $("rlLen").value = cfg.len;
+        if (cfg.st !== undefined && Number.isFinite(Number(cfg.st))) $("rlSteps").value = cfg.st;
+        setSelectIfValid($("rlModel"), cfg.rlm);
+        setSelectIfValid($("personalModel"), cfg.pm);
       },
       onAfterApply: () => update(false),
       getMetrics: () => {

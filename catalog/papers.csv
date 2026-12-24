@@ -236,6 +236,6 @@ arxiv_id,category,short_label,why_it_matters
 2608.29188,07-rl-and-post-training,Locked at the Entrance (RLVR Diversity),"Explains why RLVR boosts pass@1 while shrinking pass@k diversity: probability mass collapses at the very first reasoning step while deeper paths stay intact."
 2608.29296,07-rl-and-post-training,Large-Batch LLM RL Scaling,"Measures when larger rollout batch sizes actually speed up GRPO wall-clock convergence and how to retune learning rates to unlock them."
 2609.01573,07-rl-and-post-training,SFT vs. RL Annotation Scaling,"Quantifies the optimal split of a fixed human annotation budget between supervised fine-tuning and reinforcement learning as model size scales."
-2611.27148,07-rl-and-post-training,Structure Over Scale (RLVR Adapters),"Uncovers the full fine-tuning effective-rank paradox under cold-start GRPO and shows structured adapters can beat full-parameter updates in RLVR."
+2611.27148,07-rl-and-post-training,Structure Over Scale (RLVR Adapters),"Uncovers LoRA rank collapse at higher ranks under cold-start GRPO and shows structured adapters (DoRA, QuanTA) match full fine-tuning while updating <0.6% of parameters."
 2607.24653,08-frontier-recipes,Kimi K3,"Moonshot AI's mid-2026 open-frontier MoE foundation model pushing trillion-scale reasoning, long-horizon coding, and agentic benchmarks."
 2609.19969,08-frontier-recipes,DeepSeek-V4.1-Flash (KV Compression),"DeepSeek's late-2026 ultra-efficient model pushing extreme KV-cache compression (FP4 KV + bounded sliding-window replay) for long-horizon agent workloads."
