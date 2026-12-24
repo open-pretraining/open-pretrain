@@ -56,11 +56,11 @@
     "why": "Exposes the statistical danger of uncurated recursive synthetic data and explains why provenance filtering and authentic human text are vital to prevent diversity collapse."
   },
   "2403.08763": {
-    "tldr": "Showed that combining learning rate re-warming, LR re-decaying, and replay of prior data enables continual pretraining to match full from-scratch retraining on both weak (English-to-English) and strong (English-to-German) shifts up to 10B parameters, while proposing cosine alternatives that avoid fixed token budgets.",
+    "tldr": "Showed that combining learning rate re-warming, LR re-decaying, and replay of prior data lets continual pretraining match full from-scratch retraining on weak (English-to-English) and strong (English-to-German) shifts at 405M parameters, and on the weak shift at 10B. Also proposed cosine alternatives that avoid fixed token budgets.",
     "why": "Gives practitioners a proven, compute-saving recipe for updating pretrained base models on new data without catastrophic forgetting or paying to retrain from zero."
   },
   "2101.00027": {
-    "tldr": "Curated The Pile, an 825 GiB open English corpus blending 22 diverse high-quality subsets across academic, professional, code, book, and web sources, and open-sourced its construction code. Showed that models trained on The Pile beat Raw CC and CC-100 across all components and downstream evaluations.",
+    "tldr": "Curated The Pile, an 825 GiB open English corpus blending 22 diverse high-quality subsets across academic, professional, code, book, and web sources, and open-sourced its construction code. Showed that models trained on The Pile beat Raw CC and CC-100 on every Pile component and on WikiText, with little change on LAMBADA.",
     "why": "Set the foundational open-data blueprint for modern LLM pretraining by showing that diverse academic, technical, and web sources substantially boost cross-domain generalization."
   },
   "2402.19173": {
@@ -84,7 +84,7 @@
     "why": "Proves for the first time at 8B/4T scale that models can operate directly on raw bytes without a fixed subword vocabulary while scaling better at fixed inference cost."
   },
   "2605.08044": {
-    "tldr": "Addressed slow byte-by-byte decoding in BLT via three mechanisms: BLT-Diffusion (BLT-D) trained with an auxiliary block-wise diffusion objective to emit multiple bytes in parallel, BLT Self-speculation (BLT-S) drafting extra bytes with the local decoder, and BLT-DV combining diffusion with autoregressive verification. All approaches cut estimated generation memory-bandwidth costs by over 50%.",
+    "tldr": "Addressed slow byte-by-byte decoding in BLT via three mechanisms: BLT-Diffusion (BLT-D) trained with an auxiliary block-wise diffusion objective to emit multiple bytes in parallel, BLT Self-speculation (BLT-S) drafting extra bytes with the local decoder, and BLT-DV combining diffusion with autoregressive verification. Each can cut estimated generation memory-bandwidth cost by over 50%, depending on settings.",
     "why": "Removes the primary latency and memory-bandwidth bottleneck of byte-level LLMs, making tokenizer-free architectures practical for real-world autoregressive serving."
   },
   "2507.07955": {
@@ -116,11 +116,11 @@
     "why": "Made post-hoc long-context extension to 64K–128K+ tokens cheap and practical without retraining models from scratch on long sequences."
   },
   "2305.13245": {
-    "tldr": "Introduced Grouped-Query Attention (GQA), which shares fewer key-value heads across query-head groups, plus a recipe to uptrain multi-head checkpoints using 5% of original pretraining compute. Uptrained GQA matches multi-head attention quality while achieving inference speed comparable to single-KV-head multi-query attention.",
+    "tldr": "Introduced Grouped-Query Attention (GQA), which shares fewer key-value heads across query-head groups, plus a recipe to uptrain multi-head checkpoints using 5% of original pretraining compute. Uptrained GQA comes close to multi-head attention quality while achieving inference speed comparable to single-KV-head multi-query attention.",
     "why": "Solved the autoregressive KV-cache memory-bandwidth bottleneck in production LLMs, letting serving stacks cut KV-cache size several-fold with negligible quality loss."
   },
   "2302.05442": {
-    "tldr": "Developed a stable training recipe to scale Vision Transformers from 4B to 22B parameters (ViT-22B), introducing key stability measures including QK-Norm to prevent attention logit growth. Showed steady downstream gains with scale alongside improved fairness tradeoffs, shape/texture bias alignment, and robustness.",
+    "tldr": "Developed a stable training recipe to scale Vision Transformers from 4B to 22B parameters (ViT-22B), adopting key stability measures including QK-Norm to prevent attention logit growth. Showed steady downstream gains with scale alongside improved fairness tradeoffs, shape/texture bias alignment, and robustness.",
     "why": "Popularized QK-Norm—normalizing queries and keys before attention dot products—which LLM teams widely adopted to prevent attention logit blowups and training divergence at scale."
   },
   "2101.03961": {
@@ -153,7 +153,7 @@
   },
   "2502.13189": {
     "tldr": "Applied Mixture-of-Experts routing to attention blocks in MoBA so each token autonomously selects relevant context blocks without rigid window or sink biases, while allowing seamless switching between sparse and full attention. Deployed in production to serve Kimi's long-context requests.",
-    "why": "Offers a flexible, drop-in sparse attention alternative that avoids brittle hand-crafted sparsity patterns and scales long-context inference in production."
+    "why": "Offers a flexible sparse attention alternative that avoids brittle hand-crafted sparsity patterns and scales long-context inference in production, though existing models need continued training to use it."
   },
   "2501.00663": {
     "tldr": "Introduced Titans, architectures pairing short-term attention with a neural long-term memory module that learns to memorize historical context at test time while training in parallel. Outperforms Transformers and modern linear recurrent models across language, reasoning, genomics, and time series, scaling past 2M-token needle-in-haystack contexts.",
@@ -169,7 +169,7 @@
   },
   "2503.14456": {
     "tldr": "Introduced RWKV-7, a constant-memory, constant-per-token-time architecture generalizing the delta rule with vector-valued gating, in-context learning rates, and relaxed value replacement. Capable of state tracking and recognizing all regular languages while remaining training-parallelizable, a 2.9B model trained on an open 3.1T-token multilingual corpus matches 3B English SoTA and sets a new 3B multilingual SoTA.",
-    "why": "Proves that pure O(1)-memory recurrent models can break the TC0 expressivity ceiling of standard Transformers on state tracking while competing head-to-head at 3B scale."
+    "why": "Shows, under standard complexity conjectures, that pure O(1)-memory recurrent models can break the TC0 expressivity ceiling of standard Transformers on state tracking while competing head-to-head at 3B scale."
   },
   "2401.04088": {
     "tldr": "Released Mixtral 8x7B under Apache 2.0, a sparse MoE extending Mistral 7B with eight feedforward experts per layer where a router picks two per token—giving 47B total parameters but only 13B active per token over a 32K context. Matches or outperforms Llama 2 70B and GPT-3.5 across benchmarks, especially in math, code, and multilingual tasks.",
@@ -193,7 +193,7 @@
   },
   "2409.11321": {
     "tldr": "Proved that Shampoo (with 1/2 power) equals running Adafactor in the preconditioner's eigenbasis, and created SOAP to run Adam's moment updates inside Shampoo's slowly updated eigenbasis with only one extra hyperparameter. On 360M and 660M LLM pretraining in the large-batch regime, SOAP cuts iterations by over 40% and wall-clock time by over 35% versus AdamW.",
-    "why": "Made second-order Shampoo-style preconditioning practical for LLM pretraining by eliminating the performance drop caused by infrequent eigendecompositions."
+    "why": "Made second-order Shampoo-style preconditioning more practical for LLM pretraining by sharply reducing the performance drop caused by infrequent eigendecompositions."
   },
   "2502.16982": {
     "tldr": "Scaled the matrix-orthogonalizing Muon optimizer to large LLMs by adding weight decay and tuning per-parameter update scales, achieving ~2x compute efficiency over AdamW in compute-optimal scaling laws without extra tuning. Trained Moonlight, a 3B/16B MoE on 5.7T tokens, advancing the FLOP-performance Pareto frontier and open-sourcing a memory-optimal distributed Muon.",
@@ -241,7 +241,7 @@
   },
   "2505.13416": {
     "tldr": "Gluon unifies Linear Minimization Oracle (LMO) optimizers like Muon and Scion under a refined layer-wise smoothness model that reflects how neural networks are actually optimized in practice. Its theoretical stepsizes closely match fine-tuned empirical values on NanoGPT and CNNs, overcoming prior analyses that assumed unrealistic smoothness and yielded tiny stepsizes.",
-    "why": "It bridges theory and practice for layer-wise LMO optimizers, giving practitioners principled stepsize predictions that explain why Muon and Scion outperform AdamW."
+    "why": "It bridges theory and practice for layer-wise LMO optimizers, giving practitioners principled stepsize predictions that could replace costly manual tuning of Muon and Scion."
   },
   "2606.27153": {
     "tldr": "DMuon is a drop-in distributed Muon runtime that overcomes the 2x+ overhead of naive matrix-orthogonalization steps and Newton-Schulz iterations. Across LLM and embodied foundation model workloads, it speeds up optimizer steps by 6.85x-163.00x and end-to-end step time by 1.48x-3.01x.",
@@ -256,12 +256,12 @@
     "why": "Balancing both rows and columns eliminates update-scale imbalances that row-only normalization misses while cutting optimizer memory below AdamW."
   },
   "2610.37647": {
-    "tldr": "Analyzing accumulated effective learning rates reveals that vanilla Muon only accumulates updates logarithmically over long runs, whereas slowing weight-norm growth restores linear or sublinear progress. MuonGS uses Gram-Schmidt projection to remove each update's radial component without fixing weight norms, achieving over 10% speedup on a 1.2B dense model at matched validation loss to MuonH.",
+    "tldr": "Analyzing accumulated effective learning rates shows that vanilla Muon's can grow only logarithmically in the worst case, while bounding weight norms guarantees linear growth. MuonGS uses Gram-Schmidt projection to remove each update's radial component without fixing weight norms, guaranteeing at least square-root growth and an estimated 10%+ speedup over MuonH on a 1.2B dense model at matched validation loss.",
     "why": "Relaxing rigid weight-norm constraints keeps effective learning rates alive late into overtraining, yielding faster convergence on long pretraining horizons."
   },
   "2610.17285": {
-    "tldr": "G-Scion replaces hard-coded per-layer optimizer rules with a measurable directional quadratic score built from gradient alignments and Hessian-vector products to route layers between sign and spectral updates. On 31M GPT-2 and ViT-B/16, dynamically routing layers (such as shifting the output layer from spectral warmup to sign) beats fixed Scion in validation loss.",
-    "why": "It turns mixed-optimizer geometry assignment from guesswork into a measurable per-layer criterion, showing even output and edge layers benefit from adaptive routing."
+    "tldr": "G-Scion replaces hard-coded per-layer optimizer rules with a measurable directional quadratic score built from gradient alignments and Hessian-vector products to route layers between sign and spectral updates. On 31M GPT-2, routing the output layer from spectral warmup to sign beats fixed Scion in validation loss; on ViT-B/16, a fixed spectral edge assignment also beats Scion.",
+    "why": "It turns mixed-optimizer geometry assignment from guesswork into a measurable per-layer criterion, an early step toward choosing update geometry by evidence rather than layer type."
   },
   "2405.18392": {
     "tldr": "Training with a constant learning rate followed by cooldowns matches cosine-schedule scaling predictability without locking in a fixed training duration beforehand. Pairing this setup with stochastic weight averaging improves performance along the trajectory at no extra training cost.",
@@ -269,7 +269,7 @@
   },
   "2409.12517": {
     "tldr": "Pretraining LLMs in FP8 up to 2 trillion tokens uncovers late-stage training instabilities caused by SwiGLU weight alignment amplifying activation outliers. Introducing Smooth-SwiGLU alongside FP8-quantized Adam moments lets a 7B model train stably on 256 Intel Gaudi2 chips, matching BF16 quality with ~34% higher throughput.",
-    "why": "It pinpoints and fixes a delayed SwiGLU outlier failure mode that only surfaces on trillion-token runs, unlocking full-speed FP8 training with FP8 optimizer states."
+    "why": "It pinpoints and fixes a delayed SwiGLU outlier failure mode that only surfaces after roughly 200 billion tokens, unlocking full-speed FP8 training with FP8 optimizer states."
   },
   "2310.10537": {
     "tldr": "Microscaling (MX) formats pair a shared per-block scaling factor with narrow floating-point or integer elements (such as MXFP8, MXFP6, and MXFP4) as drop-in replacements for FP32 across more than two dozen benchmarks. The authors demonstrate the first generative language model training with sub-8-bit weights, activations, and gradients without changing the training recipe.",
@@ -300,7 +300,7 @@
     "why": "Pairing Hadamard transforms with optimal 8-dimensional E8 lattice packing shows how to squeeze LLMs down to 2 bits per weight while preserving usable fidelity."
   },
   "2001.08361": {
-    "tldr": "Cross-entropy loss in neural language models follows smooth power laws across over seven orders of magnitude in compute, dataset size, and parameter count, with width and depth shapes playing only a minor role. Because larger models are far more sample-efficient, these laws initially suggested training very large models on modest data and stopping well before convergence.",
+    "tldr": "Cross-entropy loss in neural language models follows smooth power laws in compute, dataset size, and parameter count, with some trends spanning over seven orders of magnitude and width and depth playing only a minor role. Because larger models are far more sample-efficient, these laws initially suggested training very large models on modest data and stopping well before convergence.",
     "why": "It established empirical power-law scaling as the quantitative backbone of LLM pretraining and sparked the multi-year race to calibrate compute-optimal budgets."
   },
   "2203.15556": {
@@ -337,7 +337,7 @@
   },
   "2407.08608": {
     "tldr": "FlashAttention-3 unlocks Hopper H100 hardware by using warp-specialization and TMA asynchrony to overlap data movement with Tensor Core execution, interleaving matmul and softmax, and adding block-quantized incoherent FP8 support. It runs 1.5x-2.0x faster than FlashAttention-2 in FP16 (up to 740 TFLOPs/s), hits nearly 1.2 PFLOPs/s in FP8, and cuts FP8 error by 2.6x.",
-    "why": "It closed the 35% Hopper utilization gap left by FlashAttention-2 and made accurate FP8 attention practical on H100 clusters."
+    "why": "It raised H100 attention utilization from FlashAttention-2's 35% to as much as 75% and made accurate FP8 attention practical on Hopper clusters."
   },
   "2603.05451": {
     "tldr": "FlashAttention-4 adapts attention pipelining for Blackwell B200/GB200 GPUs—where tensor-core FLOPs double faster than shared memory and exponential units—using larger asynchronous MMA tiles, software-emulated exponentials, and 2-CTA tensor memory modes. Written in Python-embedded CuTe-DSL with 20-30x faster compile times, it hits 1613 TFLOPs/s (71% BF16 utilization), up to 1.3x faster than cuDNN 9.13 and 2.7x faster than Triton.",
@@ -381,19 +381,19 @@
   },
   "2311.08105": {
     "tldr": "DiLoCo trains language models across poorly connected compute islands using a federated-style loop of many inner AdamW steps synchronized periodically via outer Nesterov momentum. On C4 with 8 workers, it matches fully synchronous training quality while communicating 500x less and tolerates non-IID data and fluctuating worker availability.",
-    "why": "Cutting inter-cluster communication by 500x proves frontier-style pretraining does not strictly require a single monolithic InfiniBand fabric."
+    "why": "Cutting inter-cluster communication by 500x at up to 400M parameters suggests that pretraining may not strictly require a single monolithic InfiniBand fabric."
   },
   "2304.11277": {
-    "tldr": "PyTorch FSDP co-designs ZeRO-style parameter, gradient, and optimizer sharding directly with PyTorch's Tensor implementation, dispatcher, and CUDA caching allocator. Benchmarks show it delivers near-linear TFLOPS scalability across thousands of GPUs while matching DDP speeds on models too large to replicate.",
+    "tldr": "PyTorch FSDP co-designs ZeRO-style parameter, gradient, and optimizer sharding directly with PyTorch's Tensor implementation, dispatcher, and CUDA caching allocator. Benchmarks on up to 512 GPUs show it matches DDP speed on small models and scales near-linearly in TFLOPS on models far too large for DDP.",
     "why": "Putting production-grade full sharding natively inside PyTorch democratized large-scale multi-node training without bespoke external runtimes."
   },
   "2211.15841": {
-    "tldr": "MegaBlocks reformulates dynamic Mixture-of-Experts routing as block-sparse matrix operations executed by custom GPU kernels, completely eliminating both token dropping and padding waste. It trains MoEs up to 40% faster than Tutel and 2.4x faster than dense Megatron-LM models.",
+    "tldr": "MegaBlocks reformulates dynamic Mixture-of-Experts routing as block-sparse matrix operations executed by custom GPU kernels, so it never drops tokens and needs only slight padding to fill blocks. It trains MoEs up to 40% faster than Tutel and 2.4x faster than dense Megatron-LM models.",
     "why": "Block-sparse MoE kernels solved the classic tradeoff between dropping tokens and wasting compute on padding, making dropless sparse training fast on GPUs."
   },
   "2309.14509": {
     "tldr": "DeepSpeed-Ulysses shards long inputs along the sequence dimension and uses all-to-all collectives so each GPU computes attention over full sequences for a subset of heads. Unlike competing sequence-parallel methods, its communication volume stays constant when sequence length and GPU count scale proportionally, training 2.5x faster at 4x longer contexts.",
-    "why": "Head-sharded all-to-all sequence parallelism became a staple primitive for training ultra-long-context LLMs efficiently when tensor parallelism alone runs out of heads or intra-node bandwidth."
+    "why": "Head-sharded all-to-all sequence parallelism became a staple primitive for training ultra-long-context LLMs efficiently, covering the sequence dimension that data, tensor, and pipeline parallelism leave out."
   },
   "2309.06180": {
     "tldr": "PagedAttention applies OS virtual-memory paging to LLM KV caches inside the vLLM serving engine, storing non-contiguous KV blocks to eliminate fragmentation and enable prefix sharing across requests. This cuts KV-cache waste near zero and lifts serving throughput by 2x-4x over FasterTransformer and Orca at matched latency.",
@@ -433,11 +433,11 @@
   },
   "2403.07691": {
     "tldr": "ORPO folds preference alignment directly into supervised fine-tuning by adding an odds-ratio penalty against disfavored responses, eliminating both the separate alignment stage and any reference model. Fine-tuning Phi-2, Llama-2, and Mistral on UltraFeedback alone yields strong scores (up to 7.32 MT-Bench and 66.19% IFEval) surpassing larger baselines.",
-    "why": "Combining SFT and preference alignment into a single reference-free training stage cuts post-training pipeline complexity and compute in half."
+    "why": "Combining SFT and preference alignment into a single reference-free training stage simplifies the post-training pipeline and halves the forward passes per batch compared with DPO."
   },
   "2402.03300": {
     "tldr": "DeepSeekMath 7B continues pretraining DeepSeek-Coder-Base-v1.5 on 120B Common Crawl math tokens plus code and text, hitting 51.7% on MATH without tools (60.9% with majority voting). Crucially, it introduces Group Relative Policy Optimization (GRPO), which drops PPO's value network by estimating baselines from group-sampled scores.",
-    "why": "GRPO cut PPO's memory and critic overhead in half while proving tailored web-math pretraining and group-relative RL can rival proprietary models in math."
+    "why": "GRPO removed PPO's critic and its memory cost, while showing that tailored web-math pretraining and group-relative RL can approach proprietary models in math."
   },
   "2501.12948": {
     "tldr": "DeepSeek-R1 demonstrates that pure reinforcement learning with verifiable rewards—without supervised reasoning demonstrations—spontaneously induces self-reflection, verification, and dynamic strategy shifts in LLMs. The resulting model excels on math, coding, and STEM benchmarks and successfully distills these reasoning patterns into smaller models.",
@@ -481,11 +481,11 @@
   },
   "2203.14465": {
     "tldr": "STaR iteratively teaches a language model to reason by generating chain-of-thought rationales, rationalizing backward from the ground-truth answer when it guesses wrong, and fine-tuning on the successful traces. Across reasoning benchmarks, it beats direct answer fine-tuning and matches fine-tuning a 30x larger model on CommonsenseQA.",
-    "why": "It established the self-play reasoning loop—generate, rationalize, and fine-tune on own traces—that underpins modern synthetic reasoning data generation and RL bootstrapping."
+    "why": "It established the self-training reasoning loop—generate, rationalize, and fine-tune on own traces—that underpins modern synthetic reasoning data generation and RL bootstrapping."
   },
   "2402.14740": {
-    "tldr": "Simple REINFORCE-style optimization strips away PPO's critic network and clipping complexity while outperforming PPO, DPO, and RAFT in RLHF alignment. It delivers online RL optimization with far lower computational cost and variance.",
-    "why": "It proved practitioners do not need heavy PPO actor-critic machinery for LLM post-training, paving the way for streamlined online RL methods like RLOO and GRPO."
+    "tldr": "Simple REINFORCE-style optimization strips away PPO's critic network and clipping complexity while outperforming PPO, DPO, and RAFT in RLHF alignment. It delivers online RL optimization at far lower computational cost, because PPO's variance reduction matters less in RLHF.",
+    "why": "It gave strong evidence that practitioners do not need heavy PPO actor-critic machinery for LLM post-training, and made RLOO a standard lightweight online RL baseline."
   },
   "2212.08073": {
     "tldr": "Constitutional AI replaces human harmlessness labels with a written list of rules, using an LLM to self-critique and revise outputs before training a preference model on AI-judged comparisons (RLAIF). The resulting assistant explains its objections to harmful queries rather than issuing blunt refusals.",
@@ -516,11 +516,11 @@
     "why": "It provides complete transparency across the modern three-stage LLM lifecycle so teams can inspect and reproduce thinking-model development from raw data to RL."
   },
   "2502.02737": {
-    "tldr": "SmolLM2 overtrains 135M, 360M, and 1.7B language models on ~11 trillion tokens across a multi-stage data curriculum, creating new open datasets (FineMath, Stack-Edu, SmolTalk) where existing corpora fell short. Guided by small-scale ablations and stage-wise mixture tuning, the 1.7B model outperforms Qwen2.5-1.5B and Llama3.2-1B.",
+    "tldr": "SmolLM2 overtrains a 1.7B language model on ~11 trillion tokens across a multi-stage data curriculum (with 360M and 135M siblings on 4T and 2T), creating new open datasets (FineMath, Stack-Edu, SmolTalk) where existing corpora fell short. Guided by small-scale ablations and stage-wise mixture tuning, the 1.7B model outperforms Qwen2.5-1.5B and Llama3.2-1B.",
     "why": "It offers a practical open blueprint for squeezing maximum capability out of compact edge-friendly models through aggressive overtraining and curated multi-stage data mixtures."
   },
   "2503.19786": {
-    "tldr": "Gemma 3 spans 1B to 27B multimodal open models with 128K context, slashing long-context KV-cache memory growth via a 5:1 ratio of short-span local sliding-window to global attention layers. Trained with distillation and an updated post-training recipe, Gemma3-4B-IT rivals Gemma2-27B-IT and Gemma3-27B-IT competes with Gemini-1.5-Pro.",
+    "tldr": "Gemma 3 spans 1B to 27B open models, with vision and 128K context from 4B up, slashing long-context KV-cache memory growth via a 5:1 ratio of short-span local sliding-window to global attention layers. Trained with distillation and an updated post-training recipe, Gemma3-4B-IT rivals Gemma2-27B-IT and Gemma3-27B-IT competes with Gemini-1.5-Pro.",
     "why": "Its 5:1 local-to-global attention ratio and distillation recipe show how to unlock 128K multimodal context on modest hardware without blowing up KV-cache memory."
   },
   "2505.09388": {
@@ -552,7 +552,7 @@
     "why": "It set a high-watermark baseline for dense open-weight models and showed how scaling high-quality pretraining corpora to 18T tokens compresses the gap to much larger architectures."
   },
   "2307.09288": {
-    "tldr": "Llama 2 pretrains 7B to 70B open foundation models on 2T tokens using grouped-query attention and pairs them with Llama 2-Chat models tuned via supervised fine-tuning and iterative RLHF. Human evaluations for helpfulness and safety show the chat models rival closed-source baselines of the era.",
+    "tldr": "Llama 2 pretrains 7B to 70B open foundation models on 2T tokens, with grouped-query attention in the largest sizes, and pairs them with Llama 2-Chat models tuned via supervised fine-tuning and iterative RLHF. Human evaluations for helpfulness and safety suggest the chat models may be a suitable substitute for closed-source models.",
     "why": "It popularized grouped-query attention for inference efficiency and provided the foundational open playbook for iterative RLHF safety and helpfulness alignment."
   },
   "2409.20296": {
@@ -561,7 +561,7 @@
   },
   "2404.16019": {
     "tldr": "PRISM maps stated preferences and demographics of 1,500 participants across 75 countries—including UK and US census-representative samples—to 8,011 live conversations and fine-grained feedback across 21 LLMs. Case studies on value-laden and controversial issues expose sharp interpersonal and cross-cultural disagreements.",
-    "why": "Linking individual ratings to participant profiles across cultures proves that who annotates alignment data shapes model values and enables research into pluralistic personalization."
+    "why": "Linking individual ratings to participant profiles across cultures shows that model rankings depend on who gives the feedback, and enables research into pluralistic personalization."
   },
   "2504.07070": {
     "tldr": "Personalized and pluralistic LLM alignment techniques fall into training-time, inference-time, and user-modeling families, each analyzed in this comprehensive taxonomy. It compares each approach's strengths and limits alongside evaluation benchmarks and open problems.",
@@ -573,11 +573,11 @@
   },
   "2610.00061": {
     "tldr": "GAP-DPO analyzes the first-order interaction between expected user-utility gradients and DPO updates, showing that heuristic pair selection can decouple optimization from true user utility. By selecting preference pairs whose margins align with utility gradients and refreshing data per epoch, GAP-DPO improves stylistic fidelity and preference alignment over standard DPO.",
-    "why": "It reframes preference-pair curation from an ad-hoc heuristic into a principled geometric choice that makes personalized DPO substantially more data-efficient."
+    "why": "It reframes preference-pair curation from an ad-hoc heuristic into a principled geometric choice that improves personalized DPO's style match and output quality."
   },
   "2611.22210": {
     "tldr": "MPG-DPO uses low-cost multidimensional automated verifier scores and a user's historical comparisons to build a personalized preference cone for online DPO. It discards cone-dominated responses and queries only pairs that remain competitive yet maximally uncertain for that user, beating strong baselines under matched query budgets.",
-    "why": "It sharply reduces the human feedback queries needed to personalize an online-aligned LLM by filtering out candidates already ruled out by a user's inferred preference cone."
+    "why": "It gets more out of each feedback query when personalizing an online-aligned LLM by filtering out candidates already ruled out by a user's inferred preference cone."
   },
   "2106.09685": {
     "tldr": "LoRA freezes pretrained weights and injects small trainable rank-decomposition matrices into Transformer layers, cutting trainable parameters by 10,000x and GPU memory by 3x on GPT-3 175B compared to full Adam fine-tuning. It matches or beats full fine-tuning quality on RoBERTa, DeBERTa, GPT-2, and GPT-3 with zero extra inference latency.",
@@ -633,7 +633,7 @@
   },
   "2406.20094": {
     "tldr": "Persona Hub curates 1 billion diverse personas (~13% of world population) from web text to prompt LLMs from distinct perspectives at massive scale. Persona-driven synthesis generates diverse math and logic problems, user instructions, knowledge texts, game NPCs, and tool-use functions.",
-    "why": "Conditioning synthetic data generators on billions of grounded personas is a simple, scalable way to prevent mode collapse and diversify pretraining and post-training corpora."
+    "why": "Conditioning synthetic data generators on a billion grounded personas is a simple, scalable way to prevent mode collapse and diversify pretraining and post-training corpora."
   },
   "2504.02807": {
     "tldr": "MegaMath builds a 371B-token open math pretraining corpus by re-extracting Common Crawl with math-aware HTML parsing, mining math-related code from Stack-V2, and synthesizing QA, code, and interleaved text-code blocks. Extensive ablations confirm its quality and scale over prior open math datasets.",
@@ -701,7 +701,7 @@
   },
   "2509.25149": {
     "tldr": "NVIDIA's NVFP4 pretraining recipe combines Random Hadamard transforms (RHT) to tame block outliers, 2D block scaling across forward and backward passes, stochastic rounding for unbiased gradients, and selective high-precision layers. Validated on a 12B model trained for 10T tokens—the longest public 4-bit run—it matches FP8 training loss and downstream accuracy.",
-    "why": "It proves native 4-bit pretraining can sustain multi-trillion-token frontier runs without quality collapse, unlocking major speed and energy gains."
+    "why": "It shows native 4-bit pretraining can sustain a 10-trillion-token run at 12B parameters without quality collapse, which could bring major speed and energy gains."
   },
   "2505.14669": {
     "tldr": "Quartet derives a low-precision scaling law across bit-widths on Llama-style models and designs an accuracy-vs-compute-optimal native FP4 training scheme running all linear layers in low precision. Implemented with custom Blackwell CUDA kernels, fully FP4 training competes directly with FP16 and FP8 baselines.",
@@ -709,7 +709,7 @@
   },
   "2601.22813": {
     "tldr": "Quartet II introduces MS-EDEN, an unbiased micro-scaled quantization routine with over 2x lower quantization error than standard stochastic rounding, and integrates it into a fully-NVFP4 linear-layer training scheme. Validated up to 1.9B parameters on 38B tokens, it improves forward and backward gradient estimation and delivers up to 4.2x kernel speedup over BF16 on Blackwell GPUs.",
-    "why": "Replacing naive stochastic rounding with lower-variance unbiased MS-EDEN quantization closes the accuracy gap of NVFP4 pretraining while delivering over 4x matmul speedups over BF16."
+    "why": "Replacing naive stochastic rounding with lower-variance unbiased MS-EDEN quantization cuts NVFP4's pretraining loss gap to BF16 by 15–25% over prior methods, with kernels up to 4.2x faster than BF16."
   },
   "2505.16932": {
     "tldr": "Polar Express computes the matrix polar decomposition and matrix sign function via GPU-friendly matrix multiplications whose polynomial coefficients adapt each step by solving a minimax problem, proven worst-case optimal and stabilized for bfloat16. Plugged into the Muon optimizer on GPT-2 trained on 1B-10B FineWeb tokens, it consistently lowers validation loss across learning rates.",
@@ -780,7 +780,7 @@
     "why": "It breaks the dependency on bespoke CUDA kernels so researchers can experiment with new attention masks and score modifications without sacrificing FlashAttention speed."
   },
   "2501.01005": {
-    "tldr": "FlashInfer is a JIT-compiled attention serving engine using block-sparse, composable KV-cache layouts and CUDAGraph-compatible load-balanced scheduling. Integrated into vLLM, SGLang, and MLC-Engine, it cuts inter-token latency by 29–69% and long-context latency by 28–30% over compiler baselines.",
+    "tldr": "FlashInfer is a JIT-compiled attention serving engine using block-sparse, composable KV-cache layouts and CUDAGraph-compatible load-balanced scheduling. Integrated into vLLM, SGLang, and MLC-Engine, it cuts inter-token latency by 29–69% over compiler backends and long-context latency by 28–30%.",
     "why": "It solves heterogeneous KV-cache layout and dynamic batch scheduling bottlenecks in production LLM serving."
   },
   "2312.07104": {
@@ -817,10 +817,10 @@
   },
   "2509.14233": {
     "tldr": "Apertus is a fully open 8B and 70B LLM suite trained on 15T tokens across 1,800+ languages (~40% non-English) using only openly available data filtered for robots.txt exclusions, toxicity, and PII. Pretraining uses the Goldfish objective to suppress verbatim memorization while releasing all code, checkpoints, and data pipelines.",
-    "why": "It proves frontier-grade multilingual open models can be built from scratch with strict legal compliance, anti-memorization training, and full reproducibility."
+    "why": "It shows competitive multilingual open models can be built from scratch with data-compliance filtering, anti-memorization training, and full reproducibility."
   },
   "2504.03624": {
-    "tldr": "Nemotron-H replaces most self-attention layers with Mamba layers in 8B, 56B, and pruned-and-distilled 47B hybrid models trained in FP8. They match or beat similarly sized Qwen-2.5 and Llama-3.1 Transformers while running up to 3x faster at inference, with MiniPuzzle pruning adding another 20% speedup from 56B to 47B.",
+    "tldr": "Nemotron-H replaces most self-attention layers with Mamba layers in 8B, 56B, and pruned-and-distilled 47B hybrid models, with the 56B pretrained in FP8. They match or beat similarly sized Qwen-2.5 and Llama-3.1 Transformers while running up to 3x faster at inference, with MiniPuzzle pruning adding another 20% speedup from 56B to 47B.",
     "why": "It validates FP8 hybrid Mamba-Transformer architectures and structured pruning as practical ways to slash long-generation inference costs without losing Transformer accuracy."
   },
   "2512.20856": {
@@ -836,7 +836,7 @@
     "why": "It delivers strong agentic tool use, coding, and math in a parameter-efficient MoE while letting users toggle reasoning overhead per query."
   },
   "2402.05070": {
-    "tldr": "This framework formalizes pluralistic alignment into three operational goals—Overton, steerable, and distributional pluralism—paired with multi-objective, trade-off steerable, and jury-pluralistic benchmarks. Empirical evidence shows standard alignment procedures often collapse distributional diversity rather than preserving multiple valid human perspectives.",
+    "tldr": "This framework formalizes pluralistic alignment into three operational goals—Overton, steerable, and distributional pluralism—paired with multi-objective, trade-off steerable, and jury-pluralistic benchmarks. Initial evidence suggests standard alignment procedures might reduce distributional pluralism in models.",
     "why": "It gives alignment researchers concrete definitions and evaluation targets to prevent RLHF from flattening diverse human values into a single average voice."
   },
   "2408.10075": {
@@ -880,7 +880,7 @@
     "why": "It rethinks the standard Transformer residual stream so deep layers selectively mix earlier features instead of drowning them in uniform accumulation."
   },
   "2511.18903": {
-    "tldr": "Experiments on 1.5B models over 30B tokens reveal why ascending quality curricula often fail: decaying the learning rate to near zero leaves too little step size when the highest-quality data arrives at the end. Keeping a higher final learning rate or using checkpoint averaging instead of aggressive LR decay recovers a +1.64% benchmark gain over random shuffling.",
+    "tldr": "Experiments on 1.5B models over 30B tokens reveal why ascending quality curricula often fail: decaying the learning rate to near zero leaves too little step size when the highest-quality data arrives at the end. Combining a higher final learning rate with checkpoint averaging yields a +1.64% benchmark gain over random shuffling.",
     "why": "It exposes a hidden clash between cosine LR decay and data curricula, giving a simple schedule fix to actually benefit from saving best data for last."
   },
   "2505.03335": {
@@ -920,8 +920,8 @@
     "why": "It exposes a major blind spot in low-precision pretraining evals: matching aggregate loss does not guarantee equal factual knowledge retention."
   },
   "2612.10927": {
-    "tldr": "At pretraining data-mixture transitions, Muon's Newton-Schulz orthogonalization saturates on strong stale momentum directions from dropped sources, causing avoidable forgetting (e.g., forgetting web text faster during a web-to-Python switch). Zero-cost clearing of Muon's matrix momentum at known mixture boundaries lowers endpoint web loss by ~0.13 nats/token across 360M–7B models without hurting code loss.",
-    "why": "It gives Muon users a zero-cost, pre-registered fix for catastrophic forgetting across staged pretraining data switches."
+    "tldr": "At pretraining data-mixture transitions, Muon's Newton-Schulz orthogonalization saturates on strong stale momentum directions from dropped sources, causing avoidable forgetting (e.g., of web text after a web-to-Python switch). Zero-cost clearing of Muon's matrix momentum at known boundaries lowers endpoint web loss by ~0.13 nats/token in the main configuration, with smaller gains on 360M–7B public checkpoints, without hurting code loss.",
+    "why": "It gives Muon users a zero-cost step, backed by pre-registered tests, that reduces avoidable forgetting when a data source is dropped at a known boundary."
   },
   "2608.14071": {
     "tldr": "Studying scarce domain repetition under proportional token-to-parameter scaling shows that, at fixed TPP, the optimal repetition count rises mildly with model size. Across domains, optimal repetition correlates negatively with final validation loss—meaning lower-loss domains tolerate more repeats—while unique token count matters weakly.",
@@ -932,15 +932,15 @@
     "why": "It turns hyperparameter scaling-law estimation from a massive grid-search expense into an adaptive, low-cost experimental loop."
   },
   "2609.33016": {
-    "tldr": "Relative Generalization Invariance (RGI) shows that validation-loss differences between any two tokens stay nearly invariant across different optimizers and moderate architectural tweaks. By contrast, changing the pretraining data stream substantially shifts relative token-level generalization, a behavior reproduced in overparameterized quadratic models.",
+    "tldr": "Relative Generalization Invariance (RGI) shows that validation-loss differences between any two tokens stay nearly invariant across different optimizers and moderate architectural tweaks, an effect proven to emerge in an overparameterized quadratic model. By contrast, changing the pretraining data stream can substantially shift relative token-level generalization.",
     "why": "It clarifies that data mixture—far more than optimizer or minor architecture swaps—determines which capabilities and token distributions a model actually learns."
   },
   "2608.29188": {
-    "tldr": "Tracking enumerated solution families on Countdown under PPO and GRPO shows solution coverage drops up to 67% because per-token likelihood shifts concentrate 11x–16x more before the very first step than later in the chain. Giving an alternative opening prefix boosts completion rates from 0.018 to 0.212, and late-layer interpolation with early checkpoints recovers 37% coverage without hurting pass@1.",
-    "why": "It pinpoints why RLVR hurts pass@k diversity at the very first reasoning token and shows simple checkpoint-blending or staged SFT–DPO–RLVR fixes preserve breadth."
+    "tldr": "Tracking enumerated solution families on Countdown under PPO and GRPO shows solution coverage drops up to 67% because per-token likelihood shifts concentrate 11x–16x more before the first arithmetic operation than later in the chain. Giving an alternative opening prefix boosts completion rates from 0.018 to 0.212, and late-layer interpolation with early checkpoints raises coverage by 37% without hurting pass@1.",
+    "why": "It pinpoints why RLVR hurts pass@k diversity before the first reasoning step and shows simple checkpoint-blending or staged SFT–DPO–RLVR fixes preserve breadth."
   },
   "2608.29296": {
-    "tldr": "Separating statistical sample efficiency from rollout throughput shows larger RL batches only speed up wall-clock time-to-target when their throughput gain outweighs extra samples needed. With square-root learning-rate scaling in Adam, GRPO reaches up to 2.29x higher generation throughput and up to 29% faster time-to-target, whereas scaling batch size without retuning slows convergence.",
+    "tldr": "Separating statistical sample efficiency from rollout throughput shows larger RL batches only speed up wall-clock time-to-target when their throughput gain outweighs extra samples needed. Larger batches raise generation throughput up to 2.29x in PPO and 1.36x in GRPO; with learning-rate retuning, GRPO reaches its target up to 29% faster, whereas scaling batch size without retuning is slower.",
     "why": "It gives RL engineers a concrete rule—and the required LR scaling—to decide when larger rollout batches actually accelerate GRPO training."
   },
   "2609.01573": {
@@ -952,7 +952,7 @@
     "why": "Uncovers LoRA rank collapse at higher ranks under cold-start GRPO and shows structured adapters (DoRA, QuanTA) match full fine-tuning while updating under 0.6% of parameters."
   },
   "2607.24653": {
-    "tldr": "Kimi K3 is an open-weight 2.8T-parameter MoE (104B active) with native vision, a 1M-token context, Kimi Delta Attention, Attention Residuals, and Stable LatentMoE activating 16 of 896 routed experts for ~2.5x scaling efficiency over Kimi K2. Trained with million-token agentic RL across multiple reasoning-effort levels, it outperforms evaluated open models and most proprietary suites on long-horizon coding, reasoning, and agent tasks.",
+    "tldr": "Kimi K3 is an open-weight 2.8T-parameter MoE (104B active) with native vision, a 1M-token context, Kimi Delta Attention, Attention Residuals, and Stable LatentMoE activating 16 of 896 routed experts for ~2.5x scaling efficiency over Kimi K2. Trained with million-token agentic RL across multiple reasoning-effort levels, it trails Claude Fable 5 and GPT-5.6 Sol overall but beats the other open and proprietary models evaluated.",
     "why": "It combines linear-hybrid attention, depth-wise residual attention, and ultra-fine MoE routing at 2.8T scale to push open weights near proprietary frontier performance."
   },
   "2609.19969": {
