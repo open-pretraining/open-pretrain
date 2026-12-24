@@ -10,6 +10,8 @@ Estimate what it takes to train a language model, trace the assumptions to resea
 
 ## Quickstart: Train a Hatchling in Minutes
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/open-pretraining/open-pretrain/blob/main/notebooks/train_dragon_colab.ipynb) · [Try Micro-Hatchling live in your browser (zero install) →](https://openpretrain.ai/playground/)
+
 [scripts/dragon_train.py](scripts/dragon_train.py) is a single-file, zero-external-tokenizer PyTorch trainer implementing the architecture and memory budget from [*How to Pretrain Your Dragon (an LLM)*](https://openpretrain.ai/guides/how-to-pretrain-your-dragon/): byte-level BPE (`uint16`), RMSNorm, RoPE, GQA, QK-Norm, SwiGLU, activation checkpointing, chunked cross-entropy, Hybrid Muon + AdamW, WSD schedule, and tokenizer-invariant bits-per-byte (`val_bpb`) evaluation.
 
 Run the tiny **Hatchling** preset (`4.76M` parameters, `L=6, d=256, d_ff=704, V=2,048`) on the bundled CC0 arXiv abstract corpus (CPU, Apple Silicon MPS, or CUDA):
