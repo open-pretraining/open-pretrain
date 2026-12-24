@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="topnav">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <nav class="topnav" aria-label="By the Numbers series">
     <div class="topnav-inner">
       <a class="brand" href="index.html">open-<span>pretrain</span></a>
-      <div class="nav-links">
+      <div class="topnav-controls">
+        <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">Light mode</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+      <div class="nav-links" id="navLinks">
         <a href="index.html">01 Pretraining</a>
         <a href="optimizers.html">02 Optimizers</a>
         <a href="tokenizers.html">03 Tokenizers</a>
-        <a class="active" href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
+        <a class="active" aria-current="page" href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
         <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
-        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main" class="container" tabindex="-1">
     <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
       <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a>.
     </div>
@@ -38,22 +42,22 @@
 
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">FlashAttention-4 (B200)</div>
+        <div class="kpi-label">FlashAttention-4 (B200) <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val accent">1,613 TF/s</div>
         <div class="kpi-sub">2603.05451: 71% Blackwell BF16 utilization (2.7× over Triton)</div>
       </div>
       <div class="card">
-        <div class="kpi-label">FlashAttention-3 (H100)</div>
+        <div class="kpi-label">FlashAttention-3 (H100) <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val green">740 / 1,200 TF</div>
         <div class="kpi-sub">2407.08608: 75% BF16 util · 1.2 PFLOPs/s in FP8</div>
       </div>
       <div class="card">
-        <div class="kpi-label">DeepSeek MLA KV Savings</div>
+        <div class="kpi-label">DeepSeek MLA KV Savings <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val warn">-93.3%</div>
         <div class="kpi-sub">2405.04434: 5.76× max serving throughput, -42.5% training cost</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Liger Triton Kernels</div>
+        <div class="kpi-label">Liger Triton Kernels <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val">-60% VRAM</div>
         <div class="kpi-sub">2410.10989: Fused cross-entropy/RMSNorm/SwiGLU (+20% speed)</div>
       </div>
@@ -102,7 +106,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" role="region" aria-label="KV cache memory estimates">
         <div class="table-wrap" style="margin:0;">
           <table>
             <thead>
@@ -118,6 +122,9 @@
         </div>
       </div>
     </div>
+
+    <div id="attnWorkbench" class="workbench-wrap"></div>
+    <div id="attnExperiment"></div>
 
     <h2><span class="num">02</span> FlashAttention 1 → 4 Progression &amp; Sparse Frontiers</h2>
     <div class="table-wrap">
@@ -159,37 +166,34 @@
 </details>
 <!-- Generated bibliography -->
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
-    <footer>
-      <div>Open-Pretrain · 214 metadata-checked papers</div>
-      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
-    </footer>
-  </div>
+  </main>
+  <footer>
+    <div>Open-Pretrain · 240 metadata-checked papers</div>
+    <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+  </footer>
 
+  <script src="common.js"></script>
   <script>
-    const $ = (id) => document.getElementById(id);
-    const savedTheme = localStorage.getItem("op-theme");
-    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-    $("themeToggle").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("op-theme", next);
-    });
+    const { $, fmtGb, announce, initChrome, createWorkbench, createExperiment } = window.OP;
+    initChrome();
 
-    function fmtGb(bytes) {
-      const gb = bytes / (1024 ** 3);
-      if (gb >= 1024) return (gb / 1024).toFixed(2) + " TiB";
-      return gb.toFixed(2) + " GiB";
-    }
+    let lastCalc = null;
+    let workbench = null;
 
-    function update() {
-      const S = Math.pow(2, parseInt($("kvSeq").value, 10));
+    function update(shouldAnnounce = false) {
+      const seqExp = parseInt($("kvSeq").value, 10);
+      const S = Math.pow(2, seqExp);
       const B = parseInt($("kvBatch").value, 10);
       const L = parseInt($("kvLayers").value, 10);
       const bpe = parseFloat($("kvPrec").value);
 
-      $("kvSeqVal").textContent = S >= 1048576 ? "1 M" : Math.round(S / 1024) + " K";
+      const seqLabel = S >= 1048576 ? "1 M" : Math.round(S / 1024) + " K";
+      $("kvSeqVal").textContent = seqLabel;
       $("kvBatchVal").textContent = B;
       $("kvLayersVal").textContent = L;
+      $("kvSeq").setAttribute("aria-valuetext", `${seqLabel} context tokens`);
+      $("kvBatch").setAttribute("aria-valuetext", `${B} concurrent ${B === 1 ? "user" : "users"}`);
+      $("kvLayers").setAttribute("aria-valuetext", `${L} layers`);
 
       const mha = 2 * L * 64 * 128 * S * B * bpe;
       const gqa = 2 * L * 8 * 128 * S * B * bpe;
@@ -197,7 +201,7 @@
       const hyb = 2 * ((L * 5 / 6) * 8 * 128 * localS + (L * 1 / 6) * 8 * 128 * S) * B * bpe;
       const mla = L * 576 * S * B * bpe;
 
-      const gpus = (bytes) => Math.max(1, Math.ceil((bytes / (1024 ** 3)) / 70));
+      const gpus = (bytes) => Math.max(1, Math.ceil((bytes / 1024 ** 3) / 70));
 
       $("kvMha").textContent = fmtGb(mha);
       $("kvMhaG").textContent = gpus(mha) + "× 80GB";
@@ -209,10 +213,108 @@
       $("kvMla").textContent = fmtGb(mla);
       $("kvMlaG").textContent = gpus(mla) + "× 80GB";
       $("kvMlaX").textContent = (mha / mla).toFixed(1) + "×";
+
+      lastCalc = { seqExp, S, seqLabel, B, L, bpe, mha, gqa, hyb, mla, localS };
+      if (workbench) workbench.update();
+      if (shouldAnnounce) {
+        announce(`Context ${seqLabel}: MHA ${fmtGb(mha)}, GQA-8 ${fmtGb(gqa)}, 5:1 Hybrid ${fmtGb(hyb)}, MLA ${fmtGb(mla)}.`);
+      }
     }
 
-    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));
-    update();
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", () => update(true)));
+
+    update(false);
+    workbench = createWorkbench({
+      pageId: "attention",
+      mountId: "attnWorkbench",
+      getState: () => ({
+        s: $("kvSeq").value,
+        b: $("kvBatch").value,
+        l: $("kvLayers").value,
+        p: $("kvPrec").value,
+      }),
+      applyState: (cfg) => {
+        if (cfg.s !== undefined) $("kvSeq").value = cfg.s;
+        if (cfg.b !== undefined) $("kvBatch").value = cfg.b;
+        if (cfg.l !== undefined) $("kvLayers").value = cfg.l;
+        if (cfg.p !== undefined) $("kvPrec").value = cfg.p;
+      },
+      onAfterApply: () => update(false),
+      getMetrics: () => {
+        const c = lastCalc;
+        return [
+          { key: "mha", label: "MHA KV Cache", raw: c.mha, display: fmtGb(c.mha), fmtDelta: fmtGb, lowerIsBetter: true },
+          { key: "gqa", label: "GQA-8 KV Cache", raw: c.gqa, display: fmtGb(c.gqa), fmtDelta: fmtGb, lowerIsBetter: true },
+          { key: "hyb", label: "5:1 Hybrid KV Cache", raw: c.hyb, display: fmtGb(c.hyb), fmtDelta: fmtGb, lowerIsBetter: true },
+          { key: "mla", label: "DeepSeek MLA KV Cache", raw: c.mla, display: fmtGb(c.mla), fmtDelta: fmtGb, lowerIsBetter: true },
+        ];
+      },
+      getSensitivity: () => {
+        const c = lastCalc;
+        const gqaAt = (bytesPerElem) => 2 * c.L * 8 * 128 * c.S * c.B * bytesPerElem;
+        const mlaAt = (bytesPerElem) => c.L * 576 * c.S * c.B * bytesPerElem;
+        return {
+          title: "KV precision sensitivity (BF16 → FP8 → INT4)",
+          items: [
+            { label: "BF16 (2 B/elem)", value: `GQA ${fmtGb(gqaAt(2))}`, note: `MLA ${fmtGb(mlaAt(2))}` },
+            { label: "FP8 / INT8 (1 B/elem)", value: `GQA ${fmtGb(gqaAt(1))}`, note: `MLA ${fmtGb(mlaAt(1))}` },
+            { label: "INT4 KV (0.5 B/elem)", value: `GQA ${fmtGb(gqaAt(0.5))}`, note: `MLA ${fmtGb(mlaAt(0.5))}` },
+          ],
+        };
+      },
+      getEquations: () => {
+        const c = lastCalc;
+        return [
+          {
+            title: "MHA & GQA-8 KV Cache",
+            evidence: "derived",
+            formula: "KV = 2 × L × n_kv × d_head × S × B × bytes",
+            substituted: `2 × ${c.L} × {64, 8} × 128 × ${c.S.toLocaleString()} × ${c.B} × ${c.bpe} B → MHA ${fmtGb(c.mha)}, GQA-8 ${fmtGb(c.gqa)}`,
+          },
+          {
+            title: "5:1 Local/Global Hybrid KV Cache",
+            evidence: "modeled",
+            formula: "KV_hyb = 2 × ((5/6)L × min(S, 1024) + (1/6)L × S) × 8 × 128 × B × bytes",
+            substituted: `Local window capped at ${c.localS.toLocaleString()} tok across 5/6 of ${c.L} layers → ${fmtGb(c.hyb)} (${(c.mha / c.hyb).toFixed(1)}× smaller than MHA)`,
+          },
+          {
+            title: "DeepSeek MLA Latent KV Cache",
+            evidence: "derived",
+            formula: "KV_mla = L × 576 × S × B × bytes",
+            substituted: `${c.L} × 576 × ${c.S.toLocaleString()} × ${c.B} × ${c.bpe} B = ${fmtGb(c.mla)} (${(c.mha / c.mla).toFixed(1)}× smaller than MHA)`,
+          },
+        ];
+      },
+    });
+
+    createExperiment({
+      mountId: "attnExperiment",
+      title: "Grow context from 8K → 128K (16×)",
+      prompt: "Raise context length 16× from 8K to 128K tokens (80 layers, BF16, B=1). How does 5:1 Local/Global Hybrid scale compared to MHA, GQA-8, and MLA?",
+      choices: [
+        "All four attention types grow by exactly 16× (+1,500%)",
+        "MHA, GQA-8, and MLA grow 16×, while 5:1 Hybrid grows far less (~10×) because 5/6 layers cap at 1,024 tokens",
+        "MLA stays constant as context length grows",
+      ],
+      correctIndex: 1,
+      explanation: "MHA, GQA-8, and MLA all store per-token entries across every layer, so 16× longer context means 16× larger KV cache (+1,500%). In 5:1 Hybrid, 5/6 of the layers cap at 1,024 tokens, so only the 1/6 global layers keep growing past 1K.",
+      baselineLabel: "S = 8K · BF16 · B=1",
+      runLabel: "Run: 8K → 128K & compare A/B",
+      applyBaseline: () => {
+        $("kvSeq").value = "13"; // 2^13 = 8,192
+        $("kvBatch").value = "1";
+        $("kvLayers").value = "80";
+        $("kvPrec").value = "2";
+        update(false);
+      },
+      applyExperiment: () => {
+        $("kvSeq").value = "17"; // 2^17 = 131,072 (128K)
+        update(true);
+      },
+      workbench,
+    });
+
+    update(false);
   </script>
 </body>
 </html>

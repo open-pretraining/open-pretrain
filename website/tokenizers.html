@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="topnav">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <nav class="topnav" aria-label="By the Numbers series">
     <div class="topnav-inner">
       <a class="brand" href="index.html">open-<span>pretrain</span></a>
-      <div class="nav-links">
+      <div class="topnav-controls">
+        <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">Light mode</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+      <div class="nav-links" id="navLinks">
         <a href="index.html">01 Pretraining</a>
         <a href="optimizers.html">02 Optimizers</a>
-        <a class="active" href="tokenizers.html">03 Tokenizers</a>
+        <a class="active" aria-current="page" href="tokenizers.html">03 Tokenizers</a>
         <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
         <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
-        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main" class="container" tabindex="-1">
     <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
       <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a>.
     </div>
@@ -38,22 +42,22 @@
 
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">SuperBPE Token Savings</div>
+        <div class="kpi-label">SuperBPE Token Savings <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val green">-33%</div>
         <div class="kpi-sub">2503.13423 (200k vocab): +8.2% MMLU &amp; -27% inference FLOPs</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Modern BPE Ratio</div>
+        <div class="kpi-label">Modern BPE Ratio <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val accent">~4.2 B/tok</div>
         <div class="kpi-sub">128k–262k vocab on English prose (~0.75 words/token)</div>
       </div>
       <div class="card">
-        <div class="kpi-label">BLT Patch Allocation</div>
+        <div class="kpi-label">BLT Patch Allocation <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val warn">4.5–8 B/patch</div>
         <div class="kpi-sub">2412.09871: Entropy-guided patches up to 8B / 4T bytes</div>
       </div>
       <div class="card">
-        <div class="kpi-label">H-Net Scaling Edge</div>
+        <div class="kpi-label">H-Net Scaling Edge <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val">2× size eq.</div>
         <div class="kpi-sub">2507.07955: Multi-stage byte H-Net matches 2× larger BPE model</div>
       </div>
@@ -61,7 +65,7 @@
 
     <h2><span class="num">01</span> Interactive Vocabulary Tax &amp; Compression Calculator</h2>
     <p class="section-desc">
-      See how vocabulary size eats into small models—and how better compression slashes total training tokens &amp; serving cost for a fixed raw-text corpus.
+      See how vocabulary size eats into small models—and how better compression slashes total training tokens &amp; serving cost for a fixed raw-text corpus. <span class="ev-badge ev-derived">derived</span>
     </p>
 
     <div class="calc-layout">
@@ -71,7 +75,17 @@
             <label for="tokV">Vocabulary Size (V)</label>
             <span class="control-val" id="tokVVal">128,000</span>
           </div>
-          <input id="tokV" type="range" min="32000" max="262144" step="2048" value="128000" />
+          <div class="vocab-sync">
+            <input id="tokV" type="range" min="16384" max="262144" step="1" value="128000" />
+            <input id="tokVNum" type="number" min="256" max="524288" step="1" value="128000" aria-label="Exact vocabulary size" />
+          </div>
+          <div class="vocab-quick" role="group" aria-label="Exact vocabulary presets">
+            <button type="button" class="quick-chip" data-vocab="32000" aria-pressed="false">32,000</button>
+            <button type="button" class="quick-chip" data-vocab="65536" aria-pressed="false">65,536 (max uint16)</button>
+            <button type="button" class="quick-chip" data-vocab="65537" aria-pressed="false">65,537 (uint32 cliff)</button>
+            <button type="button" class="quick-chip" data-vocab="128000" aria-pressed="true">128,000</button>
+            <button type="button" class="quick-chip" data-vocab="200000" aria-pressed="false">200,000</button>
+          </div>
         </div>
         <div class="control-group">
           <div class="control-head">
@@ -107,7 +121,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" role="region" aria-label="Tokenizer vocabulary and shard estimates">
         <div class="kpi-grid" style="grid-template-columns:1fr 1fr; margin-bottom:1rem;">
           <div class="card" style="background:var(--surface-2); padding:0.85rem;">
             <div class="kpi-label">Embedding Params</div>
@@ -135,6 +149,9 @@
         </div>
       </div>
     </div>
+
+    <div id="tokWorkbench" class="workbench-wrap"></div>
+    <div id="tokExperiment"></div>
 
     <h2><span class="num">02</span> Frontier Tokenization Comparison</h2>
     <div class="table-wrap">
@@ -173,29 +190,37 @@
 </details>
 <!-- Generated bibliography -->
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
-    <footer>
-      <div>Open-Pretrain · 214 metadata-checked papers</div>
-      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
-    </footer>
-  </div>
+  </main>
+  <footer>
+    <div>Open-Pretrain · 240 metadata-checked papers</div>
+    <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+  </footer>
 
+  <script src="common.js"></script>
   <script>
-    const $ = (id) => document.getElementById(id);
-    const savedTheme = localStorage.getItem("op-theme");
-    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-    $("themeToggle").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("op-theme", next);
-    });
+    const { $, announce, initChrome, createWorkbench, createExperiment } = window.OP;
+    initChrome();
+
+    let lastCalc = null;
+    let workbench = null;
 
     function fmtP(n) {
       if (n >= 1e9) return (n / 1e9).toFixed(2) + " B";
       return (n / 1e6).toFixed(1) + " M";
     }
 
-    function update() {
-      const V = parseInt($("tokV").value, 10);
+    function setVocab(val, shouldAnnounce = true) {
+      const clamped = Math.min(524288, Math.max(256, Math.round(val)));
+      $("tokVNum").value = String(clamped);
+      $("tokV").value = String(Math.min(262144, Math.max(16384, clamped)));
+      update(shouldAnnounce);
+    }
+
+    function update(shouldAnnounce = false) {
+      const rawNum = $("tokVNum").valueAsNumber;
+      const V = Number.isFinite(rawNum)
+        ? Math.min(524288, Math.max(256, Math.round(rawNum)))
+        : parseInt($("tokV").value, 10);
       const d = parseInt($("tokD").value, 10);
       const L = parseInt($("tokL").value, 10);
       const bpt = parseFloat($("tokScheme").value);
@@ -204,30 +229,141 @@
       $("tokVVal").textContent = V.toLocaleString();
       $("tokDVal").textContent = d.toLocaleString();
       $("tokLVal").textContent = L;
+      $("tokV").setAttribute("aria-valuetext", `${V.toLocaleString()} vocabulary entries`);
+      $("tokD").setAttribute("aria-valuetext", `${d.toLocaleString()} hidden dimension`);
+      $("tokL").setAttribute("aria-valuetext", `${L} transformer layers`);
+
+      document.querySelectorAll("[data-vocab]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(Number(btn.dataset.vocab) === V));
+      });
 
       const emb = tieMult * V * d;
       const body = L * 10.5 * d * d; // GQA g=4 (2.5 d^2) + SwiGLU (8 d^2)
       const total = emb + body;
+      const embPct = (100 * emb) / total;
 
       const rawBytes = 10e12; // 10 TB raw UTF-8 text
-      const tokensT = (rawBytes / bpt) / 1e12;
-      const baseTokensT = (rawBytes / 3.8) / 1e12;
+      const tokensT = rawBytes / bpt / 1e12;
+      const baseTokensT = rawBytes / 3.8 / 1e12;
       const pctSaved = (1 - tokensT / baseTokensT) * 100;
 
       const idBytes = V > 65536 ? 4 : 2;
       const diskTb = (tokensT * 1e12 * idBytes) / 1e12;
 
       $("tEmbParams").textContent = fmtP(emb);
-      $("tEmbPct").textContent = `${(100 * emb / total).toFixed(1)}% of total model weights`;
+      $("tEmbPct").textContent = `${embPct.toFixed(1)}% of total model weights`;
       $("tTotalParams").textContent = fmtP(total);
       $("tCorpusTok").textContent = tokensT.toFixed(2) + " T";
       $("tCorpusSave").textContent = pctSaved > 0.5 ? `${pctSaved.toFixed(0)}% fewer tokens vs. 50k BPE` : "Baseline 50k BPE compression";
       $("tDiskSize").textContent = diskTb.toFixed(1) + " TB";
       $("tDiskNote").textContent = idBytes === 4 ? "uint32 (4 B/tok since V > 65,536)" : "uint16 (2 B/tok since V ≤ 65,536)";
+
+      lastCalc = { V, d, L, bpt, tieMult, emb, body, total, embPct, tokensT, idBytes, diskTb };
+      if (workbench) workbench.update();
+      if (shouldAnnounce) {
+        announce(`Vocabulary ${V.toLocaleString()}: ${fmtP(emb)} embedding parameters, ${diskTb.toFixed(1)} TB on disk using uint${idBytes * 8}.`);
+      }
     }
 
-    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));
-    update();
+    $("tokV").addEventListener("input", () => {
+      $("tokVNum").value = $("tokV").value;
+      update(true);
+    });
+    $("tokVNum").addEventListener("input", () => {
+      const n = $("tokVNum").valueAsNumber;
+      if (Number.isFinite(n)) {
+        $("tokV").value = String(Math.min(262144, Math.max(16384, Math.round(n))));
+      }
+      update(true);
+    });
+    $("tokVNum").addEventListener("change", () => {
+      const n = $("tokVNum").valueAsNumber;
+      setVocab(Number.isFinite(n) ? n : 128000, true);
+    });
+    document.querySelectorAll("[data-vocab]").forEach((btn) =>
+      btn.addEventListener("click", () => setVocab(Number(btn.dataset.vocab), true)),
+    );
+    ["tokD", "tokL", "tokScheme", "tokTied"].forEach((id) =>
+      $(id).addEventListener("input", () => update(true)),
+    );
+
+    update(false);
+    workbench = createWorkbench({
+      pageId: "tokenizers",
+      mountId: "tokWorkbench",
+      getState: () => ({
+        V: String(lastCalc.V),
+        d: $("tokD").value,
+        L: $("tokL").value,
+        bpt: $("tokScheme").value,
+        tie: $("tokTied").value,
+      }),
+      applyState: (cfg) => {
+        if (cfg.d !== undefined) $("tokD").value = cfg.d;
+        if (cfg.L !== undefined) $("tokL").value = cfg.L;
+        if (cfg.bpt !== undefined) $("tokScheme").value = cfg.bpt;
+        if (cfg.tie !== undefined) $("tokTied").value = cfg.tie;
+        if (cfg.V !== undefined) setVocab(Number(cfg.V), false);
+      },
+      onAfterApply: () => update(false),
+      getMetrics: () => {
+        const c = lastCalc;
+        return [
+          { key: "emb", label: "Embedding Params", raw: c.emb, display: fmtP(c.emb), fmtDelta: fmtP, lowerIsBetter: true },
+          { key: "tokens", label: "Tokens / 10 TB Text", raw: c.tokensT, display: `${c.tokensT.toFixed(2)} T`, fmtDelta: (v) => `${v.toFixed(2)} T`, lowerIsBetter: true },
+          { key: "disk", label: "Uncompressed Disk Size", raw: c.diskTb, display: `${c.diskTb.toFixed(1)} TB (uint${c.idBytes * 8})`, fmtDelta: (v) => `${v.toFixed(1)} TB`, lowerIsBetter: true },
+        ];
+      },
+      getSensitivity: () => {
+        const c = lastCalc;
+        const diskAt = (ratio) => ((10e12 / ratio) * c.idBytes) / 1e12;
+        return {
+          title: "Compression sensitivity across scripts (10 TB raw UTF-8)",
+          items: [
+            { label: "Non-Latin / code-heavy (~2.5 B/tok)", value: `${diskAt(2.5).toFixed(1)} TB`, note: `${(10 / 2.5).toFixed(2)} T tokens` },
+            { label: `Selected (~${c.bpt.toFixed(1)} B/tok)`, value: `${c.diskTb.toFixed(1)} TB`, note: `${c.tokensT.toFixed(2)} T tokens` },
+            { label: "SuperBPE / BLT (~5.7 B/tok)", value: `${diskAt(5.7).toFixed(1)} TB`, note: `${(10 / 5.7).toFixed(2)} T tokens` },
+          ],
+        };
+      },
+      getEquations: () => {
+        const c = lastCalc;
+        return [
+          {
+            title: "Embedding Parameter Count",
+            evidence: "derived",
+            formula: "N_emb = (tied ? 1 : 2) × V × d_model",
+            substituted: `${c.tieMult} × ${c.V.toLocaleString()} × ${c.d.toLocaleString()} = ${fmtP(c.emb)} (${c.embPct.toFixed(1)}% of ${fmtP(c.total)})`,
+          },
+          {
+            title: "Corpus Token Count & Shard Width",
+            evidence: "derived",
+            formula: "Tokens = 10 TB / (bytes/tok); Disk = Tokens × (V > 65,536 ? 4 B : 2 B)",
+            substituted: `10 TB / ${c.bpt} B/tok = ${c.tokensT.toFixed(2)} T tokens × ${c.idBytes} B/tok (uint${c.idBytes * 8}) = ${c.diskTb.toFixed(1)} TB`,
+          },
+        ];
+      },
+    });
+
+    createExperiment({
+      mountId: "tokExperiment",
+      title: "Add 1 vocabulary entry at 65,536 → 65,537",
+      prompt: "Start at V = 65,536 (the largest ID that fits in 16 bits) and add just one extra token to reach V = 65,537. What happens to uncompressed shard storage on disk?",
+      choices: [
+        "Disk storage increases by ~0.002% (proportional to 1 extra entry)",
+        "Disk storage doubles (+100%) immediately",
+        "Disk storage shrinks because more merges compress text better",
+      ],
+      correctIndex: 1,
+      explanation: "Because 2^16 = 65,536, adding one entry forces every single token ID from 2-byte uint16 into 4-byte uint32—doubling uncompressed disk shards (+100%) even though embedding weights grow by only 0.0015%.",
+      baselineLabel: "V = 65,536 (uint16)",
+      runLabel: "Run: 65,536 → 65,537 & compare A/B",
+      applyBaseline: () => setVocab(65536, false),
+      applyExperiment: () => setVocab(65537, true),
+      workbench,
+    });
+
+    update(false);
   </script>
 </body>
 </html>

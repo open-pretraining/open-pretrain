@@ -22,6 +22,10 @@ personalize = [
     "torch>=2.4",
     "datasets>=2.20",
 ]
+browser = [
+    "playwright>=1.49",
+    "axe-playwright-python>=0.1.10; python_version >= '3.11'",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]

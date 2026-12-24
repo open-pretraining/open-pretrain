@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="topnav">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <nav class="topnav" aria-label="By the Numbers series">
     <div class="topnav-inner">
       <a class="brand" href="index.html">open-<span>pretrain</span></a>
-      <div class="nav-links">
+      <div class="topnav-controls">
+        <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">Light mode</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+      <div class="nav-links" id="navLinks">
         <a href="index.html">01 Pretraining</a>
-        <a class="active" href="optimizers.html">02 Optimizers</a>
+        <a class="active" aria-current="page" href="optimizers.html">02 Optimizers</a>
         <a href="tokenizers.html">03 Tokenizers</a>
         <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
         <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
-        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main" class="container" tabindex="-1">
     <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
       <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a>.
     </div>
@@ -37,22 +41,22 @@
 
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">Muon Compute Efficiency</div>
+        <div class="kpi-label">Muon Compute Efficiency <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val green">~2.0×</div>
         <div class="kpi-sub">Moonlight scaling experiments (2502.16982), compute-optimal training</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Static VRAM Reduction</div>
+        <div class="kpi-label">Static VRAM Reduction <span class="ev-badge ev-derived">derived</span></div>
         <div class="kpi-val accent">16 → 12 B/p</div>
         <div class="kpi-sub">Drops AdamW's FP32 second moment (v) on 2D hidden weights</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Stable Batch Ceiling</div>
+        <div class="kpi-label">Stable Batch Ceiling <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val warn">100M tok</div>
         <div class="kpi-sub">NVIDIA (2607.20548): SOAP &amp; Muon hold where AdamW degrades</div>
       </div>
       <div class="card">
-        <div class="kpi-label">DMuon Step Speedup</div>
+        <div class="kpi-label">DMuon Step Speedup <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val">6.85–163×</div>
         <div class="kpi-sub">Optimizer-step speedup (2606.27153) → near-AdamW latency</div>
       </div>
@@ -115,7 +119,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" role="region" aria-label="Optimizer comparison estimates">
         <div class="table-wrap" style="margin:0;">
           <table>
             <thead>
@@ -135,6 +139,9 @@
         </div>
       </div>
     </div>
+
+    <div id="optWorkbench" class="workbench-wrap"></div>
+    <div id="optExperiment"></div>
 
     <h2><span class="num">02</span> The 2025–2026 Optimizer &amp; Precision Matrix</h2>
     <div class="table-wrap">
@@ -188,48 +195,53 @@
 </details>
 <!-- Generated bibliography -->
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
-    <footer>
-      <div>Open-Pretrain · 214 metadata-checked papers</div>
-      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
-    </footer>
-  </div>
+  </main>
+  <footer>
+    <div>Open-Pretrain · 240 metadata-checked papers</div>
+    <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+  </footer>
 
+  <script src="common.js"></script>
   <script>
-    const $ = (id) => document.getElementById(id);
-    const savedTheme = localStorage.getItem("op-theme");
-    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-    $("themeToggle").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("op-theme", next);
-    });
+    const { $, fmtMoney, announce, initChrome, createWorkbench, createExperiment } = window.OP;
+    initChrome();
 
-    function fmtMoney(x) {
-      if (x < 0) return "−" + fmtMoney(-x);
-      if (x >= 1e6) return "$" + (x / 1e6).toFixed(2) + "M";
-      if (x >= 1e3) return "$" + Math.round(x).toLocaleString();
-      return "$" + x.toFixed(2);
-    }
+    let lastCalc = null;
+    let workbench = null;
+
     function fmtTok(t) {
       return t >= 1 ? t.toFixed(2) + " T" : (t * 1000).toFixed(1) + " B";
     }
 
-    function update() {
+    function update(shouldAnnounce = false) {
       const nB = Math.pow(10, parseFloat($("optParams").value));
       const tokT = Math.pow(10, parseFloat($("optTokens").value));
       const batchTok = Math.pow(10, parseFloat($("optBatch").value));
       const gain = parseFloat($("muonGain").value);
       const soapGain = parseFloat($("soapGain").value);
-      $("soapGainVal").textContent = soapGain.toFixed(2) + "×";
       const usdHr = parseFloat($("optCostHr").value);
 
-      $("optParamsVal").textContent = nB >= 1 ? nB.toFixed(nB >= 10 ? 0 : 1) + " B" : Math.round(nB * 1000) + " M";
-      $("optTokensVal").textContent = fmtTok(tokT);
-      $("optBatchVal").textContent = (batchTok / 1e6).toFixed(1) + " M";
-      $("muonGainVal").textContent = gain.toFixed(2) + "×";
-      $("optCostHrVal").textContent = "$" + usdHr.toFixed(2);
+      const paramsLabel = nB >= 1 ? nB.toFixed(nB >= 10 ? 0 : 1) + " B" : Math.round(nB * 1000) + " M";
+      const tokLabel = fmtTok(tokT);
+      const batchLabel = (batchTok / 1e6).toFixed(1) + " M";
+      const gainLabel = gain.toFixed(2) + "×";
+      const soapLabel = soapGain.toFixed(2) + "×";
+      const costLabel = "$" + usdHr.toFixed(2);
 
-      // Approximate hidden dim d ~ 1800 * (N_B)^0.38
+      $("optParamsVal").textContent = paramsLabel;
+      $("optTokensVal").textContent = tokLabel;
+      $("optBatchVal").textContent = batchLabel;
+      $("muonGainVal").textContent = gainLabel;
+      $("soapGainVal").textContent = soapLabel;
+      $("optCostHrVal").textContent = costLabel;
+
+      $("optParams").setAttribute("aria-valuetext", `${paramsLabel} parameters`);
+      $("optTokens").setAttribute("aria-valuetext", `${tokLabel} tokens`);
+      $("optBatch").setAttribute("aria-valuetext", `${batchLabel} tokens per step`);
+      $("muonGain").setAttribute("aria-valuetext", `${gainLabel} assumed Muon gain`);
+      $("soapGain").setAttribute("aria-valuetext", `${soapLabel} assumed SOAP gain`);
+      $("optCostHr").setAttribute("aria-valuetext", `${costLabel} per GPU-hour`);
+
       const dModel = Math.round(1800 * Math.pow(nB, 0.38));
       const nsPct = (4 * dModel / batchTok) * 100;
 
@@ -259,11 +271,109 @@
       $("cMuonCost").textContent = fmtMoney(muonCost);
       $("cSoapSave").textContent = fmtMoney(adamCost - soapCost);
       $("cMuonSave").textContent = fmtMoney(adamCost - muonCost);
-      $("cNsFormula").textContent = `4 × ${dModel.toLocaleString()} / ${(batchTok/1e6).toFixed(1)}M = ${nsPct.toFixed(2)}%`;
+      $("cNsFormula").textContent = `4 × ${dModel.toLocaleString()} / ${(batchTok / 1e6).toFixed(1)}M = ${nsPct.toFixed(2)}%`;
+
+      lastCalc = { nB, paramsLabel, tokT, batchTok, gain, soapGain, usdHr, dModel, nsPct, adamVram, soapVram, muonVram, adamCost, soapCost, muonCost };
+      if (workbench) workbench.update();
+      if (shouldAnnounce) {
+        announce(`${paramsLabel} model: AdamW ${adamVram.toFixed(1)} GB (${fmtMoney(adamCost)}), Muon ${muonVram.toFixed(1)} GB (${fmtMoney(muonCost)}).`);
+      }
     }
 
-    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", update));
-    update();
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", () => update(true)));
+
+    update(false);
+    workbench = createWorkbench({
+      pageId: "optimizers",
+      mountId: "optWorkbench",
+      getState: () => ({
+        p: $("optParams").value,
+        t: $("optTokens").value,
+        b: $("optBatch").value,
+        mg: $("muonGain").value,
+        sg: $("soapGain").value,
+        hr: $("optCostHr").value,
+      }),
+      applyState: (cfg) => {
+        if (cfg.p !== undefined) $("optParams").value = cfg.p;
+        if (cfg.t !== undefined) $("optTokens").value = cfg.t;
+        if (cfg.b !== undefined) $("optBatch").value = cfg.b;
+        if (cfg.mg !== undefined) $("muonGain").value = cfg.mg;
+        if (cfg.sg !== undefined) $("soapGain").value = cfg.sg;
+        if (cfg.hr !== undefined) $("optCostHr").value = cfg.hr;
+      },
+      onAfterApply: () => update(false),
+      getMetrics: () => {
+        const c = lastCalc;
+        return [
+          { key: "adamVram", label: "AdamW Static VRAM", raw: c.adamVram, display: `${c.adamVram.toFixed(1)} GB`, fmtDelta: (v) => `${v.toFixed(1)} GB`, lowerIsBetter: true },
+          { key: "soapVram", label: "SOAP Static VRAM", raw: c.soapVram, display: `${c.soapVram.toFixed(1)} GB`, fmtDelta: (v) => `${v.toFixed(1)} GB`, lowerIsBetter: true },
+          { key: "muonVram", label: "Muon Static VRAM", raw: c.muonVram, display: `${c.muonVram.toFixed(1)} GB`, fmtDelta: (v) => `${v.toFixed(1)} GB`, lowerIsBetter: true },
+          { key: "muonCost", label: "Muon Cloud Cost", raw: c.muonCost, display: fmtMoney(c.muonCost), fmtDelta: fmtMoney, lowerIsBetter: true },
+        ];
+      },
+      getSensitivity: () => {
+        const c = lastCalc;
+        const costAtMfu = (mfu) => (6 * c.nB * 1e9 * c.tokT * 1e12) / (989e12 * mfu * 3600) * c.usdHr;
+        return {
+          title: "AdamW cloud-cost sensitivity to H100 utilization (MFU)",
+          items: [
+            { label: "30% MFU (conservative)", value: fmtMoney(costAtMfu(0.30)), note: "Muon w/ current gain: " + fmtMoney((costAtMfu(0.30) / c.gain) * (1 + c.nsPct / 100)) },
+            { label: "45% MFU (baseline)", value: fmtMoney(c.adamCost), note: "Muon w/ current gain: " + fmtMoney(c.muonCost) },
+            { label: "60% MFU (high util)", value: fmtMoney(costAtMfu(0.60)), note: "Muon w/ current gain: " + fmtMoney((costAtMfu(0.60) / c.gain) * (1 + c.nsPct / 100)) },
+          ],
+        };
+      },
+      getEquations: () => {
+        const c = lastCalc;
+        return [
+          {
+            title: "Static Training Memory (AdamW vs. SOAP vs. Muon)",
+            evidence: "derived",
+            formula: "VRAM_GB = N × {16 (AdamW), ~17 (SOAP), ~12 (Muon)} / 10^9",
+            substituted: `${c.paramsLabel} → AdamW ${c.adamVram.toFixed(1)} GB, SOAP ${c.soapVram.toFixed(1)} GB, Muon ${c.muonVram.toFixed(1)} GB (80 GB ceiling: 5.0B AdamW · 4.7B SOAP · 6.7B Muon)`,
+          },
+          {
+            title: "Newton-Schulz Step Overhead Ratio",
+            evidence: "modeled",
+            formula: "NS5 Overhead ≈ (4 × d_model / B_tok) × 100%",
+            substituted: `(4 × ${c.dModel.toLocaleString()} / ${(c.batchTok / 1e6).toFixed(1)}M) × 100% = ${c.nsPct.toFixed(2)}%`,
+          },
+          {
+            title: "Scenario Cloud Cost (H100 BF16 @ 45% MFU)",
+            evidence: "modeled",
+            formula: "Cost = (6 × N × D / (989 TF × 0.45 × 3,600)) × $/hr",
+            substituted: `AdamW ${fmtMoney(c.adamCost)} · SOAP (${c.soapGain.toFixed(2)}× gain, +3.5%) ${fmtMoney(c.soapCost)} · Muon (${c.gain.toFixed(2)}× gain, +${c.nsPct.toFixed(2)}%) ${fmtMoney(c.muonCost)}`,
+          },
+        ];
+      },
+    });
+
+    createExperiment({
+      mountId: "optExperiment",
+      title: "Largest dense model fitting in 80 GB of static state",
+      prompt: "On a single 80 GB GPU, AdamW (16 B/p) caps static state at 5.0B parameters (80 GB). If you raise model size from 5.0B to 6.6B parameters, which optimizer still fits within 80 GB?",
+      choices: [
+        "All three optimizers still fit in 80 GB",
+        "Only Muon (~12 B/p) still fits in 80 GB (~79.3 GB vs. 105.7 GB AdamW)",
+        "Only SOAP still fits in 80 GB",
+      ],
+      correctIndex: 1,
+      explanation: "At 80 GB of static state, AdamW (16 B/p) fits 5.0B params, SOAP (~17 B/p) fits ~4.7B params, and Muon (~12 B/p lower bound on 2D weights) fits ~6.67B params (+33% more capacity before sharding).",
+      baselineLabel: "5.0B (AdamW 80 GB cap)",
+      runLabel: "Run: 5.0B → 6.6B & compare A/B",
+      applyBaseline: () => {
+        $("optParams").value = "0.70"; // 10^0.70 = 5.01B -> 80.2 GB AdamW
+        update(false);
+      },
+      applyExperiment: () => {
+        $("optParams").value = "0.82"; // 10^0.82 = 6.61B -> 79.3 GB Muon, 105.7 GB AdamW
+        update(true);
+      },
+      workbench,
+    });
+
+    update(false);
   </script>
 </body>
 </html>

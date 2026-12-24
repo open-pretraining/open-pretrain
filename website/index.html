@@ -7,20 +7,24 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="topnav">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <nav class="topnav" aria-label="By the Numbers series">
     <div class="topnav-inner">
       <a class="brand" href="index.html">open-<span>pretrain</span></a>
-      <div class="nav-links">
-        <a class="active" href="index.html">01 Pretraining</a>
+      <div class="topnav-controls">
+        <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">Light mode</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a class="active" aria-current="page" href="index.html">01 Pretraining</a>
         <a href="optimizers.html">02 Optimizers</a>
         <a href="tokenizers.html">03 Tokenizers</a>
         <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
         <a href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
-        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
       </div>
     </div>
   </nav>
-  <div class="container">
+  <main id="main" class="container" tabindex="-1">
     <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
       <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a>.
     </div>
@@ -38,22 +42,22 @@
     <!-- Hero KPI strip -->
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">Compute Equation</div>
+        <div class="kpi-label">Compute Equation <span class="ev-badge ev-derived">derived</span></div>
         <div class="kpi-val accent">C ≈ 6 · N<sub>act</sub> · D</div>
         <div class="kpi-sub">2N forward + 4N backward FLOPs per token</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Static Training VRAM</div>
+        <div class="kpi-label">Static Training VRAM <span class="ev-badge ev-derived">derived</span></div>
         <div class="kpi-val">16 → 12 B/p</div>
         <div class="kpi-sub">AdamW BF16 vs. Muon (drops 2nd moment on 2D weights)</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Peak Open Token Horizon</div>
+        <div class="kpi-label">Peak Open Token Horizon <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val green">36 Trillion</div>
         <div class="kpi-sub">Qwen3 (2505.09388); SmolLM2 1.7B hit 6,470 tok/param</div>
       </div>
       <div class="card">
-        <div class="kpi-label">DeepSeek-V3 Post-Training Share</div>
+        <div class="kpi-label">DeepSeek-V3 Post-Training Share <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val warn">0.18%</div>
         <div class="kpi-sub">5K post-training vs. 2,664K pretraining H800 GPU-hrs</div>
       </div>
@@ -62,20 +66,21 @@
     <!-- Section 1: Interactive Budget & Compute Multiplier Calculator -->
     <h2><span class="num">01</span> Interactive Pretraining Budget &amp; Compute Multiplier Calculator</h2>
     <p class="section-desc">
-      Choose a model and adjust its token budget, hardware and utilization. Cost uses 6ND and assumes perfect parallel scaling.
+      Choose a model and adjust its token budget, hardware and utilization. <span class="ev-badge ev-modeled">modeled</span> Cost uses <code>6ND</code> and assumes ideal parallel scaling.
       Attention, auxiliary heads, validation and checkpoint I/O can increase actual runtime.
     </p>
 
-    <div class="preset-row" id="presetRow">
-      <button class="preset-btn active" data-preset="nano">Nano 124M</button>
-      <button class="preset-btn" data-preset="small">Small 500M</button>
-      <button class="preset-btn" data-preset="medium">Medium 1.1B</button>
-      <button class="preset-btn" data-preset="chinchilla1b">Chinchilla 1B</button>
-      <button class="preset-btn" data-preset="smollm2">SmolLM2 1.7B (11T)</button>
-      <button class="preset-btn" data-preset="llama3_8b">Llama 3 8B (15.6T)</button>
-      <button class="preset-btn" data-preset="deepseek_v3">DeepSeek-V3 (671B/37B MoE)</button>
-      <button class="preset-btn" data-preset="kimi_k2">Kimi K2 (1T/32B MoE)</button>
-      <button class="preset-btn" data-preset="llama3_405b">Llama 3 405B</button>
+    <div class="preset-row" id="presetRow" role="group" aria-label="Model presets">
+      <button type="button" class="preset-btn active" data-preset="nano" aria-pressed="true">Nano 124M</button>
+      <button type="button" class="preset-btn" data-preset="small" aria-pressed="false">Small 500M</button>
+      <button type="button" class="preset-btn" data-preset="medium" aria-pressed="false">Medium 1.1B</button>
+      <button type="button" class="preset-btn" data-preset="chinchilla1b" aria-pressed="false">Chinchilla 1B</button>
+      <button type="button" class="preset-btn" data-preset="smollm2" aria-pressed="false">SmolLM2 1.7B (11T)</button>
+      <button type="button" class="preset-btn" data-preset="llama3_8b" aria-pressed="false">Llama 3 8B (15.6T)</button>
+      <button type="button" class="preset-btn" data-preset="deepseek_v3" aria-pressed="false">DeepSeek-V3 (671B/37B MoE)</button>
+      <button type="button" class="preset-btn" data-preset="kimi_k2" aria-pressed="false">Kimi K2 (1T/32B MoE)</button>
+      <button type="button" class="preset-btn" data-preset="llama3_405b" aria-pressed="false">Llama 3 405B</button>
+      <button type="button" class="preset-btn preset-custom" data-preset="custom" aria-pressed="false" disabled>Custom</button>
     </div>
 
     <div class="calc-layout">
@@ -141,7 +146,8 @@
               <label for="numGpus">GPUs in Cluster</label>
               <span class="control-val" id="numGpusVal">8</span>
             </div>
-            <input id="numGpus" type="number" min="1" max="100000" value="8" />
+            <input id="numGpus" type="number" min="1" max="100000" step="1" value="8" />
+            <p id="numGpusHint" class="field-hint" hidden></p>
           </div>
         </div>
 
@@ -162,8 +168,9 @@
       </div>
 
       <!-- Live Results -->
-      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div class="card" role="region" aria-label="Pretraining budget estimates" style="display:flex; flex-direction:column; justify-content:space-between;">
         <div>
+          <div id="vramWarning" class="feasibility-alert" role="alert" hidden></div>
           <div class="kpi-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:1rem;">
             <div class="card" style="background:var(--surface-2); padding:0.85rem;">
               <div class="kpi-label">Total Compute</div>
@@ -212,6 +219,9 @@
       </div>
     </div>
 
+    <div id="pretrainWorkbench" class="workbench-wrap"></div>
+    <div id="pretrainExperiment"></div>
+
     <!-- Section 2: Constants Table -->
     <h2><span class="num">02</span> Numbers Every Pretraining Engineer Should Know</h2>
     <p class="section-desc">Core physical, algorithmic, and systems constants distilled from primary literature.</p>
@@ -237,17 +247,18 @@
 
     <!-- Section 3: Frontier Runs Table -->
     <h2><span class="num">03</span> Frontier &amp; Open Pretraining Runs Compared (2022–2026)</h2>
-    <p class="section-desc">Click a column header to sort. Each row links to the paper. Ratios use the rounded counts shown here.</p>
+    <p class="section-desc">Activate a column header to sort. Each row links to the paper. Ratios use the rounded counts shown here.</p>
+    <p id="runsSortStatus" class="sr-only" role="status" aria-live="polite"></p>
     <div class="table-wrap">
       <table id="runsTable">
         <thead>
           <tr>
-            <th data-sort="name">Model</th>
-            <th data-sort="year">Year</th>
-            <th data-sort="total">Total / Active</th>
-            <th data-sort="tokens">Tokens (T)</th>
-            <th data-sort="ratio">Tok / Active Param</th>
-            <th data-sort="notes">Key Recipe / Reported Compute</th>
+            <th scope="col" data-sort="name" aria-sort="none"><button type="button" class="sort-btn" data-sort="name">Model <span class="sort-ind" aria-hidden="true">↕</span></button></th>
+            <th scope="col" data-sort="year" aria-sort="ascending"><button type="button" class="sort-btn" data-sort="year">Year <span class="sort-ind" aria-hidden="true">▲</span></button></th>
+            <th scope="col" data-sort="total" aria-sort="none"><button type="button" class="sort-btn" data-sort="total">Total / Active <span class="sort-ind" aria-hidden="true">↕</span></button></th>
+            <th scope="col" data-sort="tokens" aria-sort="none"><button type="button" class="sort-btn" data-sort="tokens">Tokens (T) <span class="sort-ind" aria-hidden="true">↕</span></button></th>
+            <th scope="col" data-sort="ratio" aria-sort="none"><button type="button" class="sort-btn" data-sort="ratio">Tok / Active Param <span class="sort-ind" aria-hidden="true">↕</span></button></th>
+            <th scope="col" data-sort="notes" aria-sort="none"><button type="button" class="sort-btn" data-sort="notes">Key Recipe / Reported Compute <span class="sort-ind" aria-hidden="true">↕</span></button></th>
           </tr>
         </thead>
         <tbody id="runsBody"></tbody>
@@ -306,17 +317,24 @@
 </details>
 <!-- Generated bibliography -->
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
-    <footer>
-      <div>
-        Built from <strong>214 metadata-checked papers</strong> (<code>CATALOG.md</code>) &amp; modern PyTorch stack (<code>src/</code>).
-      </div>
-      <div>
-        Licensed under <strong>NROPL v1.0 ("The NoClaude License")</strong> · See <code>LICENSE</code>.
-      </div>
-    </footer>
-  </div>
+  </main>
+  <footer>
+    <div>
+      Built from <strong>240 metadata-checked papers</strong> (<code>CATALOG.md</code>) &amp; modern PyTorch stack (<code>src/</code>).
+    </div>
+    <div>
+      Licensed under <strong>NROPL v1.0 ("The NoClaude License")</strong> · See <code>LICENSE</code>.
+    </div>
+  </footer>
 
+  <script src="common.js"></script>
   <script>
+    const {
+      $, fmtMoney, fmtParams, fmtTokens, fmtSci, fmtSciPlain, fmtDuration,
+      announce, initChrome, createWorkbench, createExperiment,
+    } = window.OP;
+    initChrome();
+
     const PRESETS = {
       nano:        { act: 0.123883776, tot: 0.123883776, tok: 0.0025165824, gpu: "989,80,2.50", opt: "muon", mfu: 45, nGpu: 1 },
       small:       { act: 0.5002728, tot: 0.5002728, tok: 0.025165824, gpu: "989,80,2.50", opt: "muon", mfu: 45, nGpu: 1 },
@@ -342,34 +360,59 @@
       { name: "Olmo 3 32B", id: "2512.13961", year: 2025, total: 32, active: 32, tokens: 6.0, notes: "5.9T Dolma 3 Mix + 100B Dolmino mid-training + Longmino + RL" },
     ];
 
-    const $ = (id) => document.getElementById(id);
+    let activePresetKey = "nano";
+    let lastCalc = null;
+    let workbench = null;
 
-    function fmtParams(b) {
-      if (b >= 1000) return (b / 1000).toFixed(2) + " T";
-      if (b >= 1) return b.toFixed(b >= 10 ? 0 : 2) + " B";
-      return Math.round(b * 1000) + " M";
-    }
-    function fmtTokens(t) {
-      if (t >= 1) return t.toFixed(t >= 10 ? 1 : 2) + " T";
-      return (t * 1000).toFixed(t * 1000 >= 10 ? 0 : 1) + " B";
-    }
-    function fmtSci(x) {
-      const exp = Math.floor(Math.log10(x));
-      const mant = x / Math.pow(10, exp);
-      return `${mant.toFixed(2)} × 10<sup>${exp}</sup>`;
-    }
-    function fmtMoney(x) {
-      if (x >= 1e6) return "$" + (x / 1e6).toFixed(2) + "M";
-      if (x >= 1e3) return "$" + Math.round(x).toLocaleString();
-      return "$" + x.toFixed(2);
-    }
-    function fmtDuration(hours) {
-      if (hours < 1) return (hours * 60).toFixed(1) + " min";
-      if (hours < 48) return hours.toFixed(1) + " hrs";
-      return (hours / 24).toFixed(1) + " days";
+    function parseGpuCount(enforceInput = false) {
+      const el = $("numGpus");
+      const hint = $("numGpusHint");
+      const raw = el.valueAsNumber;
+      if (!Number.isFinite(raw)) {
+        hint.textContent = "Enter an integer GPU count between 1 and 100,000 (using 1).";
+        hint.hidden = false;
+        if (enforceInput) el.value = "1";
+        return 1;
+      }
+      const clamped = Math.min(100000, Math.max(1, Math.round(raw)));
+      if (clamped !== raw) {
+        hint.textContent = `Clamped to integer bounds [1, 100,000]: using ${clamped.toLocaleString()} GPUs.`;
+        hint.hidden = false;
+        if (enforceInput) el.value = String(clamped);
+      } else {
+        hint.hidden = true;
+      }
+      return clamped;
     }
 
-    function recalc() {
+    function setPresetHighlight(key) {
+      activePresetKey = key;
+      document.querySelectorAll(".preset-btn").forEach((b) => {
+        const active = b.dataset.preset === key;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function detectMatchingPreset(actB, totB, tokT, gpu, opt, mfuPct, nGpus, cm) {
+      if (Math.abs(cm - 1.0) > 1e-6) return "custom";
+      for (const [k, p] of Object.entries(PRESETS)) {
+        if (
+          Math.abs(Math.log10(actB) - Math.log10(p.act)) < 0.005 &&
+          Math.abs(Math.log10(totB) - Math.log10(p.tot)) < 0.005 &&
+          Math.abs(Math.log10(tokT) - Math.log10(p.tok)) < 0.005 &&
+          gpu === p.gpu &&
+          opt === p.opt &&
+          mfuPct === p.mfu &&
+          nGpus === p.nGpu
+        ) {
+          return k;
+        }
+      }
+      return "custom";
+    }
+
+    function recalc(shouldAnnounce = false) {
       let actB = Math.pow(10, parseFloat($("activeParams").value));
       let totB = Math.pow(10, parseFloat($("totalParams").value));
       if (totB < actB) {
@@ -377,16 +420,27 @@
         $("totalParams").value = Math.log10(totB);
       }
       const tokT = Math.pow(10, parseFloat($("tokensT").value));
-      const [peakTf, gpuVram, gpuUsd] = $("gpuSelect").value.split(",").map(Number);
+      const gpuVal = $("gpuSelect").value;
+      const [peakTf, gpuVram, gpuUsd] = gpuVal.split(",").map(Number);
       const opt = $("optSelect").value;
-      const mfu = parseFloat($("mfuSlider").value) / 100;
-      const nGpus = Math.max(1, parseInt($("numGpus").value || "1", 10));
+      const mfuPct = parseInt($("mfuSlider").value, 10);
+      const mfu = mfuPct / 100;
+      const nGpus = parseGpuCount(false);
 
-      $("activeParamsVal").textContent = fmtParams(actB);
-      $("totalParamsVal").textContent = fmtParams(totB) + (totB > actB * 1.05 ? ` (${(100 * actB / totB).toFixed(1)}% active)` : " (dense)");
-      $("tokensTVal").textContent = fmtTokens(tokT);
-      $("mfuVal").textContent = Math.round(mfu * 100) + "%";
+      const actLabel = fmtParams(actB);
+      const totLabel = fmtParams(totB) + (totB > actB * 1.05 ? ` (${(100 * actB / totB).toFixed(1)}% active)` : " (dense)");
+      const tokLabel = fmtTokens(tokT);
+      const mfuLabel = mfuPct + "%";
+
+      $("activeParamsVal").textContent = actLabel;
+      $("totalParamsVal").textContent = totLabel;
+      $("tokensTVal").textContent = tokLabel;
+      $("mfuVal").textContent = mfuLabel;
       $("numGpusVal").textContent = nGpus.toLocaleString();
+      $("activeParams").setAttribute("aria-valuetext", `${actLabel} active parameters`);
+      $("totalParams").setAttribute("aria-valuetext", `${totLabel} total parameters`);
+      $("tokensT").setAttribute("aria-valuetext", `${tokLabel} training tokens`);
+      $("mfuSlider").setAttribute("aria-valuetext", `${mfuLabel} utilization`);
 
       const muonScenario = $("muonScenario");
       muonScenario.disabled = opt !== "muon";
@@ -396,6 +450,8 @@
         cm *= parseFloat(el.dataset.mult);
       });
       $("cmTotal").textContent = cm.toFixed(2) + "×";
+
+      setPresetHighlight(detectMatchingPreset(actB, totB, tokT, gpuVal, opt, mfuPct, nGpus, cm));
 
       const nAct = actB * 1e9;
       const nTot = totB * 1e9;
@@ -407,22 +463,47 @@
       const gpuHours = flops / (sustainedFlops * 3600);
       const cost = gpuHours * gpuUsd;
       const wallHours = gpuHours / nGpus;
-      const clusterTokSec = (D / (wallHours * 3600));
+      const clusterTokSec = D / (wallHours * 3600);
 
       const tokPerAct = D / nAct;
       const chinchillaX = tokPerAct / 20.0;
 
       const bpp = opt === "adamw" ? 16 : 12;
       const staticVramGb = (nTot * bpp) / 1e9;
+      const clusterVramGb = nGpus * gpuVram;
       const perGpuGb = staticVramGb / nGpus;
       const minGpus = Math.max(1, Math.ceil(staticVramGb / (gpuVram * 0.80)));
+      const exceedsPhysical = staticVramGb > clusterVramGb;
+      const tightHeadroom = !exceedsPhysical && nGpus < minGpus;
+
+      const warnEl = $("vramWarning");
+      if (exceedsPhysical) {
+        warnEl.className = "feasibility-alert";
+        warnEl.innerHTML =
+          `<strong>Memory infeasible (OOM):</strong> Static training state requires <code>${staticVramGb.toFixed(1)} GB</code>, ` +
+          `exceeding total cluster VRAM of <code>${clusterVramGb.toLocaleString()} GB</code> (${nGpus.toLocaleString()} × ${gpuVram} GB) ` +
+          `by <strong>${(staticVramGb - clusterVramGb).toFixed(1)} GB</strong>. Raise cluster size to at least <strong>${minGpus.toLocaleString()} × ${gpuVram} GB GPUs</strong> (with 20% activation headroom) or use offloading/quantization.`;
+        warnEl.hidden = false;
+      } else if (tightHeadroom) {
+        warnEl.className = "feasibility-alert warn";
+        warnEl.innerHTML =
+          `<strong>Tight VRAM headroom:</strong> Static state uses <code>${staticVramGb.toFixed(1)} GB</code> of ` +
+          `<code>${clusterVramGb.toLocaleString()} GB</code> (${Math.round(100 * staticVramGb / clusterVramGb)}% full), leaving less than 20% for activations and allocator overhead. ` +
+          `Plan for at least <strong>${minGpus.toLocaleString()} × ${gpuVram} GB GPUs</strong>.`;
+        warnEl.hidden = false;
+      } else {
+        warnEl.hidden = true;
+        warnEl.textContent = "";
+      }
 
       $("outFlops").innerHTML = fmtSci(flops);
       $("outChinchilla").textContent = `${Math.round(tokPerAct).toLocaleString()} tok/act-param (${chinchillaX.toFixed(1)}× Chinchilla)`;
       $("outCost").textContent = fmtMoney(cost);
       $("outGpuHours").textContent = `${gpuHours >= 1000 ? Math.round(gpuHours).toLocaleString() : gpuHours.toFixed(1)} GPU-hrs @ $${gpuUsd.toFixed(2)}/hr`;
-      $("outWall").textContent = fmtDuration(wallHours);
-      $("outTokSec").textContent = `${Math.round(clusterTokSec).toLocaleString()} tok/s cluster throughput`;
+      $("outWall").textContent = exceedsPhysical ? "Infeasible (OOM)" : fmtDuration(wallHours);
+      $("outTokSec").textContent = exceedsPhysical
+        ? `Compute-only pace would be ${fmtDuration(wallHours)}; needs ≥${minGpus.toLocaleString()} GPUs`
+        : `${Math.round(clusterTokSec).toLocaleString()} tok/s cluster throughput`;
       $("outEffFlops").innerHTML = fmtSci(effFlops);
       $("outEffNote").textContent = cm === 1 ? "No assumed gains" : `6ND × ${cm.toFixed(2)} (hypothetical)`;
 
@@ -430,15 +511,25 @@
       $("outVramPerGpu").textContent = perGpuGb.toFixed(2) + " GB";
       $("outMinGpus").textContent = `${minGpus.toLocaleString()} × ${gpuVram}GB GPU${minGpus > 1 ? "s" : ""}`;
 
-      // Update VRAM stacked bar widths
-      const segs = opt === "adamw"
-        ? [2/16, 2/16, 4/16, 4/16, 4/16]
-        : [2/12, 2/12, 4/12, 4/12, 0];
+      const segs = opt === "adamw" ? [2/16, 2/16, 4/16, 4/16, 4/16] : [2/12, 2/12, 4/12, 4/12, 0];
       ["segW", "segG", "segM", "segO1", "segO2"].forEach((id, i) => {
         $(id).style.width = (segs[i] * 100) + "%";
         $(id).style.display = segs[i] > 0 ? "flex" : "none";
       });
       $("legV").style.display = opt === "adamw" ? "inline" : "none";
+
+      lastCalc = {
+        actB, totB, tokT, peakTf, gpuVram, gpuUsd, opt, mfuPct, mfu, nGpus, cm,
+        flops, gpuHours, cost, wallHours, staticVramGb, perGpuGb, minGpus, bpp, exceedsPhysical,
+      };
+      if (workbench) workbench.update();
+      if (shouldAnnounce) {
+        announce(
+          exceedsPhysical
+            ? `Memory infeasible: ${staticVramGb.toFixed(1)} GB static state exceeds ${clusterVramGb} GB on ${nGpus} GPUs. Needs at least ${minGpus} GPUs.`
+            : `Compute ${fmtSciPlain(flops)} FLOPs, estimated cost ${fmtMoney(cost)}, wall time ${fmtDuration(wallHours)} on ${nGpus.toLocaleString()} GPUs.`,
+        );
+      }
     }
 
     function applyPreset(key) {
@@ -448,22 +539,31 @@
       $("totalParams").value = Math.log10(p.tot);
       $("tokensT").value = Math.log10(p.tok);
       $("gpuSelect").value = p.gpu;
-      document.querySelectorAll(".cm-box").forEach(el => { el.checked = false; });
+      document.querySelectorAll(".cm-box").forEach((el) => { el.checked = false; });
       $("optSelect").value = p.opt;
       $("mfuSlider").value = p.mfu;
       $("numGpus").value = p.nGpu;
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === key));
-      recalc();
+      recalc(true);
     }
 
+    const SORT_LABELS = { name: "Model", year: "Year", total: "Total / Active", tokens: "Tokens", ratio: "Tokens per active parameter", notes: "Notes" };
     let sortKey = "year", sortAsc = true;
-    function renderRuns() {
+    function renderRuns(announceSort = false) {
       const enriched = RUNS.map((r) => ({ ...r, ratio: (r.tokens * 1000) / r.active }));
       enriched.sort((a, b) => {
         const va = a[sortKey], vb = b[sortKey];
         if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
         return sortAsc ? va - vb : vb - va;
       });
+      document.querySelectorAll("#runsTable th[data-sort]").forEach((th) => {
+        const isCurrent = th.dataset.sort === sortKey;
+        th.setAttribute("aria-sort", isCurrent ? (sortAsc ? "ascending" : "descending") : "none");
+        const ind = th.querySelector(".sort-ind");
+        if (ind) ind.textContent = isCurrent ? (sortAsc ? "▲" : "▼") : "↕";
+      });
+      if (announceSort && $("runsSortStatus")) {
+        $("runsSortStatus").textContent = `Sorted by ${SORT_LABELS[sortKey] || sortKey}, ${sortAsc ? "ascending" : "descending"}.`;
+      }
       const maxLog = Math.log10(7000);
       $("runsBody").innerHTML = enriched.map((r) => {
         const pct = Math.min(100, (Math.log10(Math.max(10, r.ratio)) / maxLog) * 100);
@@ -479,26 +579,128 @@
       }).join("");
     }
 
-    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", recalc));
-    document.querySelectorAll(".preset-btn").forEach((btn) => btn.addEventListener("click", () => applyPreset(btn.dataset.preset)));
-    document.querySelectorAll("#runsTable th[data-sort]").forEach((th) => {
-      th.addEventListener("click", () => {
-        const k = th.dataset.sort;
+    document.querySelectorAll("input, select").forEach((el) => {
+      el.addEventListener("input", () => recalc(true));
+      if (el.id === "numGpus") {
+        el.addEventListener("change", () => {
+          parseGpuCount(true);
+          recalc(true);
+        });
+      }
+    });
+    document.querySelectorAll(".preset-btn[data-preset]:not([data-preset='custom'])").forEach((btn) =>
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset)),
+    );
+    document.querySelectorAll("#runsTable .sort-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.sort;
         if (sortKey === k) sortAsc = !sortAsc;
         else { sortKey = k; sortAsc = k === "name" || k === "year"; }
-        renderRuns();
+        renderRuns(true);
       });
-    });
-    const savedTheme = localStorage.getItem("op-theme");
-    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-    $("themeToggle").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("op-theme", next);
     });
 
     applyPreset("nano");
-    renderRuns();
+    workbench = createWorkbench({
+      pageId: "pretraining",
+      mountId: "pretrainWorkbench",
+      getState: () => ({
+        act: String(parseFloat($("activeParams").value)),
+        tot: String(parseFloat($("totalParams").value)),
+        tok: String(parseFloat($("tokensT").value)),
+        gpu: $("gpuSelect").value,
+        opt: $("optSelect").value,
+        mfu: $("mfuSlider").value,
+        nGpu: String(parseGpuCount(false)),
+      }),
+      applyState: (cfg) => {
+        if (cfg.act !== undefined) $("activeParams").value = cfg.act;
+        if (cfg.tot !== undefined) $("totalParams").value = cfg.tot;
+        if (cfg.tok !== undefined) $("tokensT").value = cfg.tok;
+        if (cfg.gpu !== undefined) $("gpuSelect").value = cfg.gpu;
+        if (cfg.opt !== undefined) $("optSelect").value = cfg.opt;
+        if (cfg.mfu !== undefined) $("mfuSlider").value = cfg.mfu;
+        if (cfg.nGpu !== undefined) $("numGpus").value = cfg.nGpu;
+      },
+      onAfterApply: () => recalc(false),
+      getMetrics: () => {
+        const c = lastCalc;
+        return [
+          { key: "cost", label: "Est. Cloud Cost", raw: c.cost, display: fmtMoney(c.cost), fmtDelta: fmtMoney, lowerIsBetter: true },
+          { key: "gpuHours", label: "Total GPU-Hours", raw: c.gpuHours, display: `${c.gpuHours.toFixed(1)} hrs`, fmtDelta: (v) => `${v.toFixed(1)} hrs`, lowerIsBetter: true },
+          { key: "wallHours", label: "Idealized Wall Time", raw: c.wallHours, display: c.exceedsPhysical ? "Infeasible (OOM)" : fmtDuration(c.wallHours), fmtDelta: fmtDuration, lowerIsBetter: true },
+          { key: "vram", label: "Static VRAM (Total)", raw: c.staticVramGb, display: `${c.staticVramGb.toFixed(1)} GB`, fmtDelta: (v) => `${v.toFixed(1)} GB`, lowerIsBetter: true },
+        ];
+      },
+      getSensitivity: () => {
+        const c = lastCalc;
+        const lowMfu = Math.max(15, c.mfuPct - 15);
+        const highMfu = Math.min(75, c.mfuPct + 15);
+        const costAt = (m) => (c.flops / (c.peakTf * 1e12 * (m / 100) * 3600)) * c.gpuUsd;
+        const wallAt = (m) => (c.flops / (c.peakTf * 1e12 * (m / 100) * 3600)) / c.nGpus;
+        return {
+          title: "MFU sensitivity range (±15 percentage points)",
+          items: [
+            { label: `Conservative (${lowMfu}% MFU)`, value: fmtMoney(costAt(lowMfu)), note: `${fmtDuration(wallAt(lowMfu))} wall time` },
+            { label: `Current (${c.mfuPct}% MFU)`, value: fmtMoney(c.cost), note: `${fmtDuration(c.wallHours)} wall time` },
+            { label: `Optimistic (${highMfu}% MFU)`, value: fmtMoney(costAt(highMfu)), note: `${fmtDuration(wallAt(highMfu))} wall time` },
+          ],
+        };
+      },
+      getEquations: () => {
+        const c = lastCalc;
+        return [
+          {
+            title: "Training Compute (6ND)",
+            evidence: "derived",
+            formula: "C = 6 × N_active × D",
+            substituted: `6 × ${fmtParams(c.actB)} × ${fmtTokens(c.tokT)} = ${fmtSciPlain(c.flops)} FLOPs`,
+          },
+          {
+            title: "GPU-Hours & Cloud Cost",
+            evidence: "modeled",
+            formula: "GPU-hrs = C / (Peak_TF × MFU × 3,600); Cost = GPU-hrs × $/hr",
+            substituted: `${fmtSciPlain(c.flops)} / (${c.peakTf} TF × ${c.mfu.toFixed(2)} × 3,600) = ${c.gpuHours.toFixed(2)} GPU-hrs × $${c.gpuUsd.toFixed(2)}/hr = ${fmtMoney(c.cost)}`,
+          },
+          {
+            title: "Idealized Wall-Clock Time",
+            evidence: "modeled",
+            formula: "Wall Time = GPU-hrs / N_gpus",
+            substituted: `${c.gpuHours.toFixed(2)} GPU-hrs / ${c.nGpus.toLocaleString()} GPUs = ${fmtDuration(c.wallHours)}`,
+          },
+          {
+            title: "Static Training Memory",
+            evidence: "derived",
+            formula: "Static GB = (N_total × bytes_per_param) / 10^9",
+            substituted: `${fmtParams(c.totB)} × ${c.bpp} B/p (${c.opt}) = ${c.staticVramGb.toFixed(2)} GB total (${c.perGpuGb.toFixed(2)} GB/GPU; min ${c.minGpus} × ${c.gpuVram} GB GPUs @ 80% fill)`,
+          },
+        ];
+      },
+    });
+
+    createExperiment({
+      mountId: "pretrainExperiment",
+      title: "Double the GPU count (8 → 16 GPUs)",
+      prompt: "Start from Chinchilla 1B on 8 H100s, then double the cluster to 16 H100s at the same MFU. What happens to total cloud cost versus wall-clock time?",
+      choices: [
+        "Both cost and wall time double",
+        "Wall time halves while idealized cloud cost stays identical",
+        "Cost halves while wall time stays identical",
+      ],
+      correctIndex: 1,
+      explanation: "Under ideal strong scaling at fixed MFU, doubling GPUs cuts elapsed wall-clock time in half (−50%) while total GPU-hours and cloud cost stay unchanged (0%). In practice, communication overhead can lower MFU slightly at larger clusters.",
+      baselineLabel: "Chinchilla 1B · 8 GPUs",
+      runLabel: "Run: 8 → 16 GPUs & compare A/B",
+      applyBaseline: () => applyPreset("chinchilla1b"),
+      applyExperiment: () => {
+        $("numGpus").value = "16";
+        recalc(true);
+      },
+      workbench,
+    });
+
+    recalc(false);
+    renderRuns(false);
   </script>
 </body>
 </html>

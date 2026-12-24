@@ -12,3 +12,22 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_corpus.py -v
       - run: python3 scripts/fetch_papers.py --offline
       - run: git diff --exit-code
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and axe-core
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install playwright axe-playwright-python
+          python3 -m playwright install --with-deps chromium
+      - name: Run offline website browser & accessibility tests
+        env:
+          REQUIRE_BROWSER_TESTS: "1"
+        run: python3 -m unittest discover -s tests -p test_website_offline.py -v

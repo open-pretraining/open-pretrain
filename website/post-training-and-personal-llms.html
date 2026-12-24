@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="topnav">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <nav class="topnav" aria-label="By the Numbers series">
     <div class="topnav-inner">
       <a class="brand" href="index.html">open-<span>pretrain</span></a>
-      <div class="nav-links">
+      <div class="topnav-controls">
+        <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">Light mode</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+      <div class="nav-links" id="navLinks">
         <a href="index.html">01 Pretraining</a>
         <a href="optimizers.html">02 Optimizers</a>
         <a href="tokenizers.html">03 Tokenizers</a>
         <a href="attention-and-kernels.html">04 Attention &amp; Kernels</a>
-        <a class="active" href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
-        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+        <a class="active" aria-current="page" href="post-training-and-personal-llms.html">05 RLVR &amp; Personal LLMs</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main" class="container" tabindex="-1">
     <div class="callout" style="margin:0 0 1.4rem; padding:0.7rem 1rem; font-size:0.86rem;">
       <em>Offline standalone edition</em> — for the full interactive SVG labs, blueprints, and quizzes, see the canonical guides at <a href="https://openpretrain.ai/guides/">openpretrain.ai/guides/</a> (including the standalone <a href="https://openpretrain.ai/guides/personalization/">Personalization</a> guide).
     </div>
@@ -38,22 +42,22 @@
 
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">Personal QLoRA + DPO (Modeled)</div>
+        <div class="kpi-label">Personal QLoRA + DPO <span class="ev-badge ev-modeled">modeled</span></div>
         <div class="kpi-val green">~$0.12 – $1.40</div>
         <div class="kpi-sub">Illustrative cost model: 8B QLoRA rank-16, 200–1,000 pairs, 3 epochs (excl. setup)</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Per-User LoRA Footprint</div>
+        <div class="kpi-label">Per-User LoRA Footprint <span class="ev-badge ev-derived">derived</span></div>
         <div class="kpi-val accent">~40–84 MB</div>
         <div class="kpi-sub">Rank-16 adapter on 8B model (~0.4% of weights; S-LoRA pages 1,000s)</div>
       </div>
       <div class="card">
-        <div class="kpi-label">PersonalLLM Diversity Edge</div>
+        <div class="kpi-label">PersonalLLM Diversity Edge <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val warn">50% vs. 90%</div>
         <div class="kpi-sub">2409.20296: Majority collapse drops nearly in half vs. persona prompts</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Dr. GRPO 7B AIME'24</div>
+        <div class="kpi-label">Dr. GRPO 7B AIME'24 <span class="ev-badge ev-reported">reported</span></div>
         <div class="kpi-val">43.3%</div>
         <div class="kpi-sub">2503.20783: Minimal unbiased R1-Zero recipe; DAPO 32B hits 50%</div>
       </div>
@@ -89,15 +93,15 @@
           <input id="rlLen" type="range" min="512" max="16384" step="512" value="4096" />
         </div>
         <div class="two-col">
-          <div class="control-group" style="margin-bottom:0">
+          <div class="control-group">
             <div class="control-head">
               <label for="rlSteps">Total RL Steps</label>
               <span class="control-val" id="rlStepsVal">500</span>
             </div>
             <input id="rlSteps" type="range" min="50" max="2000" step="50" value="500" />
           </div>
-          <div class="control-group" style="margin-bottom:0">
-            <div class="control-head"><label for="rlModel">Model Size</label></div>
+          <div class="control-group">
+            <div class="control-head"><label for="rlModel">RLVR Model Size</label></div>
             <select id="rlModel">
               <option value="8">8B Dense</option>
               <option value="32" selected>32B Dense (Qwen / OLMo)</option>
@@ -105,9 +109,17 @@
             </select>
           </div>
         </div>
+        <div class="control-group" style="margin-bottom:0">
+          <div class="control-head"><label for="personalModel">Personalization Model Size (QLoRA + DPO)</label></div>
+          <select id="personalModel">
+            <option value="8" selected>8B Dense (Default personal base)</option>
+            <option value="32">32B Dense</option>
+            <option value="70">70B Dense</option>
+          </select>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" role="region" aria-label="RLVR and personalization estimates">
         <h3 style="margin-top:0">Rollout vs. Personal QLoRA Output</h3>
         <div class="kpi-grid" style="grid-template-columns:1fr 1fr; margin-bottom:1rem;">
           <div class="card" style="background:var(--surface-2); padding:0.85rem;">
@@ -126,7 +138,7 @@
             <div class="kpi-sub" id="rlGpuHrs">—</div>
           </div>
           <div class="card" style="background:var(--surface-2); padding:0.85rem;">
-            <div class="kpi-label">Personal QLoRA + DPO (1K pairs)</div>
+            <div class="kpi-label">Personal QLoRA + DPO (<span id="pModelLabel">8B</span> · 1K pairs)</div>
             <div class="kpi-val green" id="pCost" style="font-size:1.35rem;">—</div>
             <div class="kpi-sub" id="pDisk">—</div>
           </div>
@@ -136,6 +148,9 @@
         </div>
       </div>
     </div>
+
+    <div id="rlWorkbench" class="workbench-wrap"></div>
+    <div id="rlExperiment"></div>
 
     <h2><span class="num">02</span> Illustrative Cost Model: Single-User QLoRA + DPO</h2>
     <p class="section-desc">
@@ -198,65 +213,168 @@
 </details>
 <!-- Generated bibliography -->
     <p class="section-desc">We used Antigravity, Codex, and Kimi with OpenCode to help build and verify these guides.</p>
-    <footer>
-      <div>Open-Pretrain · 214 metadata-checked papers</div>
-      <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
-    </footer>
-  </div>
+  </main>
+  <footer>
+    <div>Open-Pretrain · 240 metadata-checked papers</div>
+    <div>Licensed under NROPL v1.0 ("The NoClaude License")</div>
+  </footer>
 
+  <script src="common.js"></script>
   <script>
-    const $ = (id) => document.getElementById(id);
-    const savedTheme = localStorage.getItem("op-theme");
-    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-    $("themeToggle").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("op-theme", next);
-    });
+    const { $, fmtMoney, announce, initChrome, createWorkbench, createExperiment } = window.OP;
+    initChrome();
 
-    function fmtMoney(x) {
-      if (x >= 1e6) return "$" + (x / 1e6).toFixed(2) + "M";
-      if (x >= 1e3) return "$" + Math.round(x).toLocaleString();
-      return "$" + x.toFixed(2);
-    }
+    let lastCalc = null;
+    let workbench = null;
 
-    function update() {
+    function update(shouldAnnounce = false) {
       const bp = parseInt($("rlPrompts").value, 10);
       const g = parseInt($("rlGroup").value, 10);
       const len = parseInt($("rlLen").value, 10);
       const steps = parseInt($("rlSteps").value, 10);
-      const nB = parseFloat($("rlModel").value);
+      const rlN = parseFloat($("rlModel").value);
+      const personalN = parseFloat($("personalModel").value);
 
       $("rlPromptsVal").textContent = bp.toLocaleString();
       $("rlGroupVal").textContent = g;
       $("rlLenVal").textContent = len.toLocaleString();
       $("rlStepsVal").textContent = steps.toLocaleString();
+      $("rlPrompts").setAttribute("aria-valuetext", `${bp.toLocaleString()} prompts per step`);
+      $("rlGroup").setAttribute("aria-valuetext", `${g} rollouts per prompt`);
+      $("rlLen").setAttribute("aria-valuetext", `${len.toLocaleString()} tokens`);
+      $("rlSteps").setAttribute("aria-valuetext", `${steps.toLocaleString()} steps`);
 
       const tokPerStep = bp * g * len;
       const totalTok = tokPerStep * steps;
 
       // Rollout generation (~2N FLOPs/tok @ 18% decode MFU) + policy update (~6N FLOPs/tok @ 40% MFU)
-      const decodeGpuHrs = (2 * nB * 1e9 * totalTok) / (989e12 * 0.18 * 3600);
-      const trainGpuHrs = (6 * nB * 1e9 * totalTok) / (989e12 * 0.40 * 3600);
+      const decodeGpuHrs = (2 * rlN * 1e9 * totalTok) / (989e12 * 0.18 * 3600);
+      const trainGpuHrs = (6 * rlN * 1e9 * totalTok) / (989e12 * 0.40 * 3600);
       const totalGpuHrs = decodeGpuHrs + trainGpuHrs;
       const rlUsd = totalGpuHrs * 2.50;
 
       // Personal QLoRA + DPO on 1,000 preference pairs (seq_len=2,048 tokens/pair, 3 epochs => 6.144M tokens, ~8N FLOPs/tok @ 30% H100 MFU)
       const pTok = 1000 * 2048 * 3;
-      const pGpuHrs = (8 * nB * 1e9 * pTok) / (989e12 * 0.30 * 3600);
+      const pGpuHrs = (8 * personalN * 1e9 * pTok) / (989e12 * 0.30 * 3600);
       const pUsd = pGpuHrs * 2.50;
-      const loraMb = Math.round(nB * 10.5); // ~84 MB for 8B rank-16 BF16 (~42M params)
+      const loraMb = Math.round(personalN * 10.5); // ~84 MB for 8B rank-16 BF16 (~42M params)
 
+      const totalTokStr = totalTok >= 1e9 ? (totalTok / 1e9).toFixed(1) + " B" : (totalTok / 1e6).toFixed(0) + " M";
       $("rlTokStep").textContent = (tokPerStep / 1e6).toFixed(1) + " M";
-      $("rlTokTotal").textContent = totalTok >= 1e9 ? (totalTok / 1e9).toFixed(1) + " B" : (totalTok / 1e6).toFixed(0) + " M";
+      $("rlTokTotal").textContent = totalTokStr;
       $("rlCost").textContent = fmtMoney(rlUsd);
-      $("rlGpuHrs").textContent = `${Math.round(totalGpuHrs).toLocaleString()} H100-hrs (decode ${Math.round(100*decodeGpuHrs/totalGpuHrs)}%)`;
+      $("rlGpuHrs").textContent = `${Math.round(totalGpuHrs).toLocaleString()} H100-hrs (decode ${Math.round(100 * decodeGpuHrs / totalGpuHrs)}%)`;
+      $("pModelLabel").textContent = `${personalN}B`;
       $("pCost").textContent = fmtMoney(pUsd);
       $("pDisk").textContent = `~${pGpuHrs.toFixed(2)} H100-hr · ~${loraMb} MB LoRA adapter`;
+
+      lastCalc = { bp, g, len, steps, rlN, personalN, tokPerStep, totalTok, totalTokStr, decodeGpuHrs, trainGpuHrs, totalGpuHrs, rlUsd, pTok, pGpuHrs, pUsd, loraMb };
+      if (workbench) workbench.update();
+      if (shouldAnnounce) {
+        announce(`RLVR ${rlN}B: ${totalTokStr} rollout tokens, ${fmtMoney(rlUsd)}. Personal ${personalN}B QLoRA: ${fmtMoney(pUsd)}, ${loraMb} MB adapter.`);
+      }
     }
 
-    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));
-    update();
+    document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", () => update(true)));
+
+    update(false);
+    workbench = createWorkbench({
+      pageId: "post-training",
+      mountId: "rlWorkbench",
+      getState: () => ({
+        bp: $("rlPrompts").value,
+        g: $("rlGroup").value,
+        len: $("rlLen").value,
+        st: $("rlSteps").value,
+        rlm: $("rlModel").value,
+        pm: $("personalModel").value,
+      }),
+      applyState: (cfg) => {
+        if (cfg.bp !== undefined) $("rlPrompts").value = cfg.bp;
+        if (cfg.g !== undefined) $("rlGroup").value = cfg.g;
+        if (cfg.len !== undefined) $("rlLen").value = cfg.len;
+        if (cfg.st !== undefined) $("rlSteps").value = cfg.st;
+        if (cfg.rlm !== undefined) $("rlModel").value = cfg.rlm;
+        if (cfg.pm !== undefined) $("personalModel").value = cfg.pm;
+      },
+      onAfterApply: () => update(false),
+      getMetrics: () => {
+        const c = lastCalc;
+        return [
+          { key: "totalTok", label: "Total Rollout Tokens", raw: c.totalTok, display: c.totalTokStr, fmtDelta: (v) => (v >= 1e9 ? `${(v / 1e9).toFixed(1)} B` : `${(v / 1e6).toFixed(0)} M`), lowerIsBetter: true },
+          { key: "rlCost", label: `Est. RLVR Cost (${c.rlN}B)`, raw: c.rlUsd, display: fmtMoney(c.rlUsd), fmtDelta: fmtMoney, lowerIsBetter: true },
+          { key: "pCost", label: `Personal QLoRA (${c.personalN}B)`, raw: c.pUsd, display: fmtMoney(c.pUsd), fmtDelta: fmtMoney, lowerIsBetter: true },
+          { key: "loraMb", label: "Adapter Disk Size", raw: c.loraMb, display: `${c.loraMb} MB`, fmtDelta: (v) => `${Math.round(v)} MB`, lowerIsBetter: true },
+        ];
+      },
+      getSensitivity: () => {
+        const c = lastCalc;
+        const rlAtDecode = (dMfu) =>
+          ((2 * c.rlN * 1e9 * c.totalTok) / (989e12 * dMfu * 3600) + c.trainGpuHrs) * 2.50;
+        return {
+          title: "RLVR cost sensitivity to decode utilization (train MFU fixed at 40%)",
+          items: [
+            { label: "10% decode util (fragmented)", value: fmtMoney(rlAtDecode(0.10)), note: "Long-tail rollouts stall batches" },
+            { label: "18% decode util (baseline)", value: fmtMoney(c.rlUsd), note: `Decode share ${Math.round(100 * c.decodeGpuHrs / c.totalGpuHrs)}%` },
+            { label: "30% decode util (batched vLLM)", value: fmtMoney(rlAtDecode(0.30)), note: "Continuous batching + FP8 KV" },
+          ],
+        };
+      },
+      getEquations: () => {
+        const c = lastCalc;
+        return [
+          {
+            title: "RLVR Rollout Volume",
+            evidence: "derived",
+            formula: "Tokens = B_p × G × L_out × Steps",
+            substituted: `${c.bp} × ${c.g} × ${c.len.toLocaleString()} × ${c.steps.toLocaleString()} = ${c.totalTokStr} tokens`,
+          },
+          {
+            title: "RLVR GPU-Hours & Cloud Cost",
+            evidence: "modeled",
+            formula: "Hrs = (2N·Tok)/(989 TF·0.18·3600) + (6N·Tok)/(989 TF·0.40·3600); Cost = Hrs × $2.50",
+            substituted: `${Math.round(c.decodeGpuHrs).toLocaleString()} decode + ${Math.round(c.trainGpuHrs).toLocaleString()} update = ${Math.round(c.totalGpuHrs).toLocaleString()} H100-hrs → ${fmtMoney(c.rlUsd)}`,
+          },
+          {
+            title: "Personal QLoRA + DPO Cost & Adapter Footprint",
+            evidence: "modeled",
+            formula: "Hrs = (8 × N_personal × 6.144M) / (989 TF × 0.30 × 3600); Adapter ≈ 10.5 MB × N_personal(B)",
+            substituted: `${c.personalN}B base → ${c.pGpuHrs.toFixed(2)} H100-hrs × $2.50 = ${fmtMoney(c.pUsd)} · ~${c.loraMb} MB BF16 adapter`,
+          },
+        ];
+      },
+    });
+
+    createExperiment({
+      mountId: "rlExperiment",
+      title: "Double rollout group size (G = 16 → 32)",
+      prompt: "Double the GRPO/DAPO group size from G = 16 to G = 32 rollouts per prompt while keeping prompts, rollout length, and steps fixed. What happens to the RLVR budget and personal 8B QLoRA cost?",
+      choices: [
+        "RLVR tokens and cost double (+100%); personal 8B QLoRA stays at $0.92 (0%)",
+        "Both RLVR and personal QLoRA double",
+        "RLVR cost stays flat because updates run on the same prompts",
+      ],
+      correctIndex: 0,
+      explanation: "Rollout generation and policy updates both scale linearly with total generated tokens (B_p × G × L_out × Steps), so doubling G doubles RLVR cost (+100%). Personal 8B QLoRA is decoupled and remains $0.92 with an 84 MB adapter.",
+      baselineLabel: "G = 16 · 32B RLVR · 8B Personal",
+      runLabel: "Run: G = 16 → 32 & compare A/B",
+      applyBaseline: () => {
+        $("rlPrompts").value = "512";
+        $("rlGroup").value = "16";
+        $("rlLen").value = "4096";
+        $("rlSteps").value = "500";
+        $("rlModel").value = "32";
+        $("personalModel").value = "8";
+        update(false);
+      },
+      applyExperiment: () => {
+        $("rlGroup").value = "32";
+        update(true);
+      },
+      workbench,
+    });
+
+    update(false);
   </script>
 </body>
 </html>

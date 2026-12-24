@@ -1,6 +1,6 @@
 # open-pretrain
 
-[Open Pretraining](https://openpretrain.ai) · [Research catalog (214 metadata-checked papers)](CATALOG.md) · [Training presets](configs/)
+[Open Pretraining](https://openpretrain.ai) · [Research catalog (240 metadata-checked papers)](CATALOG.md) · [Training presets](configs/)
 
 ![Open Pretraining interactive guides](assets/open-pretrain-github.png)
 
@@ -59,7 +59,7 @@ uv run --extra train python scripts/dragon_train.py \
 
 ## Two Editions: Canonical Interactive Guides vs. Offline Standalone Edition
 
-This project ships in two complementary formats backed by the same **214 metadata-checked papers** in [CATALOG.md](CATALOG.md):
+This project ships in two complementary formats backed by the same **240 metadata-checked papers** in [CATALOG.md](CATALOG.md):
 
 1. **Canonical interactive web guides (7 guides)** at [openpretrain.ai/guides/](https://openpretrain.ai/guides/) — full interactive SVG labs, architecture blueprints, quizzes, [disclosures](https://openpretrain.ai/guides/#verification), [site map](https://openpretrain.ai/sitemap/), and [public revisions](https://openpretrain.ai/guides/#corrections), including the standalone [Personalization](https://openpretrain.ai/guides/personalization/) guide.
 2. **Offline standalone edition (`website/` and `guides/`)** — zero-build HTML calculators and Markdown notes you can open directly from disk (`website/index.html`, `website/*-by-the-numbers.md`), plus the companion PersonalLLM research note in [guides/personal-llm-and-pretraining-guide.md](guides/personal-llm-and-pretraining-guide.md).
@@ -78,7 +78,7 @@ The budget calculator estimates training FLOPs as `6 × active parameters × tok
 
 ## Open research
 
-Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their methods, math, and empirical results in public—with many also releasing code, weights, datasets, or ablations. Research credit belongs to the original authors linked throughout this catalog of **214 metadata-checked papers**. Maintained by [Ardent](https://tryardent.com).
+Every scaling law, optimizer, attention kernel, and training recipe in this library traces back to researchers who published their methods, math, and empirical results in public—with many also releasing code, weights, datasets, or ablations. Research credit belongs to the original authors linked throughout this catalog of **240 metadata-checked papers**. Maintained by [Ardent](https://tryardent.com).
 
 Read [about Open Pretraining](https://openpretrain.ai/about/) and the [changelog](CHANGELOG.md).
 
